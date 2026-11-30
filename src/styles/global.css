@@ -14,6 +14,8 @@
   --max-width: 90rem;
   --section-space: clamp(4.5rem, 12vw, 10rem);
   --radius-pill: 999px;
+  /* Ronde hoeken van blokken en foto's (zoals de case-pagina's). */
+  --radius-card: clamp(1rem, 2.2vw, 1.75rem);
 
   --text-sm: 0.875rem;
   --text-base: clamp(1rem, 0.95rem + 0.25vw, 1.125rem);
