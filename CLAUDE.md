@@ -46,6 +46,7 @@ Deze afspraken gelden bij elke sessie, voor iedereen die aan dit project werkt:
 
 - De site is **Engelstalig**. Lettertype: Helvetica LT Pro via Adobe Fonts (kit in `site.ts`).
 - Lime (`#9FFF3E`) alleen op donkere achtergronden; op licht is het onleesbaar.
+- **Nooit wit als achtergrond** (ook niet de menubalk): achtergronden zijn beige (cream) of plum.
 - Lime en oranje **nooit samen** in één blok (ook niet in lijnen, onderstrepingen of cijfers). Per kleurvlak in `global.css` is `--accent` gelijk aan `--line` waar een van beide lime of oranje is.
 - **Our work** (`/our-work/`): overzicht van cases; elke case heeft een eigen pagina (`/our-work/<slug>/`). Een nieuwe case = één blok in `src/data/cases.ts` plus foto's in `src/assets/images/cases/<slug>/`. Elke case volgt hetzelfde verhaal: about the brand, the challenge, our approach, the results, beyond the campaign. Video's alleen als Vimeo-link (`caseVideo`, `creatorVideos`); de speler laadt pas na een klik.
 - Geen inline scripts of stijlen: de beveiligingsregels (CSP) in `netlify.toml` blokkeren die.

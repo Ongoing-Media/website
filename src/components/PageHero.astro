@@ -14,17 +14,19 @@ interface Props {
   image?: { src: ImageMetadata; alt: string };
   /** Foto over de hele breedte achter de kop, met een donkere waas zodat de tekst leesbaar blijft. */
   background?: ImageMetadata;
+  /** Achtergrond van de pagina rond het losse blok (alleen met `background`); standaard gelijk aan `tone`. */
+  pageTone?: Tone;
   /** Hoog blok (bijna schermvullend), voor een sterke kop met achtergrondfoto. */
   tall?: boolean;
   /** Het schuine deel van de kop niet over twee regels breken. */
   keepTogether?: boolean;
 }
 
-const { tone, bold, italic, eyebrow, intro, image, background, tall = false, keepTogether = false } = Astro.props;
+const { tone, bold, italic, eyebrow, intro, image, background, pageTone = tone, tall = false, keepTogether = false } = Astro.props;
 ---
 
-<!-- Met achtergrondfoto wordt de kop een los blok met ronde hoeken op een witte pagina. -->
-<Section tone={background ? 'white' : tone} top="small" compact>
+<!-- Met achtergrondfoto wordt de kop een los blok met ronde hoeken op de pagina. -->
+<Section tone={background ? pageTone : tone} top="small" compact>
   <div class="container">
     <div class:list={['hero', { 'with-image': image, card: background, tall }]} data-tone={background ? tone : undefined}>
       {
@@ -89,10 +91,11 @@ const { tone, bold, italic, eyebrow, intro, image, background, tall = false, kee
     content: '';
     position: absolute;
     inset: 0;
+    /* Donkerbruin naar de kleur van het blok: tekst blijft leesbaar en het blok tekent zich af op een plum pagina. */
     background: linear-gradient(
       to right,
-      color-mix(in srgb, var(--bg) 88%, transparent),
-      color-mix(in srgb, var(--bg) 55%, transparent)
+      color-mix(in srgb, var(--color-brown) 85%, transparent),
+      color-mix(in srgb, var(--bg) 45%, transparent)
     );
   }
 
