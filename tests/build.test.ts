@@ -200,8 +200,14 @@ describe('our work', () => {
     expect(html).toContain('href="/our-work/"');
   });
 
-  it('case-pagina laadt geen Vimeo voordat iemand op afspelen klikt', () => {
-    expect(page(pages.mosjCase)).not.toContain('<iframe');
+  it('case-pagina speelt de casevideo bovenaan vanzelf, stil en zonder bezoekers te volgen', () => {
+    const html = page(pages.mosjCase);
+    const hero = html.slice(html.indexOf('<main'), html.indexOf('id="about-heading"'));
+    const src = hero.match(/<iframe[^>]+src="([^"]+)"/)?.[1].replaceAll('&amp;', '&');
+    expect(src).toBeDefined();
+    const url = new URL(src!);
+    expect(url.hostname).toBe('player.vimeo.com');
+    for (const key of ['autoplay', 'muted', 'loop', 'dnt']) expect(url.searchParams.get(key), key).toBe('1');
   });
 
   it('staat met cases in de sitemap', () => {
