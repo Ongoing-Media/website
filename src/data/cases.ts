@@ -84,7 +84,7 @@ export const cases: readonly CaseStudy[] = [
       'At Ongoing Media, we believe the best partnerships don’t end when a campaign does.',
       'That’s why we look beyond the immediate results. After wrapping up the campaign, we provided MOSJ Atelier with strategic recommendations for the next steps: which creators could be a great fit for long-term ambassadorships and how to build on the campaign’s momentum with future activations.',
     ],
-    caseVideo: undefined,
+    caseVideo: 'https://vimeo.com/1251379724',
     creatorVideos: [],
     aboutPhoto: { src: blueScarfStanding, alt: 'A model in an oversized pinstripe shirt with a blue and brown striped scarf and mittens' },
     collagePhotos: [
