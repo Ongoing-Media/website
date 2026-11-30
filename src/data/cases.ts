@@ -3,9 +3,9 @@ import type { ImageMetadata } from 'astro';
 import blueScarfBag from '../assets/images/cases/mosj-atelier/blue-scarf-bag.jpg';
 import blueMittensCloseup from '../assets/images/cases/mosj-atelier/blue-mittens-closeup.jpg';
 import blueScarfStanding from '../assets/images/cases/mosj-atelier/blue-scarf-standing.jpg';
-import greenSunglasses from '../assets/images/cases/mosj-atelier/green-sunglasses.jpg';
-import greenScarfDancing from '../assets/images/cases/mosj-atelier/green-scarf-dancing.jpg';
-import pinkScarfFurCoat from '../assets/images/cases/mosj-atelier/pink-scarf-fur-coat.jpg';
+import faceGreenSunglasses from '../assets/images/cases/mosj-atelier/face-green-sunglasses.jpg';
+import faceRedScarf from '../assets/images/cases/mosj-atelier/face-red-scarf.jpg';
+import facePinkScarf from '../assets/images/cases/mosj-atelier/face-pink-scarf.jpg';
 import pinkScarfLamppost from '../assets/images/cases/mosj-atelier/pink-scarf-lamppost.jpg';
 import redScarfDoorway from '../assets/images/cases/mosj-atelier/red-scarf-doorway.jpg';
 import pinkScarfSoho from '../assets/images/cases/mosj-atelier/pink-scarf-soho.jpg';
@@ -84,17 +84,17 @@ export const cases: readonly CaseStudy[] = [
       {
         title: 'community',
         text: 'We chose true fans of the brand: creators who had already posted about MOSJ Atelier organically, without a fee.',
-        photo: { src: greenSunglasses, alt: 'A model in orange sunglasses holding green striped mittens to her face' },
+        photo: { src: faceGreenSunglasses, alt: 'Close-up of a model in orange sunglasses holding green striped mittens to her face' },
       },
       {
         title: 'boosting',
         text: 'We amplified the creator content with a small budget. Never overkill, but just enough to make sure every content piece got the attention it deserved.',
-        photo: { src: greenScarfDancing, alt: 'A model dancing in a bomber jacket with a green striped scarf and mittens' },
+        photo: { src: faceRedScarf, alt: 'Portrait of a model wearing a red and mint striped scarf' },
       },
       {
         title: 'learning',
         text: 'This was the first creator campaign MOSJ Atelier ever did. The results were not the only objective: it was also about creating a foundation to build on.',
-        photo: { src: pinkScarfFurCoat, alt: 'A model in a shaggy coat with a pink and navy striped scarf, balancing on one leg' },
+        photo: { src: facePinkScarf, alt: 'Portrait of a model in a shaggy coat with a pink and navy striped scarf' },
       },
     ],
     contentIntro: 'After the campaign, we held a recap session to look at the results, KPIs and learnings. Each campaign sets the ground rules for the next one.',
