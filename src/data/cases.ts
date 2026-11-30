@@ -1,6 +1,7 @@
 import type { ImageMetadata } from 'astro';
 
 import blueScarfBag from '../assets/images/cases/mosj-atelier/blue-scarf-bag.jpg';
+import blueMittensCloseup from '../assets/images/cases/mosj-atelier/blue-mittens-closeup.jpg';
 import blueScarfStanding from '../assets/images/cases/mosj-atelier/blue-scarf-standing.jpg';
 import greenSunglasses from '../assets/images/cases/mosj-atelier/green-sunglasses.jpg';
 import greenScarfDancing from '../assets/images/cases/mosj-atelier/green-scarf-dancing.jpg';
@@ -30,14 +31,16 @@ export interface CaseStudy {
   title: string;
   /** Eén zin voor het overzicht, zoekmachines en social shares. */
   summary: string;
-  /** Foto op de kaart in het overzicht en bovenaan de case. */
+  /** Foto op de kaart in het overzicht. */
   cover: CasePhoto;
+  /** Foto achter de kop bovenaan de case (met een donkere waas erover). */
+  heroBackground: ImageMetadata;
   about: readonly string[];
   challenge: readonly string[];
   approach: readonly string[];
   results: readonly CaseStat[];
   beyond: readonly string[];
-  /** Vimeo-link van de casevideo; speelt vanzelf bovenaan (anders staat daar de cover). Video's nooit in de repo. */
+  /** Vimeo-link van de casevideo; speelt vanzelf als eerste in de collage bij "our approach". Video's nooit in de repo. */
   caseVideo?: string;
   /** Vimeo-links van losse creator-video's; spelen vanzelf in de collage bij "our approach". */
   creatorVideos: readonly string[];
@@ -56,6 +59,7 @@ export const cases: readonly CaseStudy[] = [
     title: 'scarves & mittens',
     summary:
       'How we brought MOSJ Atelier’s colourful new scarves and mittens into the colder months, with 10 creators and 3.4M views.',
+    heroBackground: blueMittensCloseup,
     cover: { src: blueScarfBag, alt: 'A model in a long brown coat wearing a blue and brown striped MOSJ scarf, mittens and bag' },
     about: [
       'Meet MOSJ Atelier, founded by Mayumi and Josje with a simple idea: bringing more colour, ease and joy into everyday life.',

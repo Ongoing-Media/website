@@ -200,14 +200,22 @@ describe('our work', () => {
     expect(html).toContain('href="/our-work/"');
   });
 
-  it('case-pagina speelt de casevideo bovenaan vanzelf, stil en zonder bezoekers te volgen', () => {
+  it('case-pagina speelt de casevideo bij "our approach" vanzelf, stil en zonder bezoekers te volgen', () => {
     const html = page(pages.mosjCase);
-    const hero = html.slice(html.indexOf('<main'), html.indexOf('id="about-heading"'));
-    const src = hero.match(/<iframe[^>]+src="([^"]+)"/)?.[1].replaceAll('&amp;', '&');
+    const approach = html.slice(html.indexOf('id="approach-heading"'), html.indexOf('id="results-heading"'));
+    const src = approach.match(/<iframe[^>]+src="([^"]+)"/)?.[1].replaceAll('&amp;', '&');
     expect(src).toBeDefined();
     const url = new URL(src!);
     expect(url.hostname).toBe('player.vimeo.com');
     for (const key of ['autoplay', 'muted', 'loop', 'dnt']) expect(url.searchParams.get(key), key).toBe('1');
+    expect(approach).toMatch(/<iframe[^>]+loading="lazy"/);
+  });
+
+  it('case-pagina heeft een achtergrondfoto in de kop en geen video bovenaan', () => {
+    const html = page(pages.mosjCase);
+    const hero = html.slice(html.indexOf('<main'), html.indexOf('id="about-heading"'));
+    expect(hero).toContain('has-background');
+    expect(hero).not.toContain('<iframe');
   });
 
   it('staat met cases in de sitemap', () => {

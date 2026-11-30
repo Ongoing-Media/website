@@ -8,18 +8,22 @@ interface Props {
   size?: 'xl' | 'xl-plus' | '2xl' | '3xl';
   /** Het schuine deel op een nieuwe regel, iets ingesprongen. */
   stacked?: boolean;
+  /** Hele kop in Helvetica bold: het tweede deel ook dik en recht (wel in de accentkleur). */
+  allBold?: boolean;
+  /** Het tweede deel nooit over twee regels breken (bijv. "scarves & mittens"). */
+  keepTogether?: boolean;
   id?: string;
   class?: string;
 }
 
-const { bold, italic, level = 2, size = '2xl', stacked = false, id, class: className } = Astro.props;
+const { bold, italic, level = 2, size = '2xl', stacked = false, allBold = false, keepTogether = false, id, class: className } = Astro.props;
 const Tag = `h${level}` as const;
 const hasAside = Boolean(italic) || Astro.slots.has('aside');
 // Paginatitel (h1, op twee regels) komt bij het laden regel voor regel binnen; andere koppen bij het scrollen.
 const motion = level === 1 && stacked ? 'intro' : 'reveal';
 ---
 
-<Tag id={id} class:list={['split-heading', `size-${size}`, { stacked }, className]} data-motion={motion}>
+<Tag id={id} class:list={['split-heading', `size-${size}`, { stacked, 'all-bold': allBold, 'keep-together': keepTogether }, className]} data-motion={motion}>
   <span class="bold">{bold}</span>{hasAside && ' '}{
     hasAside && (
       <span class="italic">
@@ -55,6 +59,16 @@ const motion = level === 1 && stacked ? 'intro' : 'reveal';
     font-weight: 300;
     letter-spacing: -0.035em;
     color: var(--accent);
+  }
+
+  .all-bold .italic {
+    font-style: normal;
+    font-weight: 700;
+    letter-spacing: inherit;
+  }
+
+  .keep-together .italic {
+    white-space: nowrap;
   }
 
   .stacked .bold {
