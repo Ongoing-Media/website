@@ -51,9 +51,10 @@ describe('cases', () => {
 
   it('hebben het volledige verhaal en foto’s met omschrijving', () => {
     for (const item of cases) {
-      for (const part of [item.about, item.challenge, item.approach, item.beyond]) expect(part.length).toBeGreaterThan(0);
-      expect(item.results.length).toBeGreaterThan(0);
-      const photos = [item.cover, item.aboutPhoto, ...item.collagePhotos, ...item.streetPhotos];
+      for (const part of [item.about, item.challenge, item.beyond]) expect(part.length).toBeGreaterThan(0);
+      expect(item.approach).toHaveLength(3);
+      expect(item.results).toHaveLength(4);
+      const photos = [item.cover, item.challengePhoto, ...item.approach.map((step) => step.photo), ...item.streetPhotos];
       for (const photo of photos) expect(photo.alt.length).toBeGreaterThan(10);
     }
   });

@@ -14,15 +14,16 @@ interface Props {
   image?: { src: ImageMetadata; alt: string };
   /** Foto over de hele breedte achter de kop, met een donkere waas zodat de tekst leesbaar blijft. */
   background?: ImageMetadata;
-  headingSize?: '2xl' | '3xl';
+  /** Hoog blok (bijna schermvullend), voor een sterke kop met achtergrondfoto. */
+  tall?: boolean;
   /** Het schuine deel van de kop niet over twee regels breken. */
   keepTogether?: boolean;
 }
 
-const { tone, bold, italic, eyebrow, intro, image, background, headingSize = '3xl', keepTogether = false } = Astro.props;
+const { tone, bold, italic, eyebrow, intro, image, background, tall = false, keepTogether = false } = Astro.props;
 ---
 
-<Section tone={tone} top="small" compact class={background ? 'has-background' : undefined}>
+<Section tone={tone} top="small" compact class:list={[{ 'has-background': background, tall }]}>
   {
     background && (
       <div class="background" aria-hidden="true">
@@ -33,7 +34,7 @@ const { tone, bold, italic, eyebrow, intro, image, background, headingSize = '3x
   <div class:list={['container', 'hero', { 'with-image': image }]}>
     <div class="text">
       {eyebrow && <p class="eyebrow">{eyebrow}</p>}
-      <SplitHeading level={1} size={headingSize} bold={bold} italic={italic} keepTogether={keepTogether} stacked />
+      <SplitHeading level={1} size="3xl" bold={bold} italic={italic} keepTogether={keepTogether} stacked />
       {intro && <p class="lead" data-motion="intro-late">{intro}</p>}
       <slot />
     </div>
@@ -89,6 +90,10 @@ const { tone, bold, italic, eyebrow, intro, image, background, headingSize = '3x
   :global(.has-background) .hero {
     min-height: min(70vh, 34rem);
     align-content: end;
+  }
+
+  :global(.tall) .hero {
+    min-height: min(68vh, 44rem);
   }
 
   .text {

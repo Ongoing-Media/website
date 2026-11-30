@@ -7,7 +7,7 @@ import Photo from '../../components/Photo.astro';
 import VimeoLoop from '../../components/VimeoLoop.astro';
 import Button from '../../components/Button.astro';
 import CallToAction from '../../components/CallToAction.astro';
-import { cases, nextCase, type CasePhoto, type CaseStudy } from '../../data/cases';
+import { cases, nextCase, type CaseStudy } from '../../data/cases';
 import { caseRoute, routes } from '../../config/routes';
 
 export function getStaticPaths() {
@@ -20,19 +20,16 @@ interface Props {
 
 const { item } = Astro.props;
 const next = nextCase(item.slug);
-
-// Collage bij "our approach": eerst de casevideo, dan creator-video's en foto's om en om, zodat het speels gemengd oogt.
-type CollageItem = { video: string } | { photo: CasePhoto };
-const collage: CollageItem[] = item.caseVideo ? [{ video: item.caseVideo }] : [];
-for (let i = 0; i < Math.max(item.creatorVideos.length, item.collagePhotos.length); i++) {
-  if (item.creatorVideos[i]) collage.push({ video: item.creatorVideos[i] });
-  if (item.collagePhotos[i]) collage.push({ photo: item.collagePhotos[i] });
-}
-const collageSizes = '(min-width: 60rem) 28vw, 45vw';
-// Foto's in de rasters staan klein in beeld; grotere bestanden zijn niet nodig.
-const gridWidths = [360, 540, 720];
+// Grote videoblok: eerst de casevideo, dan de creator-video's.
+const videos = [...(item.caseVideo ? [item.caseVideo] : []), ...item.creatorVideos];
+// Foto's in blokken en rasters staan klein in beeld; grotere bestanden zijn niet nodig.
+const cardWidths = [360, 540, 720];
 ---
 
+<!--
+  Opbouw: sterke kop met foto, gecentreerde tekst, foto + tekstblok naast elkaar,
+  drie blokken, een groot videoblok en een groot blok met vier resultaten.
+-->
 <BaseLayout title={`${item.client}: ${item.title}`} description={item.summary} headerTone="plum">
   <PageHero
     tone="plum"
@@ -40,75 +37,91 @@ const gridWidths = [360, 540, 720];
     bold={item.client}
     italic={item.title}
     background={item.heroBackground}
-    headingSize="2xl"
+    tall
     keepTogether
   />
 
   <Section tone="white" labelledby="about-heading">
-    <div class="container split">
-      <div class="prose" data-motion="reveal">
-        <SplitHeading id="about-heading" size="xl" bold="about the" italic="brand" allBold />
-        {item.about.map((paragraph) => <p>{paragraph}</p>)}
-      </div>
-      <div class="side-photo" data-motion="fly">
-        <Photo src={item.aboutPhoto.src} alt={item.aboutPhoto.alt} sizes="(min-width: 60rem) 30vw, 80vw" motion="none" />
-      </div>
+    <div class="container centered" data-motion="reveal">
+      <SplitHeading id="about-heading" size="xl" bold="about the" italic="brand" allBold />
+      {item.about.map((paragraph) => <p>{paragraph}</p>)}
     </div>
   </Section>
 
-  <Section tone="cream" labelledby="challenge-heading">
-    <div class="container">
-      <div class="prose" data-motion="stagger">
+  <Section tone="white" top="none" labelledby="challenge-heading">
+    <div class="container duo">
+      <div class="card photo-card" data-motion="fly">
+        <Photo src={item.challengePhoto.src} alt={item.challengePhoto.alt} sizes="(min-width: 60rem) 45vw, 90vw" motion="none" fit="cover" />
+      </div>
+      <div class="card text-card cream" data-motion="reveal">
         <SplitHeading id="challenge-heading" size="xl" bold="the" italic="challenge" allBold />
         {item.challenge.map((paragraph) => <p>{paragraph}</p>)}
       </div>
     </div>
   </Section>
 
-  <Section tone="plum" labelledby="approach-heading" class="approach">
+  <Section tone="white" top="none" labelledby="approach-heading">
     <div class="container stack">
-      <div class="prose" data-motion="reveal">
-        <SplitHeading id="approach-heading" size="xl" bold="our" italic="approach" allBold />
-        {item.approach.map((paragraph) => <p>{paragraph}</p>)}
-      </div>
-
-      {
-        collage.length > 0 && (
-          <div class="collage" role="group" aria-label="Campaign content">
-            {collage.map((entry, index) => (
-              <div class="collage-item" data-motion="fly">
-                {'video' in entry ? (
-                  <VimeoLoop video={entry.video} title={`${item.client} campaign video ${index + 1}`} />
-                ) : (
-                  <Photo src={entry.photo.src} alt={entry.photo.alt} sizes={collageSizes} widths={gridWidths} motion="none" />
-                )}
+      <SplitHeading id="approach-heading" size="xl" bold="our" italic="approach" allBold />
+      <div class="trio" data-motion="stagger">
+        {
+          item.approach.map((step) => (
+            <article class="card step">
+              <Photo src={step.photo.src} alt={step.photo.alt} sizes="(min-width: 60rem) 30vw, 90vw" widths={cardWidths} motion="none" class="step-photo" />
+              <div class="step-text">
+                <h3>{step.title}</h3>
+                <p>{step.text}</p>
               </div>
-            ))}
-          </div>
-        )
-      }
+            </article>
+          ))
+        }
+      </div>
     </div>
   </Section>
 
-  <Section tone="lime" labelledby="results-heading">
-    <div class="container stack">
-      <SplitHeading id="results-heading" size="xl" bold="the" italic="results" allBold />
-      <dl class="results" data-motion="pop">
-        {
-          item.results.map((stat) => (
-            <div>
-              <dt>{stat.label}</dt>
-              <dd>{stat.value}</dd>
+  {
+    videos.length > 0 && (
+      <Section tone="white" top="none" labelledby="content-heading">
+        <div class="container">
+          <div class="card big plum-card">
+            <div class="big-intro" data-motion="reveal">
+              <SplitHeading id="content-heading" size="xl" bold="the" italic="content" allBold />
+              <p>{item.contentIntro}</p>
             </div>
-          ))
-        }
-      </dl>
+            <div class="videos">
+              {videos.map((video, index) => (
+                <div class="video" data-motion="fly">
+                  <VimeoLoop video={video} title={`${item.client} campaign video ${index + 1}`} />
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </Section>
+    )
+  }
+
+  <Section tone="white" top="none" labelledby="results-heading">
+    <div class="container">
+      <div class="card big lime-card">
+        <SplitHeading id="results-heading" size="xl" bold="the" italic="results" allBold />
+        <dl class="results" data-motion="pop">
+          {
+            item.results.map((stat) => (
+              <div>
+                <dt>{stat.label}</dt>
+                <dd>{stat.value}</dd>
+              </div>
+            ))
+          }
+        </dl>
+      </div>
     </div>
   </Section>
 
   <Section tone="cream" labelledby="beyond-heading">
     <div class="container stack">
-      <div class="prose" data-motion="reveal">
+      <div class="centered" data-motion="reveal">
         <SplitHeading id="beyond-heading" size="xl" bold="beyond" italic="the campaign" allBold />
         {item.beyond.map((paragraph) => <p>{paragraph}</p>)}
       </div>
@@ -117,7 +130,7 @@ const gridWidths = [360, 540, 720];
         item.streetPhotos.length > 0 && (
           <div class="street" role="group" aria-label="Creators wearing the collection" data-motion="stagger">
             {item.streetPhotos.map((photo) => (
-              <Photo src={photo.src} alt={photo.alt} sizes="(min-width: 60rem) 30vw, 45vw" widths={gridWidths} class="street-photo" />
+              <Photo src={photo.src} alt={photo.alt} sizes="(min-width: 60rem) 30vw, 45vw" widths={cardWidths} class="street-photo" />
             ))}
           </div>
         )
@@ -134,61 +147,130 @@ const gridWidths = [360, 540, 720];
 </BaseLayout>
 
 <style>
-  .split {
-    display: grid;
-    gap: 3rem;
-    align-items: center;
-  }
-
-  .side-photo {
-    --fly-x: 30vw;
-    --fly-rotate: 8deg;
-    --tilt: 2deg;
-    width: min(80%, 24rem);
-    justify-self: end;
-    transform: rotate(var(--tilt));
-  }
-
   .stack {
     display: grid;
-    gap: clamp(2.5rem, 6vw, 4rem);
+    gap: clamp(2rem, 5vw, 3rem);
   }
 
-  /* "Our approach" helemaal wit (de klasse zit op de <section> van Section, dus global). */
-  :global(section.approach) {
-    --fg: var(--color-white);
-    --accent: var(--color-white);
+  /* Gecentreerde tekst, zoals een intro midden op de pagina. */
+  .centered {
+    display: grid;
+    justify-items: center;
+    gap: 1.1em;
+    max-width: 46rem;
+    margin-inline: auto;
+    text-align: center;
+  }
+
+  /* Alle blokken en foto's met ronde hoeken. */
+  .card {
+    border-radius: var(--radius-card);
     overflow: hidden;
   }
 
-  /* Speelse collage: verspringende hoogtes en breedtes, lichte draai, en alles vliegt van opzij binnen. */
-  .collage {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 1rem;
-    align-items: start;
+  .cream {
+    background: var(--color-cream);
   }
 
-  .collage-item {
-    --fly-x: -40vw;
-    --fly-rotate: -12deg;
+  /* Foto links, tekstblok rechts. */
+  .duo {
+    display: grid;
+    gap: clamp(1rem, 2vw, 1.5rem);
+  }
+
+  .photo-card {
+    aspect-ratio: 4 / 5;
+  }
+
+  .text-card {
+    display: grid;
+    align-content: center;
+    gap: 1.1em;
+    padding: clamp(1.75rem, 5vw, 4rem);
+  }
+
+  /* Drie blokken naast elkaar. */
+  .trio {
+    display: grid;
+    gap: clamp(1rem, 2vw, 1.5rem);
+  }
+
+  .step {
+    display: grid;
+    grid-template-rows: auto 1fr;
+    background: var(--color-cream);
+  }
+
+  .step :global(.step-photo img) {
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+  }
+
+  .step-text {
+    display: grid;
+    align-content: start;
+    gap: 0.75rem;
+    padding: clamp(1.25rem, 3vw, 2rem);
+  }
+
+  .step h3 {
+    font-size: var(--text-lg);
+    letter-spacing: -0.02em;
+  }
+
+  /* Grote blokken. */
+  .big {
+    display: grid;
+    gap: clamp(2rem, 5vw, 3.5rem);
+    padding: clamp(1.75rem, 5vw, 4rem);
+  }
+
+  .plum-card {
+    --fg: var(--color-white);
+    --accent: var(--color-white);
+    background: var(--color-plum);
+    color: var(--fg);
+  }
+
+  .lime-card {
+    --accent: var(--color-plum);
+    background: var(--color-lime);
+    color: var(--color-plum);
+  }
+
+  .big-intro {
+    display: grid;
+    gap: 1rem;
+    max-width: 40rem;
+  }
+
+  /* Video's: lichte draai en verspringend, en ze vliegen van opzij binnen. */
+  .videos {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 16rem));
+    justify-content: center;
+    gap: clamp(1rem, 3vw, 2.5rem);
+  }
+
+  .video {
+    --fly-x: -30vw;
+    --fly-rotate: -10deg;
     --tilt: -2deg;
     transform: rotate(var(--tilt));
   }
 
-  .collage-item:nth-child(even) {
-    --fly-x: 40vw;
-    --fly-rotate: 12deg;
-    --tilt: 2.5deg;
-    margin-top: 4rem;
+  .video:nth-child(even) {
+    --fly-x: 30vw;
+    --fly-rotate: 10deg;
+    --tilt: 2deg;
+    margin-top: 3rem;
   }
 
-  .collage-item :global(img) {
-    aspect-ratio: 4 / 5;
-    object-fit: cover;
+  .video :global(.vimeo-loop) {
+    border-radius: var(--radius-card);
   }
 
-  /* Resultaten als vierkante tegels met ronde hoeken: lime cijfers op plum (geen oranje). */
+  /* Vier kleinere blokken in het grote resultatenblok. */
   .results {
     margin: 0;
     display: grid;
@@ -203,13 +285,12 @@ const gridWidths = [360, 540, 720];
     justify-content: flex-end;
     gap: 0.4rem;
     padding: clamp(1rem, 2.5vw, 1.75rem);
-    border-radius: clamp(1rem, 2.5vw, 1.75rem);
+    border-radius: var(--radius-card);
     background: var(--color-plum);
     color: var(--color-cream);
   }
 
   .results dt {
-    font-size: var(--text-base);
     font-style: italic;
   }
 
@@ -229,6 +310,11 @@ const gridWidths = [360, 540, 720];
     gap: clamp(0.75rem, 2vw, 1.5rem);
   }
 
+  .street :global(.street-photo) {
+    border-radius: var(--radius-card);
+    overflow: hidden;
+  }
+
   .street :global(.street-photo img) {
     aspect-ratio: 4 / 5;
     object-fit: cover;
@@ -242,8 +328,17 @@ const gridWidths = [360, 540, 720];
   }
 
   @media (min-width: 60rem) {
-    .split {
-      grid-template-columns: 1.3fr 1fr;
+    .duo {
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .photo-card {
+      aspect-ratio: auto;
+      min-height: 100%;
+    }
+
+    .trio {
+      grid-template-columns: repeat(3, 1fr);
     }
 
     .results {
@@ -252,50 +347,6 @@ const gridWidths = [360, 540, 720];
 
     .street {
       grid-template-columns: repeat(3, 1fr);
-    }
-
-    /* Breed scherm: zes plekken die zich herhalen, elk met eigen breedte, hoogte en draai. */
-    .collage {
-      grid-template-columns: repeat(12, 1fr);
-      gap: 2rem 1.5rem;
-    }
-
-    .collage-item:nth-child(6n + 1) {
-      grid-column: 1 / span 4;
-    }
-
-    .collage-item:nth-child(6n + 2) {
-      grid-column: 6 / span 3;
-      margin-top: 8rem;
-    }
-
-    .collage-item:nth-child(6n + 3) {
-      --fly-x: 40vw;
-      --fly-rotate: 10deg;
-      --tilt: -1.5deg;
-      grid-column: 10 / span 3;
-      margin-top: 2rem;
-    }
-
-    .collage-item:nth-child(6n + 4) {
-      --fly-x: -40vw;
-      --tilt: 3deg;
-      grid-column: 2 / span 3;
-      margin-top: -3rem;
-    }
-
-    .collage-item:nth-child(6n + 5) {
-      --fly-x: -30vw;
-      --fly-rotate: -8deg;
-      --tilt: -3deg;
-      grid-column: 5 / span 4;
-      margin-top: 5rem;
-    }
-
-    .collage-item:nth-child(6n) {
-      --tilt: 1.5deg;
-      grid-column: 10 / span 3;
-      margin-top: -1rem;
     }
   }
 </style>
