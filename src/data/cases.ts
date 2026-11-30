@@ -75,31 +75,29 @@ export const cases: readonly CaseStudy[] = [
       'With the launch of their newest collection of scarves and mittens, MOSJ Atelier was ready to bring its signature colours into the colder months. We partnered with the brand to lead its influencer and PR partnerships and maximise the impact of its campaigns.',
     ],
     challenge: [
-      'MOSJ Atelier is defined by the people who wear it. The brand has built a close-knit community, and its colourful striped bags have become a recognisable sight on the streets. On social media, the brand naturally generates plenty of earned media, with girls sharing their MOSJ looks and styling their favourite bags.',
-      'But there was one thing missing: control over the message. As these were organic mentions rather than paid collaborations, MOSJ Atelier had little influence over how its products and brand story were communicated.',
-      'With the launch of its scarves and mittens, we saw an opportunity to change that. For the first time, we wanted to go beyond simply showing off beautiful accessories and really bring the product story to life.',
-      'From highlighting the key USPs, think super-soft, non-itchy scarves that keep you warm without compromising on style, to showing how a pop of colour can bring joy to the colder, darker days ahead.',
-      'The goal? Create content that not only looked good, but made people understand why these pieces deserved a place in their winter wardrobe.',
+      'MOSJ Atelier is defined by the people who wear it. Its colourful striped bags have become a recognisable sight on the streets, and on social media girls naturally share their MOSJ looks and favourite bags.',
+      'But one thing was missing: control over the message. As these were organic mentions rather than paid collaborations, MOSJ Atelier had little influence over how its story was told.',
+      'The launch of the scarves and mittens was the chance to change that and bring the product story to life. From the key USPs, think super-soft, non-itchy scarves that keep you warm without compromising on style, to how a pop of colour brings joy to the colder, darker days ahead.',
+      'The goal? Content that not only looked good, but made people understand why these pieces deserved a place in their winter wardrobe.',
     ],
-    // TODO: titels en contentIntro zijn nog Lorem ipsum, tekst volgt van Michelle.
     approach: [
       {
-        title: 'Lorem ipsum',
-        text: 'We took the entire campaign off MOSJ Atelier’s hands, managing every step from start to finish.',
+        title: 'community',
+        text: 'We chose true fans of the brand: creators who had already posted about MOSJ Atelier organically, without a fee.',
         photo: { src: greenSunglasses, alt: 'A model in orange sunglasses holding green striped mittens to her face' },
       },
       {
-        title: 'Dolor sit amet',
-        text: 'From developing the campaign strategy and selecting the right creators to briefing, contracting, paid advertising and reporting. We brought together a group of creators who genuinely aligned with the brand and could translate the collection into relatable, engaging content.',
+        title: 'boosting',
+        text: 'We amplified the creator content with a small budget. Never overkill, but just enough to make sure every content piece got the attention it deserved.',
         photo: { src: greenScarfDancing, alt: 'A model dancing in a bomber jacket with a green striped scarf and mittens' },
       },
       {
-        title: 'Consectetur',
-        text: 'By combining authentic creator storytelling with a clear campaign message, we made sure the collection got the attention it deserved.',
+        title: 'learning',
+        text: 'This was the first creator campaign MOSJ Atelier ever did. The results were not the only objective: it was also about creating a foundation to build on.',
         photo: { src: pinkScarfFurCoat, alt: 'A model in a shaggy coat with a pink and navy striped scarf, balancing on one leg' },
       },
     ],
-    contentIntro: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.',
+    contentIntro: 'After the campaign, we held a recap session to look at the results, KPIs and learnings. Each campaign sets the ground rules for the next one.',
     results: [
       { value: '10', label: 'creators' },
       { value: '10', label: 'videos' },

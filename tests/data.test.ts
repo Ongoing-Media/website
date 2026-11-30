@@ -61,8 +61,16 @@ describe('cases', () => {
 
   it('MOSJ Atelier: USP-zin met komma’s in plaats van gedachtestreepjes', () => {
     const challenge = findCase('mosj-atelier')!.challenge.join(' ');
-    expect(challenge).toContain('From highlighting the key USPs, think super-soft, non-itchy scarves');
+    expect(challenge).toContain('think super-soft, non-itchy scarves that keep you warm');
     expect(challenge).not.toContain('–');
+  });
+
+  it('bevatten geen Lorem ipsum-opvultekst', () => {
+    expect(JSON.stringify(cases).toLowerCase()).not.toMatch(/lorem|ipsum|dolor sit/);
+  });
+
+  it('MOSJ Atelier: our approach is community, boosting en learning', () => {
+    expect(findCase('mosj-atelier')!.approach.map((step) => step.title)).toEqual(['community', 'boosting', 'learning']);
   });
 
   it('MOSJ Atelier heeft de juiste resultaten', () => {

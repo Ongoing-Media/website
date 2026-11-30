@@ -23,37 +23,53 @@ interface Props {
 const { tone, bold, italic, eyebrow, intro, image, background, tall = false, keepTogether = false } = Astro.props;
 ---
 
-<Section tone={tone} top="small" compact class:list={[{ 'has-background': background, tall }]}>
-  {
-    background && (
-      <div class="background" aria-hidden="true">
-        <Photo src={background} alt="" sizes="100vw" widths={[640, 960, 1280]} priority motion="zoom" fit="cover" />
+<!-- Met achtergrondfoto wordt de kop een los blok met ronde hoeken op een witte pagina. -->
+<Section tone={background ? 'white' : tone} top="small" compact>
+  <div class="container">
+    <div class:list={['hero', { 'with-image': image, card: background, tall }]} data-tone={background ? tone : undefined}>
+      {
+        background && (
+          <div class="background" aria-hidden="true">
+            <Photo src={background} alt="" sizes="100vw" widths={[640, 960, 1280]} priority motion="zoom" fit="cover" />
+          </div>
+        )
+      }
+      <div class="text">
+        {eyebrow && <p class="eyebrow">{eyebrow}</p>}
+        <SplitHeading level={1} size="3xl" bold={bold} italic={italic} keepTogether={keepTogether} stacked />
+        {intro && <p class="lead" data-motion="intro-late">{intro}</p>}
+        <slot />
       </div>
-    )
-  }
-  <div class:list={['container', 'hero', { 'with-image': image }]}>
-    <div class="text">
-      {eyebrow && <p class="eyebrow">{eyebrow}</p>}
-      <SplitHeading level={1} size="3xl" bold={bold} italic={italic} keepTogether={keepTogether} stacked />
-      {intro && <p class="lead" data-motion="intro-late">{intro}</p>}
-      <slot />
+      {
+        image && (
+          <div class="hero-photo-wrap" data-motion="drift">
+            <Photo src={image.src} alt={image.alt} sizes="(min-width: 60rem) 30vw, 80vw" priority motion="none" class="hero-photo" />
+          </div>
+        )
+      }
     </div>
-    {
-      image && (
-        <div class="hero-photo-wrap" data-motion="drift">
-          <Photo src={image.src} alt={image.alt} sizes="(min-width: 60rem) 30vw, 80vw" priority motion="none" class="hero-photo" />
-        </div>
-      )
-    }
   </div>
 </Section>
 
 <style>
-  /* Achtergrondfoto: vult het hele blok, met een waas in de kleur van het blok eroverheen. */
-  :global(.has-background) {
+  /* Los blok met achtergrondfoto: ronde hoeken, tekst onderin. */
+  .card {
     overflow: hidden;
+    min-height: min(60vh, 34rem);
+    align-content: end;
+    padding: clamp(1.5rem, 4vw, 3.5rem);
+    border-radius: var(--radius-card);
   }
 
+  .card.tall {
+    min-height: min(68vh, 44rem);
+  }
+
+  .card .text {
+    position: relative;
+  }
+
+  /* Achtergrondfoto: vult het hele blok, met een waas in de kleur van het blok eroverheen. */
   .background {
     position: absolute;
     inset: 0;
@@ -84,16 +100,6 @@ const { tone, bold, italic, eyebrow, intro, image, background, tall = false, kee
     position: relative;
     display: grid;
     gap: 2.5rem;
-  }
-
-  /* Met achtergrondfoto: het blok wordt hoger, de tekst staat onderin. */
-  :global(.has-background) .hero {
-    min-height: min(70vh, 34rem);
-    align-content: end;
-  }
-
-  :global(.tall) .hero {
-    min-height: min(68vh, 44rem);
   }
 
   .text {

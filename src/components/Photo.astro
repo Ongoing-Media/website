@@ -10,8 +10,8 @@ interface Props {
   sizes: string;
   widths?: number[];
   priority?: boolean;
-  /** Animatie: `image` = onthullen bij scrollen, `zoom` = uitzoomen bij scrollen, `none` = stil. */
-  motion?: 'image' | 'zoom' | 'none';
+  /** Animatie: `image` = onthullen bij scrollen, `zoom` = uitzoomen bij scrollen, `zoom-in` = licht inzoomen bij scrollen, `none` = stil. */
+  motion?: 'image' | 'zoom' | 'zoom-in' | 'none';
   /** `cover`: vult het hele vlak van de ouder (bijv. als achtergrond), bijsnijden waar nodig. */
   fit?: 'natural' | 'cover';
   class?: string;

@@ -30,7 +30,7 @@ const cardWidths = [360, 540, 720];
   Opbouw: sterke kop met foto, gecentreerde tekst, foto + tekstblok naast elkaar,
   drie blokken, een groot videoblok en een groot blok met vier resultaten.
 -->
-<BaseLayout title={`${item.client}: ${item.title}`} description={item.summary} headerTone="plum">
+<BaseLayout title={`${item.client}: ${item.title}`} description={item.summary} headerTone="white">
   <PageHero
     tone="plum"
     eyebrow="our work"
@@ -50,8 +50,8 @@ const cardWidths = [360, 540, 720];
 
   <Section tone="white" top="none" labelledby="challenge-heading">
     <div class="container duo">
-      <div class="card photo-card" data-motion="fly">
-        <Photo src={item.challengePhoto.src} alt={item.challengePhoto.alt} sizes="(min-width: 60rem) 45vw, 90vw" motion="none" fit="cover" />
+      <div class="card photo-card">
+        <Photo src={item.challengePhoto.src} alt={item.challengePhoto.alt} sizes="(min-width: 60rem) 45vw, 90vw" motion="zoom-in" fit="cover" />
       </div>
       <div class="card text-card cream" data-motion="reveal">
         <SplitHeading id="challenge-heading" size="xl" bold="the" italic="challenge" allBold />
@@ -83,14 +83,14 @@ const cardWidths = [360, 540, 720];
     videos.length > 0 && (
       <Section tone="white" top="none" labelledby="content-heading">
         <div class="container">
-          <div class="card big plum-card">
+          <div class="card big plum-card content">
             <div class="big-intro" data-motion="reveal">
               <SplitHeading id="content-heading" size="xl" bold="the" italic="content" allBold />
               <p>{item.contentIntro}</p>
             </div>
             <div class="videos">
               {videos.map((video, index) => (
-                <div class="video" data-motion="fly">
+                <div class="video" data-motion="reveal">
                   <VimeoLoop video={video} title={`${item.client} campaign video ${index + 1}`} />
                 </div>
               ))}
@@ -104,13 +104,13 @@ const cardWidths = [360, 540, 720];
   <Section tone="white" top="none" labelledby="results-heading">
     <div class="container">
       <div class="card big lime-card">
-        <SplitHeading id="results-heading" size="xl" bold="the" italic="results" allBold />
-        <dl class="results" data-motion="pop">
+        <SplitHeading id="results-heading" size="2xl" bold="the" italic="results" allBold />
+        <dl class="results">
           {
             item.results.map((stat) => (
               <div>
-                <dt>{stat.label}</dt>
-                <dd>{stat.value}</dd>
+                <dt data-motion="zoom-in">{stat.label}</dt>
+                <dd data-motion="zoom-in">{stat.value}</dd>
               </div>
             ))
           }
@@ -119,8 +119,8 @@ const cardWidths = [360, 540, 720];
     </div>
   </Section>
 
-  <Section tone="cream" labelledby="beyond-heading">
-    <div class="container stack">
+  <Section tone="cream" top="none" labelledby="beyond-heading">
+    <div class="container stack beyond">
       <div class="centered" data-motion="reveal">
         <SplitHeading id="beyond-heading" size="xl" bold="beyond" italic="the campaign" allBold />
         {item.beyond.map((paragraph) => <p>{paragraph}</p>)}
@@ -148,8 +148,14 @@ const cardWidths = [360, 540, 720];
 
 <style>
   .stack {
+    --stack-gap: clamp(2rem, 5vw, 3rem);
     display: grid;
-    gap: clamp(2rem, 5vw, 3rem);
+    gap: var(--stack-gap);
+  }
+
+  /* Evenveel ruimte boven de tekst als tussen de tekst en de foto's. */
+  .beyond {
+    padding-top: var(--stack-gap);
   }
 
   /* Gecentreerde tekst, zoals een intro midden op de pagina. */
@@ -244,30 +250,24 @@ const cardWidths = [360, 540, 720];
     max-width: 40rem;
   }
 
-  /* Video's: lichte draai en verspringend, en ze vliegen van opzij binnen. */
+  /* Video's recht naast de tekst. */
   .videos {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 16rem));
-    justify-content: center;
-    gap: clamp(1rem, 3vw, 2.5rem);
+    display: flex;
+    flex-wrap: wrap;
+    gap: clamp(1rem, 2vw, 1.5rem);
   }
 
   .video {
-    --fly-x: -30vw;
-    --fly-rotate: -10deg;
-    --tilt: -2deg;
-    transform: rotate(var(--tilt));
-  }
-
-  .video:nth-child(even) {
-    --fly-x: 30vw;
-    --fly-rotate: 10deg;
-    --tilt: 2deg;
-    margin-top: 3rem;
+    width: 15rem;
+    max-width: 100%;
   }
 
   .video :global(.vimeo-loop) {
     border-radius: var(--radius-card);
+  }
+
+  .photo-card :global(img) {
+    --zoom-to: 1.1;
   }
 
   /* Vier kleinere blokken in het grote resultatenblok. */
@@ -290,6 +290,15 @@ const cardWidths = [360, 540, 720];
     color: var(--color-cream);
   }
 
+  /* Cijfers en tekst zoomen in terwijl je erlangs scrolt. */
+  .results dt,
+  .results dd {
+    --zoom-from: 0.7;
+    --zoom-to: 1;
+    transform-origin: left bottom;
+    animation-range: entry 0% cover 45%;
+  }
+
   .results dt {
     font-style: italic;
   }
@@ -301,7 +310,7 @@ const cardWidths = [360, 540, 720];
     font-weight: 700;
     line-height: 0.95;
     letter-spacing: -0.05em;
-    color: var(--color-lime);
+    color: var(--color-white);
   }
 
   .street {
@@ -339,6 +348,11 @@ const cardWidths = [360, 540, 720];
 
     .trio {
       grid-template-columns: repeat(3, 1fr);
+    }
+
+    .content {
+      grid-template-columns: 1fr auto;
+      align-items: center;
     }
 
     .results {

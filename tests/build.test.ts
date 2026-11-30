@@ -211,10 +211,11 @@ describe('our work', () => {
     expect(approach).toMatch(/<iframe[^>]+loading="lazy"/);
   });
 
-  it('case-pagina heeft een achtergrondfoto in de kop en geen video bovenaan', () => {
+  it('case-pagina heeft bovenaan een los blok met achtergrondfoto en geen video', () => {
     const html = page(pages.mosjCase);
     const hero = html.slice(html.indexOf('<main'), html.indexOf('id="about-heading"'));
-    expect(hero).toContain('has-background');
+    expect(hero).toMatch(/class="hero card tall[^"]*" data-tone="plum"/);
+    expect(hero).toContain('class="background"');
     expect(hero).not.toContain('<iframe');
   });
 
