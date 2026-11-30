@@ -75,8 +75,9 @@ const loops = [0, 1, 2, 3];
   .pill {
     padding: 0.4em 1.2em;
     border-radius: var(--radius-pill);
-    background: var(--color-lime);
-    color: var(--color-plum);
+    /* Accentkleur van het vlak (plum op beige, lime op plum): nooit lime op licht of naast oranje. */
+    background: var(--accent);
+    color: var(--bg);
     font-size: var(--text-lg);
     font-style: italic;
     white-space: nowrap;
