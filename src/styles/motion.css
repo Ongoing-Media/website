@@ -13,7 +13,8 @@
    data-motion="zoom"      foto die uitzoomt terwijl je erlangs scrolt
    data-motion="fly"       blok dat schuin van opzij binnenvliegt bij het scrollen
                            (richting en draai via --fly-x en --fly-rotate, eindhoek via --tilt)
-   data-motion="pop"       lijst waarvan de items groot opveren zodra ze in beeld scrollen */
+   data-motion="zoom-in"   zoomt licht in terwijl je erlangs scrolt (bij een foto: de foto in zijn kader);
+                           van/naar-grootte via --zoom-from en --zoom-to */
 
 @keyframes motion-rise {
   from {
@@ -76,17 +77,12 @@
   }
 }
 
-@keyframes motion-pop {
+@keyframes motion-zoom-in {
   from {
-    opacity: 0;
-    transform: translateY(1.5rem) scale(0.6);
-  }
-  70% {
-    transform: scale(1.06);
+    transform: scale(var(--zoom-from, 1));
   }
   to {
-    opacity: 1;
-    transform: none;
+    transform: scale(var(--zoom-to, 1.08));
   }
 }
 
@@ -203,14 +199,10 @@
       animation-range: entry 0% cover 35%;
     }
 
-    [data-motion='pop'] > * {
-      animation: motion-pop linear both;
+    [data-motion='zoom-in']:not(picture),
+    picture[data-motion='zoom-in'] img {
+      animation: motion-zoom-in linear both;
       animation-timeline: view();
-      animation-range: entry 10% cover 30%;
-    }
-
-    [data-motion='pop'] > :nth-child(even) {
-      animation-range: entry 20% cover 38%;
     }
 
     [data-motion='zoom'] img {
