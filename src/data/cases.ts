@@ -18,6 +18,13 @@ export interface CasePhoto {
   alt: string;
 }
 
+/** Eén blok uit "our approach": korte titel, tekst en een foto. */
+export interface CaseStep {
+  title: string;
+  text: string;
+  photo: CasePhoto;
+}
+
 export interface CaseStat {
   value: string;
   label: string;
@@ -37,17 +44,18 @@ export interface CaseStudy {
   heroBackground: ImageMetadata;
   about: readonly string[];
   challenge: readonly string[];
-  approach: readonly string[];
+  /** Drie blokken naast elkaar. */
+  approach: readonly CaseStep[];
+  /** Korte inleiding boven het grote blok met video's. */
+  contentIntro: string;
   results: readonly CaseStat[];
   beyond: readonly string[];
-  /** Vimeo-link van de casevideo; speelt vanzelf als eerste in de collage bij "our approach". Video's nooit in de repo. */
+  /** Vimeo-link van de casevideo; speelt vanzelf als eerste in het grote videoblok. Video's nooit in de repo. */
   caseVideo?: string;
-  /** Vimeo-links van losse creator-video's; spelen vanzelf in de collage bij "our approach". */
+  /** Vimeo-links van losse creator-video's; spelen vanzelf in het grote videoblok. */
   creatorVideos: readonly string[];
-  /** Foto naast "about the brand". */
-  aboutPhoto: CasePhoto;
-  /** Foto's die samen met de creator-video's in de collage bij "our approach" binnenvliegen. */
-  collagePhotos: readonly CasePhoto[];
+  /** Foto links naast het tekstblok van "the challenge". */
+  challengePhoto: CasePhoto;
   /** Streetstyle-foto's van creators, als raster onder "beyond the campaign". */
   streetPhotos: readonly CasePhoto[];
 }
@@ -73,11 +81,25 @@ export const cases: readonly CaseStudy[] = [
       'From highlighting the key USPs, think super-soft, non-itchy scarves that keep you warm without compromising on style, to showing how a pop of colour can bring joy to the colder, darker days ahead.',
       'The goal? Create content that not only looked good, but made people understand why these pieces deserved a place in their winter wardrobe.',
     ],
+    // TODO: titels en contentIntro zijn nog Lorem ipsum, tekst volgt van Michelle.
     approach: [
-      'We took the entire campaign off MOSJ Atelier’s hands, managing every step from start to finish.',
-      'From developing the campaign strategy and selecting the right creators to briefing, contracting, paid advertising and reporting. We brought together a group of creators who genuinely aligned with the brand and could translate the collection into relatable, engaging content.',
-      'By combining authentic creator storytelling with a clear campaign message, we made sure the collection got the attention it deserved.',
+      {
+        title: 'Lorem ipsum',
+        text: 'We took the entire campaign off MOSJ Atelier’s hands, managing every step from start to finish.',
+        photo: { src: greenSunglasses, alt: 'A model in orange sunglasses holding green striped mittens to her face' },
+      },
+      {
+        title: 'Dolor sit amet',
+        text: 'From developing the campaign strategy and selecting the right creators to briefing, contracting, paid advertising and reporting. We brought together a group of creators who genuinely aligned with the brand and could translate the collection into relatable, engaging content.',
+        photo: { src: greenScarfDancing, alt: 'A model dancing in a bomber jacket with a green striped scarf and mittens' },
+      },
+      {
+        title: 'Consectetur',
+        text: 'By combining authentic creator storytelling with a clear campaign message, we made sure the collection got the attention it deserved.',
+        photo: { src: pinkScarfFurCoat, alt: 'A model in a shaggy coat with a pink and navy striped scarf, balancing on one leg' },
+      },
     ],
+    contentIntro: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.',
     results: [
       { value: '10', label: 'creators' },
       { value: '10', label: 'videos' },
@@ -90,12 +112,7 @@ export const cases: readonly CaseStudy[] = [
     ],
     caseVideo: 'https://vimeo.com/1251379724',
     creatorVideos: [],
-    aboutPhoto: { src: blueScarfStanding, alt: 'A model in an oversized pinstripe shirt with a blue and brown striped scarf and mittens' },
-    collagePhotos: [
-      { src: greenSunglasses, alt: 'A model in orange sunglasses holding green striped mittens to her face' },
-      { src: greenScarfDancing, alt: 'A model dancing in a bomber jacket with a green striped scarf and mittens' },
-      { src: pinkScarfFurCoat, alt: 'A model in a shaggy coat with a pink and navy striped scarf, balancing on one leg' },
-    ],
+    challengePhoto: { src: blueScarfStanding, alt: 'A model in an oversized pinstripe shirt with a blue and brown striped scarf and mittens' },
     streetPhotos: [
       { src: pinkScarfLamppost, alt: 'A creator in a pink coat and pink striped scarf leaning against an Amsterdam lamppost' },
       { src: redScarfDoorway, alt: 'A creator in a brown jacket with a red striped scarf in front of an Amsterdam canal house' },

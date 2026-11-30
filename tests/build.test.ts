@@ -192,7 +192,7 @@ describe('our work', () => {
 
   it('case-pagina vertelt het hele verhaal met resultaten', () => {
     const html = page(pages.mosjCase);
-    for (const heading of ['about-heading', 'challenge-heading', 'approach-heading', 'results-heading', 'beyond-heading']) {
+    for (const heading of ['about-heading', 'challenge-heading', 'approach-heading', 'content-heading', 'results-heading', 'beyond-heading']) {
       expect(html).toContain(`id="${heading}"`);
     }
     expect(html).toContain('3.4M');
@@ -200,9 +200,9 @@ describe('our work', () => {
     expect(html).toContain('href="/our-work/"');
   });
 
-  it('case-pagina speelt de casevideo bij "our approach" vanzelf, stil en zonder bezoekers te volgen', () => {
+  it('case-pagina speelt de casevideo in het videoblok vanzelf, stil en zonder bezoekers te volgen', () => {
     const html = page(pages.mosjCase);
-    const approach = html.slice(html.indexOf('id="approach-heading"'), html.indexOf('id="results-heading"'));
+    const approach = html.slice(html.indexOf('id="content-heading"'), html.indexOf('id="results-heading"'));
     const src = approach.match(/<iframe[^>]+src="([^"]+)"/)?.[1].replaceAll('&amp;', '&');
     expect(src).toBeDefined();
     const url = new URL(src!);
