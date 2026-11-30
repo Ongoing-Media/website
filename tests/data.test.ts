@@ -53,9 +53,15 @@ describe('cases', () => {
     for (const item of cases) {
       for (const part of [item.about, item.challenge, item.approach, item.beyond]) expect(part.length).toBeGreaterThan(0);
       expect(item.results.length).toBeGreaterThan(0);
-      const photos = [item.cover, ...item.campaignPhotos, ...item.creatorPhotos];
+      const photos = [item.cover, item.aboutPhoto, ...item.collagePhotos, ...item.streetPhotos];
       for (const photo of photos) expect(photo.alt.length).toBeGreaterThan(10);
     }
+  });
+
+  it('MOSJ Atelier: USP-zin met komma’s in plaats van gedachtestreepjes', () => {
+    const challenge = findCase('mosj-atelier')!.challenge.join(' ');
+    expect(challenge).toContain('From highlighting the key USPs, think super-soft, non-itchy scarves');
+    expect(challenge).not.toContain('–');
   });
 
   it('MOSJ Atelier heeft de juiste resultaten', () => {

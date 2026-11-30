@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { buildVimeoEmbedUrl, buildVimeoPageUrl, parseVimeo } from '../src/lib/vimeo';
+import { buildVimeoLoopUrl, parseVimeo } from '../src/lib/vimeo';
 
 describe('parseVimeo', () => {
   it.each([
@@ -24,25 +24,16 @@ describe('parseVimeo', () => {
   );
 });
 
-describe('buildVimeoEmbedUrl', () => {
-  it('vraagt Vimeo om bezoekers niet te volgen', () => {
-    const url = new URL(buildVimeoEmbedUrl({ id: '1' }));
+describe('buildVimeoLoopUrl', () => {
+  it('speelt vanzelf, stil en steeds opnieuw, zonder knoppen, en volgt bezoekers niet', () => {
+    const url = new URL(buildVimeoLoopUrl({ id: '1' }));
     expect(url.origin + url.pathname).toBe('https://player.vimeo.com/video/1');
-    expect(url.searchParams.get('dnt')).toBe('1');
-    expect(url.searchParams.has('autoplay')).toBe(false);
+    for (const key of ['background', 'autoplay', 'muted', 'loop', 'dnt']) expect(url.searchParams.get(key), key).toBe('1');
+    expect(url.searchParams.get('autopause')).toBe('0');
     expect(url.searchParams.has('h')).toBe(false);
   });
 
-  it('neemt de privé-sleutel en autoplay mee', () => {
-    const url = new URL(buildVimeoEmbedUrl({ id: '1', hash: 'abc' }, { autoplay: true }));
-    expect(url.searchParams.get('h')).toBe('abc');
-    expect(url.searchParams.get('autoplay')).toBe('1');
-  });
-});
-
-describe('buildVimeoPageUrl', () => {
-  it('maakt een gewone Vimeo-link', () => {
-    expect(buildVimeoPageUrl({ id: '1' })).toBe('https://vimeo.com/1');
-    expect(buildVimeoPageUrl({ id: '1', hash: 'abc' })).toBe('https://vimeo.com/1/abc');
+  it('neemt de privé-sleutel van een unlisted video mee', () => {
+    expect(new URL(buildVimeoLoopUrl({ id: '1', hash: 'abc' })).searchParams.get('h')).toBe('abc');
   });
 });
