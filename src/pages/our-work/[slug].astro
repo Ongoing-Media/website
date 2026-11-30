@@ -30,44 +30,44 @@ const cardWidths = [360, 540, 720];
   Opbouw: sterke kop met foto, gecentreerde tekst, foto + tekstblok naast elkaar,
   drie blokken, een groot videoblok en een groot blok met vier resultaten.
 -->
-<BaseLayout title={`${item.client}: ${item.title}`} description={item.summary} headerTone="plum">
+<BaseLayout title={`${item.client}: ${item.title}`} description={item.summary} headerTone="brown-plain">
   <PageHero
     tone="plum"
     eyebrow="our work"
     bold={item.client}
     italic={item.title}
     background={item.heroBackground}
-    pageTone="plum"
+    pageTone="brown-plain"
     tall
     keepTogether
   />
 
-  <Section tone="plum" top="none" compact labelledby="about-heading">
+  <Section tone="brown-plain" top="none" compact labelledby="about-heading">
     <div class="container centered" data-motion="reveal">
       <SplitHeading id="about-heading" size="xl" bold="about the" italic="brand" allBold />
       {item.about.map((paragraph) => <p>{paragraph}</p>)}
     </div>
   </Section>
 
-  <Section tone="plum" top="none" compact labelledby="challenge-heading">
+  <Section tone="brown-plain" top="none" compact labelledby="challenge-heading">
     <div class="container duo">
       <div class="card photo-card">
         <Photo src={item.challengePhoto.src} alt={item.challengePhoto.alt} sizes="(min-width: 60rem) 45vw, 90vw" motion="zoom-in" fit="cover" />
       </div>
-      <div class="card text-card" data-tone="cream" data-motion="reveal">
+      <div class="card text-card" data-tone="cream-plain" data-motion="reveal">
         <SplitHeading id="challenge-heading" size="xl" bold="the" italic="challenge" allBold />
         {item.challenge.map((paragraph) => <p>{paragraph}</p>)}
       </div>
     </div>
   </Section>
 
-  <Section tone="plum" top="none" compact labelledby="approach-heading">
+  <Section tone="brown-plain" top="none" compact labelledby="approach-heading">
     <div class="container stack">
       <SplitHeading id="approach-heading" size="xl" bold="our" italic="approach" allBold />
       <div class="trio" data-motion="stagger">
         {
           item.approach.map((step) => (
-            <article class="card step" data-tone="cream">
+            <article class="card step" data-tone="cream-plain">
               <Photo src={step.photo.src} alt={step.photo.alt} sizes="(min-width: 60rem) 30vw, 90vw" widths={cardWidths} motion="none" class="step-photo" />
               <div class="step-text">
                 <h3>{step.title}</h3>
@@ -82,9 +82,9 @@ const cardWidths = [360, 540, 720];
 
   {
     videos.length > 0 && (
-      <Section tone="plum" top="none" compact labelledby="content-heading">
+      <Section tone="brown-plain" top="none" compact labelledby="content-heading">
         <div class="container">
-          <div class="card big content" data-tone="brown">
+          <div class="card big content" data-tone="cream-plain">
             <div class="big-intro" data-motion="reveal">
               <SplitHeading id="content-heading" size="xl" bold="the" italic="content" allBold />
               <p>{item.contentIntro}</p>
@@ -102,9 +102,9 @@ const cardWidths = [360, 540, 720];
     )
   }
 
-  <Section tone="plum" top="none" compact labelledby="results-heading">
+  <Section tone="brown-plain" top="none" compact labelledby="results-heading">
     <div class="container">
-      <div class="card big" data-tone="lime">
+      <div class="card big" data-tone="cream-plain">
         <SplitHeading id="results-heading" size="2xl" bold="the" italic="results" allBold />
         <dl class="results">
           {
@@ -120,7 +120,7 @@ const cardWidths = [360, 540, 720];
     </div>
   </Section>
 
-  <Section tone="cream" top="none" labelledby="beyond-heading">
+  <Section tone="brown-plain" top="none" labelledby="beyond-heading">
     <div class="container stack beyond">
       <div class="centered" data-motion="reveal">
         <SplitHeading id="beyond-heading" size="xl" bold="beyond" italic="the campaign" allBold />
@@ -144,7 +144,7 @@ const cardWidths = [360, 540, 720];
     </div>
   </Section>
 
-  <CallToAction />
+  <CallToAction tone="cream-plain" />
 </BaseLayout>
 
 <style>
@@ -227,10 +227,7 @@ const cardWidths = [360, 540, 720];
     padding: clamp(1.75rem, 5vw, 4rem);
   }
 
-  /* Videoblok: donkerbruin met witte tekst (geen oranje accent). */
-  .content {
-    --accent: var(--color-white);
-  }
+
 
   .big-intro {
     display: grid;
@@ -274,7 +271,7 @@ const cardWidths = [360, 540, 720];
     gap: 0.4rem;
     padding: clamp(1rem, 2.5vw, 1.75rem);
     border-radius: var(--radius-card);
-    background: var(--color-plum);
+    background: var(--color-brown);
     color: var(--color-cream);
   }
 
@@ -298,7 +295,7 @@ const cardWidths = [360, 540, 720];
     font-weight: 700;
     line-height: 0.95;
     letter-spacing: -0.05em;
-    color: var(--color-white);
+    color: var(--color-cream);
   }
 
   .street {
