@@ -36,8 +36,9 @@ const { tone, bold, italic, eyebrow, intro, image, background, pageTone = tone, 
           </div>
         )
       }
+      {background && eyebrow && <p class="eyebrow corner">{eyebrow}</p>}
       <div class="text">
-        {eyebrow && <p class="eyebrow">{eyebrow}</p>}
+        {!background && eyebrow && <p class="eyebrow">{eyebrow}</p>}
         <SplitHeading level={1} size="3xl" bold={bold} italic={italic} keepTogether={keepTogether} stacked />
         {intro && <p class="lead" data-motion="intro-late">{intro}</p>}
         <slot />
@@ -71,6 +72,14 @@ const { tone, bold, italic, eyebrow, intro, image, background, pageTone = tone, 
     position: relative;
   }
 
+  /* In het losse blok staat het kleine label rechtsboven in de hoek. */
+  .corner {
+    position: absolute;
+    top: clamp(1.5rem, 4vw, 3.5rem);
+    right: clamp(1.5rem, 4vw, 3.5rem);
+    z-index: 1;
+  }
+
   /* Achtergrondfoto: vult het hele blok, met een waas in de kleur van het blok eroverheen. */
   .background {
     position: absolute;
@@ -91,11 +100,11 @@ const { tone, bold, italic, eyebrow, intro, image, background, pageTone = tone, 
     content: '';
     position: absolute;
     inset: 0;
-    /* Donkerbruin naar de kleur van het blok: tekst blijft leesbaar en het blok tekent zich af op een plum pagina. */
+    /* Donkerbruine waas: de tekst blijft goed leesbaar. */
     background: linear-gradient(
       to right,
       color-mix(in srgb, var(--color-brown) 85%, transparent),
-      color-mix(in srgb, var(--bg) 45%, transparent)
+      color-mix(in srgb, var(--color-brown) 35%, transparent)
     );
   }
 

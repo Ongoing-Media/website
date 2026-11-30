@@ -211,6 +211,16 @@ describe('our work', () => {
     expect(approach).toMatch(/<iframe[^>]+loading="lazy"/);
   });
 
+  it('case-pagina gebruikt buiten het kopblok alleen beige en bruin', () => {
+    const html = page(pages.mosjCase);
+    const main = html.slice(html.indexOf('<main'), html.indexOf('</main>'));
+    const tones = [...main.matchAll(/data-tone="([\w-]+)"/g)].map((match) => match[1]);
+    // Het kopblok mag de groene accenten van plum houden; de rest is beige of bruin.
+    expect(tones.filter((tone) => tone === 'plum')).toHaveLength(1);
+    expect(tones.filter((tone) => tone !== 'plum').every((tone) => tone === 'brown-plain' || tone === 'cream-plain')).toBe(true);
+    expect(html).toMatch(/<header class="site-header" data-tone="brown-plain"/);
+  });
+
   it('case-pagina heeft bovenaan een los blok met achtergrondfoto en geen video', () => {
     const html = page(pages.mosjCase);
     const hero = html.slice(html.indexOf('<main'), html.indexOf('id="about-heading"'));

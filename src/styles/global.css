@@ -70,6 +70,23 @@
   --muted: rgb(47 13 5 / 0.75);
 }
 
+/* Rustige varianten met alleen beige en bruin (geen lime, oranje of plum), bijv. voor de case-pagina's. */
+[data-tone='brown-plain'] {
+  --bg: var(--color-brown);
+  --fg: var(--color-cream);
+  --accent: var(--color-cream);
+  --line: var(--color-cream);
+  --muted: rgb(247 248 223 / 0.75);
+}
+
+[data-tone='cream-plain'] {
+  --bg: var(--color-cream);
+  --fg: var(--color-ink);
+  --accent: var(--color-ink);
+  --line: var(--color-ink);
+  --muted: rgb(47 13 5 / 0.75);
+}
+
 [data-tone='lime'] {
   --bg: var(--color-lime);
   --fg: var(--color-plum);

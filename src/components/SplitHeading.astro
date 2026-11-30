@@ -8,7 +8,7 @@ interface Props {
   size?: 'xl' | 'xl-plus' | '2xl' | '3xl';
   /** Het schuine deel op een nieuwe regel, iets ingesprongen. */
   stacked?: boolean;
-  /** Hele kop in Helvetica bold: het tweede deel ook dik en recht (wel in de accentkleur). */
+  /** Hele kop in Helvetica bold en in één kleur: het tweede deel ook dik, recht en in de tekstkleur. */
   allBold?: boolean;
   /** Het tweede deel nooit over twee regels breken (bijv. "scarves & mittens"). */
   keepTogether?: boolean;
@@ -65,6 +65,7 @@ const motion = level === 1 && stacked ? 'intro' : 'reveal';
     font-style: normal;
     font-weight: 700;
     letter-spacing: inherit;
+    color: inherit;
   }
 
   .keep-together .italic {
