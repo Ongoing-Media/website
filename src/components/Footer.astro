@@ -11,8 +11,8 @@ const year = new Date().getFullYear();
 <footer class="site-footer" data-tone="brown">
   <div class="container grid">
     <div class="brand">
-      <Logo variant="white" width={180} />
-      <p class="tagline">{site.tagline}</p>
+      <Logo variant="green" width={180} />
+      <p class="tagline">{site.footerText}</p>
     </div>
 
     <ContactDetails />
@@ -39,7 +39,10 @@ const year = new Date().getFullYear();
 </footer>
 
 <style>
+  /* Footer: groen als enige accent (logo, beeldmerk, labels en klikbare tekst bij aanwijzen), nooit oranje. */
   .site-footer {
+    --accent: var(--color-lime);
+    --line: var(--color-lime);
     padding-block: clamp(3.5rem, 8vw, 6rem) 2rem;
   }
 
@@ -50,7 +53,7 @@ const year = new Date().getFullYear();
 
   .tagline {
     margin-top: 1.25rem;
-    max-width: 28ch;
+    max-width: 34ch;
     font-style: italic;
     font-weight: 300;
     font-size: var(--text-lg);
@@ -81,7 +84,7 @@ const year = new Date().getFullYear();
 
   .bottom :global(.footer-mark) {
     width: 3rem;
-    color: var(--fg);
+    color: var(--accent);
   }
 
   @media (min-width: 48rem) {
