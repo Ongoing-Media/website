@@ -17,7 +17,7 @@ interface Props {
   noindex?: boolean;
 }
 
-const { title, description = site.description, headerTone = 'white', noindex = false } = Astro.props;
+const { title, description = site.description, headerTone = 'cream', noindex = false } = Astro.props;
 const pageTitle = buildPageTitle(site.name, title);
 // Pagina's die niet in zoekmachines horen (zoals de 404) krijgen geen eigen officieel adres.
 const canonicalUrl = noindex ? undefined : absoluteUrl(Astro.url.pathname, Astro.site!);

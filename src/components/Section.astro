@@ -1,5 +1,6 @@
 ---
-export type Tone = 'plum' | 'brown' | 'white' | 'cream' | 'lime';
+// Huisstijl: nooit wit en nooit lime als achtergrond (lime alleen als accent).
+export type Tone = 'plum' | 'brown' | 'cream';
 
 interface Props {
   tone?: Tone;
@@ -11,7 +12,7 @@ interface Props {
   compact?: boolean;
 }
 
-const { tone = 'white', class: className, labelledby, top = 'default', compact = false } = Astro.props;
+const { tone = 'cream', class: className, labelledby, top = 'default', compact = false } = Astro.props;
 ---
 
 <section data-tone={tone} aria-labelledby={labelledby} class:list={['section', { compact }, `top-${top}`, className]}>
