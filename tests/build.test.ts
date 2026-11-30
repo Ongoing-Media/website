@@ -9,6 +9,8 @@ const page = (path: string) => readFileSync(join(dist, path), 'utf8');
 const pages = {
   home: 'index.html',
   whatWeDo: 'what-we-do/index.html',
+  ourWork: 'our-work/index.html',
+  mosjCase: 'our-work/mosj-atelier/index.html',
   whoWeAre: 'who-we-are/index.html',
   contact: 'contact/index.html',
   thanks: 'contact/thanks/index.html',
@@ -176,9 +178,36 @@ describe('menu en footer', () => {
     expect(html).not.toContain('Keizersgracht');
   });
 
-  it('heeft (nog) geen work-pagina of links ernaartoe', () => {
-    expect(existsSync(join(dist, 'work'))).toBe(false);
-    for (const path of Object.values(pages)) expect(page(path), path).not.toContain('href="/work/');
+  it('linkt in het menu naar our work', () => {
+    for (const path of Object.values(pages)) expect(page(path), path).toContain('href="/our-work/"');
+  });
+});
+
+describe('our work', () => {
+  it('toont de cases als kaarten die naar de eigen case-pagina linken', () => {
+    const html = page(pages.ourWork);
+    expect(html).toContain('href="/our-work/mosj-atelier/"');
+    expect(html).toContain('MOSJ Atelier');
+  });
+
+  it('case-pagina vertelt het hele verhaal met resultaten', () => {
+    const html = page(pages.mosjCase);
+    for (const heading of ['about-heading', 'challenge-heading', 'approach-heading', 'results-heading', 'beyond-heading']) {
+      expect(html).toContain(`id="${heading}"`);
+    }
+    expect(html).toContain('3.4M');
+    expect(html).toContain('€0.58');
+    expect(html).toContain('href="/our-work/"');
+  });
+
+  it('case-pagina laadt geen Vimeo voordat iemand op afspelen klikt', () => {
+    expect(page(pages.mosjCase)).not.toContain('<iframe');
+  });
+
+  it('staat met cases in de sitemap', () => {
+    const xml = page('sitemap.xml');
+    expect(xml).toContain('<loc>https://ongoingmedia.nl/our-work/</loc>');
+    expect(xml).toContain('<loc>https://ongoingmedia.nl/our-work/mosj-atelier/</loc>');
   });
 });
 
