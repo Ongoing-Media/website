@@ -27,6 +27,11 @@ describe('repo', () => {
     expect(toml).toMatch(/from = "\/about"\s+to = "\/who-we-are\/"\s+status = 301/);
   });
 
+  it('laat alleen de Vimeo-speler toe als ingesloten video (CSP)', () => {
+    const toml = readFileSync('netlify.toml', 'utf8');
+    expect(toml).toContain('frame-src https://player.vimeo.com;');
+  });
+
   // Alleen foto's waar we de rechten van hebben: wat niet meer op de site staat, hoort ook niet in de repo.
   it('bevat alleen foto’s die op een pagina gebruikt worden', () => {
     const photos = files.filter((file) => file.startsWith('src/assets/images/'));
@@ -35,7 +40,7 @@ describe('repo', () => {
       .map((file) => readFileSync(file, 'utf8'))
       .join('\n');
     expect(photos.length).toBeGreaterThan(0);
-    for (const photo of photos) expect(code, photo).toContain(`assets/images/${photo.split('/').pop()}`);
+    for (const photo of photos) expect(code, photo).toContain(photo.replace(/^src\//, ''));
   });
 
   it('bevat geen sleutels of wachtwoorden', () => {

@@ -32,7 +32,7 @@ Deze afspraken gelden bij elke sessie, voor iedereen die aan dit project werkt:
 
 - `src/config/site.ts` — gedeelde sitegegevens (naam, taal, e-mail, adres, lettertype-kit). Gebruik dit in plaats van de naam los over te typen.
 - `src/config/routes.ts` — alle adressen binnen de site en het menu
-- `src/data/` — inhoud: diensten (`services.ts`)
+- `src/data/` — inhoud: diensten (`services.ts`), cases (`cases.ts`)
 - `src/lib/` — gedeelde hulpfuncties (met tests), o.a. sitemap
 - `src/components/` — herbruikbare bouwstenen (Section, SplitHeading, Photo, Button, ContactForm, ContactDetails, …)
 - `src/styles/global.css` — huisstijl: kleuren, lettertype, basisopmaak; `motion.css` — animaties (via `data-motion`)
@@ -46,5 +46,5 @@ Deze afspraken gelden bij elke sessie, voor iedereen die aan dit project werkt:
 
 - De site is **Engelstalig**. Lettertype: Helvetica LT Pro via Adobe Fonts (kit in `site.ts`).
 - Lime (`#9FFF3E`) alleen op donkere achtergronden; op licht is het onleesbaar.
-- De pagina **Work** (cases met Vimeo-video's) is tijdelijk weggehaald tot er echte cases zijn. Terughalen: de code staat in commit `e5d2ddf` (`src/pages/work/`, `src/data/cases.ts`, `src/lib/vimeo.ts`, `CaseCard`, `VimeoPlayer`); zet dan ook `frame-src https://player.vimeo.com` terug in `netlify.toml`.
+- **Our work** (`/our-work/`): overzicht van cases; elke case heeft een eigen pagina (`/our-work/<slug>/`). Een nieuwe case = één blok in `src/data/cases.ts` plus foto's in `src/assets/images/cases/<slug>/`. Elke case volgt hetzelfde verhaal: about the brand, the challenge, our approach, the results, beyond the campaign. Video's alleen als Vimeo-link (`caseVideo`, `creatorVideos`); de speler laadt pas na een klik.
 - Geen inline scripts of stijlen: de beveiligingsregels (CSP) in `netlify.toml` blokkeren die.

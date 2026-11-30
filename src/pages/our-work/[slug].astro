@@ -1,0 +1,228 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import Section from '../../components/Section.astro';
+import SplitHeading from '../../components/SplitHeading.astro';
+import Photo from '../../components/Photo.astro';
+import VimeoPlayer from '../../components/VimeoPlayer.astro';
+import Button from '../../components/Button.astro';
+import CallToAction from '../../components/CallToAction.astro';
+import { cases, nextCase, type CaseStudy } from '../../data/cases';
+import { caseRoute, routes } from '../../config/routes';
+
+export function getStaticPaths() {
+  return cases.map((item) => ({ params: { slug: item.slug }, props: { item } }));
+}
+
+interface Props {
+  item: CaseStudy;
+}
+
+const { item } = Astro.props;
+const next = nextCase(item.slug);
+const [aboutPhoto, ...galleryPhotos] = item.campaignPhotos;
+// Foto's in de rasters staan klein in beeld; grotere bestanden zijn niet nodig.
+const gridWidths = [360, 540, 720];
+---
+
+<BaseLayout title={`${item.client}: ${item.title}`} description={item.summary} headerTone="plum">
+  <PageHero tone="plum" eyebrow="our work" bold={item.client} italic={item.title} image={item.cover} />
+
+  <Section tone="white" labelledby="about-heading">
+    <div class="container split">
+      <div class="prose" data-motion="reveal">
+        <SplitHeading id="about-heading" size="xl" bold="about the" italic="brand" />
+        {item.about.map((paragraph) => <p>{paragraph}</p>)}
+      </div>
+      {aboutPhoto && <Photo src={aboutPhoto.src} alt={aboutPhoto.alt} sizes="(min-width: 60rem) 30vw, 80vw" class="side-photo" />}
+    </div>
+  </Section>
+
+  <Section tone="cream" labelledby="challenge-heading">
+    <div class="container split">
+      <div class="prose" data-motion="reveal">
+        <SplitHeading id="challenge-heading" size="xl" bold="the" italic="challenge" />
+        {item.challenge.map((paragraph) => <p>{paragraph}</p>)}
+      </div>
+      {
+        item.caseVideo && (
+          <div class="case-video">
+            <VimeoPlayer video={item.caseVideo} title={`${item.client} case video`} poster={item.cover.src} sizes="(min-width: 60rem) 30vw, 80vw" />
+          </div>
+        )
+      }
+    </div>
+  </Section>
+
+  {
+    galleryPhotos.length > 0 && (
+      <Section tone="white" top="none">
+        <div class="container">
+          <h2 class="visually-hidden">Campaign photos</h2>
+          <div class="gallery">
+            {galleryPhotos.map((photo) => (
+              <Photo src={photo.src} alt={photo.alt} sizes="(min-width: 60rem) 30vw, 45vw" widths={gridWidths} class="gallery-photo" />
+            ))}
+          </div>
+        </div>
+      </Section>
+    )
+  }
+
+  <Section tone="plum" labelledby="approach-heading">
+    <div class="container stack">
+      <div class="prose" data-motion="reveal">
+        <SplitHeading id="approach-heading" size="xl" bold="our" italic="approach" />
+        {item.approach.map((paragraph) => <p>{paragraph}</p>)}
+      </div>
+
+      {
+        item.creatorVideos.length > 0 && (
+          <div class="creator-videos">
+            <h3 class="visually-hidden">Creator videos</h3>
+            {item.creatorVideos.map((video, index) => (
+              <VimeoPlayer video={video} title={`${item.client} creator video ${index + 1}`} sizes="(min-width: 60rem) 20vw, 45vw" />
+            ))}
+          </div>
+        )
+      }
+
+      {
+        item.creatorPhotos.length > 0 && (
+          <div class="creators">
+            <h3 class="visually-hidden">Creator content</h3>
+            {item.creatorPhotos.map((photo) => (
+              <Photo src={photo.src} alt={photo.alt} sizes="(min-width: 60rem) 30vw, 45vw" widths={gridWidths} class="creator-photo" />
+            ))}
+          </div>
+        )
+      }
+    </div>
+  </Section>
+
+  <Section tone="brown" compact labelledby="results-heading">
+    <div class="container stack">
+      <SplitHeading id="results-heading" size="xl" bold="the" italic="results" />
+      <dl class="results" data-motion="stagger">
+        {
+          item.results.map((stat) => (
+            <div>
+              <dt>{stat.label}</dt>
+              <dd>{stat.value}</dd>
+            </div>
+          ))
+        }
+      </dl>
+    </div>
+  </Section>
+
+  <Section tone="cream" labelledby="beyond-heading">
+    <div class="container stack">
+      <div class="prose" data-motion="reveal">
+        <SplitHeading id="beyond-heading" size="xl" bold="beyond" italic="the campaign" />
+        {item.beyond.map((paragraph) => <p>{paragraph}</p>)}
+      </div>
+      {
+        item.closingPhoto && (
+          <Photo src={item.closingPhoto.src} alt={item.closingPhoto.alt} sizes="(min-width: 75rem) 70rem, 100vw" class="closing-photo" />
+        )
+      }
+      <div class="more">
+        <Button href={routes.ourWork} variant="outline">all work</Button>
+        {next && <Button href={caseRoute(next.slug)}>next: {next.client}</Button>}
+      </div>
+    </div>
+  </Section>
+
+  <CallToAction />
+</BaseLayout>
+
+<style>
+  .split {
+    display: grid;
+    gap: 3rem;
+    align-items: center;
+  }
+
+  .split :global(.side-photo),
+  .case-video {
+    width: min(80%, 24rem);
+    justify-self: end;
+  }
+
+  .stack {
+    display: grid;
+    gap: clamp(2.5rem, 6vw, 4rem);
+  }
+
+  .gallery,
+  .creators {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: clamp(0.75rem, 2vw, 1.5rem);
+  }
+
+  /* Alle foto's even hoog, zodat het raster rustig blijft. */
+  .gallery :global(.gallery-photo img),
+  .creators :global(.creator-photo img) {
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+  }
+
+  .creator-videos {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 13rem), 1fr));
+    gap: clamp(0.75rem, 2vw, 1.5rem);
+  }
+
+  .results {
+    margin: 0;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2rem 1.5rem;
+  }
+
+  .results div {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    padding-top: 1rem;
+    border-top: 1.5px solid var(--line);
+  }
+
+  .results dt {
+    font-style: italic;
+  }
+
+  .results dd {
+    order: -1;
+    margin: 0;
+    font-size: var(--text-2xl);
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: -0.04em;
+    color: var(--color-lime);
+  }
+
+  .more {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    justify-content: space-between;
+  }
+
+  @media (min-width: 60rem) {
+    .split {
+      grid-template-columns: 1.3fr 1fr;
+    }
+
+    .gallery,
+    .creators {
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    .results {
+      grid-template-columns: repeat(4, 1fr);
+    }
+  }
+</style>
