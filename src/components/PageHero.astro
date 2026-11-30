@@ -15,10 +15,12 @@ interface Props {
 }
 
 const { tone, bold, italic, eyebrow, intro, image } = Astro.props;
+// In plaats van een foto kan er ook ander beeld naast de kop (bijv. een video) via de slot "media".
+const hasMedia = Boolean(image) || Astro.slots.has('media');
 ---
 
 <Section tone={tone} top="small" compact>
-  <div class:list={['container', 'hero', { 'with-image': image }]}>
+  <div class:list={['container', 'hero', { 'with-image': hasMedia }]}>
     <div class="text">
       {eyebrow && <p class="eyebrow">{eyebrow}</p>}
       <SplitHeading level={1} size="3xl" bold={bold} italic={italic} stacked />
@@ -26,9 +28,10 @@ const { tone, bold, italic, eyebrow, intro, image } = Astro.props;
       <slot />
     </div>
     {
-      image && (
+      hasMedia && (
         <div class="hero-photo-wrap" data-motion="drift">
-          <Photo src={image.src} alt={image.alt} sizes="(min-width: 60rem) 30vw, 80vw" priority motion="none" class="hero-photo" />
+          {image && <Photo src={image.src} alt={image.alt} sizes="(min-width: 60rem) 30vw, 80vw" priority motion="none" class="hero-photo" />}
+          <slot name="media" />
         </div>
       )
     }

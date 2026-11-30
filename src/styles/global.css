@@ -37,7 +37,8 @@
   --bg: var(--color-plum);
   --fg: var(--color-cream);
   --accent: var(--color-lime);
-  --line: var(--color-orange);
+  /* Huisstijl: lime en oranje nooit samen in één blok. */
+  --line: var(--color-lime);
   --muted: rgb(247 248 223 / 0.75);
 }
 
@@ -45,7 +46,7 @@
   --bg: var(--color-brown);
   --fg: var(--color-white);
   --accent: var(--color-orange);
-  --line: var(--color-lime);
+  --line: var(--color-orange);
   --muted: rgb(255 255 255 / 0.75);
 }
 

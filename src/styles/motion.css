@@ -10,7 +10,10 @@
    data-motion="stagger"   lijst waarvan de items één voor één binnenkomen
    data-motion="sequence"  rij die naarmate je verder scrolt stuk voor stuk omhoog swipet (mobiel: per item)
    data-motion="drift" / "drift-fast"   foto die langzaam meebeweegt met scrollen (diepte-effect)
-   data-motion="zoom"      foto die uitzoomt terwijl je erlangs scrolt */
+   data-motion="zoom"      foto die uitzoomt terwijl je erlangs scrolt
+   data-motion="fly"       blok dat schuin van opzij binnenvliegt bij het scrollen
+                           (richting en draai via --fly-x en --fly-rotate, eindhoek via --tilt)
+   data-motion="pop"       lijst waarvan de items groot opveren zodra ze in beeld scrollen */
 
 @keyframes motion-rise {
   from {
@@ -59,6 +62,31 @@
 @keyframes motion-drift {
   to {
     transform: translateY(var(--drift, -3rem));
+  }
+}
+
+@keyframes motion-fly {
+  from {
+    opacity: 0;
+    transform: translate(var(--fly-x, -30vw), 4rem) rotate(var(--fly-rotate, -10deg));
+  }
+  to {
+    opacity: 1;
+    transform: rotate(var(--tilt, 0deg));
+  }
+}
+
+@keyframes motion-pop {
+  from {
+    opacity: 0;
+    transform: translateY(1.5rem) scale(0.6);
+  }
+  70% {
+    transform: scale(1.06);
+  }
+  to {
+    opacity: 1;
+    transform: none;
   }
 }
 
@@ -167,6 +195,22 @@
 
     [data-motion='drift-fast'] {
       --drift: -6rem;
+    }
+
+    [data-motion='fly'] {
+      animation: motion-fly linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 35%;
+    }
+
+    [data-motion='pop'] > * {
+      animation: motion-pop linear both;
+      animation-timeline: view();
+      animation-range: entry 10% cover 30%;
+    }
+
+    [data-motion='pop'] > :nth-child(even) {
+      animation-range: entry 20% cover 38%;
     }
 
     [data-motion='zoom'] img {
