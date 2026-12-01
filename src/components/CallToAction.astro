@@ -6,10 +6,9 @@ import { routes } from '../config/routes';
 import { site } from '../config/site';
 ---
 
-<!-- Los beige blok met ronde hoeken op plum, dat zo overloopt in de (plum) footer. -->
-<Section tone="plum" compact labelledby="cta-heading">
+<Section tone="cream" labelledby="cta-heading">
   <div class="container">
-    <div class="cta" data-tone="cream">
+    <div class="cta">
       <SplitHeading id="cta-heading" bold="let’s talk" italic="what is going on?" stacked />
       <div class="actions" data-motion="reveal">
         <p class="lead">Got a brand, a briefing or just an idea?<br />We’d love to hear about it.</p>
@@ -25,8 +24,6 @@ import { site } from '../config/site';
     display: grid;
     gap: 2.5rem;
     align-items: center;
-    padding: clamp(2rem, 6vw, 4.5rem);
-    border-radius: var(--radius-card);
   }
 
   .actions {

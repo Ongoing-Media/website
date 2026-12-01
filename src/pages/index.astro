@@ -20,7 +20,7 @@ import crosswalkSunlight from '../assets/images/crosswalk-sunlight.jpg';
 const heroWidths = [360, 540, 720];
 ---
 
-<BaseLayout headerTone="plum">
+<BaseLayout>
   <Section tone="plum" top="small" class="hero" labelledby="hero-heading">
     <div class="container hero-grid">
       <div class="hero-text">
@@ -179,8 +179,11 @@ const heroWidths = [360, 540, 720];
     justify-self: stretch;
   }
 
+  /* Ook dit fotoblok is een los element met ronde hoeken. */
   .statement {
     position: relative;
+    margin: 0 var(--panel-gap) var(--panel-gap);
+    border-radius: var(--radius-card);
     display: grid;
     min-height: min(90vh, 52rem);
     color: var(--color-white);

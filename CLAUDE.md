@@ -45,7 +45,7 @@ Deze afspraken gelden bij elke sessie, voor iedereen die aan dit project werkt:
 ### Website-afspraken
 
 - De site is **Engelstalig**. Lettertype: Helvetica LT Pro via Adobe Fonts (kit in `site.ts`).
-- **Nooit wit en nooit lime als achtergrond** (ook niet de menubalk): achtergronden zijn beige (cream), plum of bruin. Lime alleen als accent.
+- **Losse elementen op wit:** de pagina is wit; elk onderdeel (menubalk, elk blok, footer) is een los vlak met licht ronde hoeken (`Section` doet dit vanzelf). Lime nooit als achtergrond van een blok, alleen als accent.
 - Lime (`#9FFF3E`) alleen op donkere achtergronden; op licht is het onleesbaar.
 - De pagina **Work** (cases met Vimeo-video's) is tijdelijk weggehaald tot er echte cases zijn. Terughalen: de code staat in commit `e5d2ddf` (`src/pages/work/`, `src/data/cases.ts`, `src/lib/vimeo.ts`, `CaseCard`, `VimeoPlayer`); zet dan ook `frame-src https://player.vimeo.com` terug in `netlify.toml`.
 - Geen inline scripts of stijlen: de beveiligingsregels (CSP) in `netlify.toml` blokkeren die.

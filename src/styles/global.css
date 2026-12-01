@@ -14,8 +14,10 @@
   --max-width: 90rem;
   --section-space: clamp(4.5rem, 12vw, 10rem);
   --radius-pill: 999px;
-  /* Ronde hoeken van blokken en foto's (zoals de case-pagina's). */
-  --radius-card: clamp(1rem, 2.2vw, 1.75rem);
+  /* De site bestaat uit losse blokken met licht ronde hoeken op een witte pagina. */
+  --radius-card: clamp(0.75rem, 1.5vw, 1.25rem);
+  /* Witte rand rond de blokken en de ruimte ertussen. */
+  --panel-gap: clamp(0.5rem, 1.25vw, 1rem);
 
   --text-sm: 0.875rem;
   --text-base: clamp(1rem, 0.95rem + 0.25vw, 1.125rem);
@@ -77,7 +79,7 @@ body {
   font-size: var(--text-base);
   line-height: 1.55;
   color: var(--color-ink);
-  background: var(--color-cream);
+  background: var(--color-white);
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
 }

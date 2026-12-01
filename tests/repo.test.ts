@@ -27,12 +27,12 @@ describe('repo', () => {
     expect(toml).toMatch(/from = "\/about"\s+to = "\/who-we-are\/"\s+status = 301/);
   });
 
-  it('gebruikt nooit wit of lime als achtergrond (lime alleen als accent)', () => {
+  it('gebruikt lime nooit als achtergrond van een blok (alleen als accent)', () => {
     const css = readFileSync('src/styles/global.css', 'utf8');
-    expect(css).not.toMatch(/\[data-tone='(white|lime)'\]/);
-    expect(css).not.toMatch(/background:\s*var\(--color-(white|lime)\)/);
+    expect(css).not.toMatch(/\[data-tone='lime'\]/);
+    expect(css).not.toMatch(/background:\s*var\(--color-lime\)/);
     const pages = files.filter((file) => /^src\/.*\.astro$/.test(file)).map((file) => readFileSync(file, 'utf8')).join('\n');
-    expect(pages).not.toMatch(/(tone|headerTone)="(white|lime)"/);
+    expect(pages).not.toMatch(/tone="lime"/);
   });
 
   // Alleen foto's waar we de rechten van hebben: wat niet meer op de site staat, hoort ook niet in de repo.

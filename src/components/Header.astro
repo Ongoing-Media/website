@@ -44,9 +44,12 @@ const currentPath = Astro.url.pathname;
 </header>
 
 <style>
+  /* De menubalk is ook een los blok met ronde hoeken. */
   .site-header {
     position: relative;
     z-index: 10;
+    margin: var(--panel-gap);
+    border-radius: var(--radius-card);
   }
 
   .bar {
@@ -158,7 +161,8 @@ const currentPath = Astro.url.pathname;
       right: 0;
       bottom: 0;
       height: 2px;
-      background: var(--line);
+      /* Streepje in de accentkleur van de balk, nooit oranje. */
+      background: var(--accent);
       transform: scaleX(0);
       transform-origin: left;
       transition: transform 0.3s var(--ease);
