@@ -1,5 +1,5 @@
 ---
-// Huisstijl: nooit wit en nooit lime als achtergrond (lime alleen als accent).
+// Huisstijl: lime nooit als achtergrond (alleen als accent).
 export type Tone = 'plum' | 'brown' | 'cream';
 
 interface Props {
@@ -15,16 +15,25 @@ interface Props {
 const { tone = 'cream', class: className, labelledby, top = 'default', compact = false } = Astro.props;
 ---
 
-<section data-tone={tone} aria-labelledby={labelledby} class:list={['section', { compact }, `top-${top}`, className]}>
-  <slot />
+<!-- Elk blok is een los element: een vlak met licht ronde hoeken op de witte pagina. -->
+<section aria-labelledby={labelledby} class:list={['section', className]}>
+  <div data-tone={tone} class:list={['panel', { compact }, `top-${top}`]}>
+    <slot />
+  </div>
 </section>
 
 <style>
   .section {
+    padding: 0 var(--panel-gap) var(--panel-gap);
+  }
+
+  .panel {
     position: relative;
     /* Marges van de inhoud blijven binnen het eigen vlak (anders komt de achtergrond van de pagina erdoorheen). */
     display: flow-root;
+    overflow: hidden;
     padding-block: var(--section-space);
+    border-radius: var(--radius-card);
   }
 
   .compact {
@@ -35,7 +44,8 @@ const { tone = 'cream', class: className, labelledby, top = 'default', compact =
     padding-top: clamp(1.5rem, 4vw, 3rem);
   }
 
+  /* Vervolg op het blok erboven: wel een eigen vlak, maar met minder ruimte bovenin. */
   .top-none {
-    padding-top: 0;
+    padding-top: clamp(2rem, 5vw, 3.5rem);
   }
 </style>

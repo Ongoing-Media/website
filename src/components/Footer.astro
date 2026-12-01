@@ -40,7 +40,10 @@ const year = new Date().getFullYear();
 
 <style>
   /* Footer: groen als enige accent (logo, beeldmerk, labels en klikbare tekst bij aanwijzen), nooit oranje. */
+  /* Ook de footer is een los blok met ronde hoeken. */
   .site-footer {
+    margin: 0 var(--panel-gap) var(--panel-gap);
+    border-radius: var(--radius-card);
     --accent: var(--color-lime);
     --line: var(--color-lime);
     padding-block: clamp(3.5rem, 8vw, 6rem) 2rem;
