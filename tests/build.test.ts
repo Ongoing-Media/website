@@ -94,7 +94,9 @@ describe('homepage', () => {
   it('gebruikt de officiële logo’s met webveilige namen', () => {
     expect(html).toContain('src="/brand/logo-green.svg"');
     expect(html).not.toContain('src="/brand/logo-white.svg"');
-    expect(page(pages.whatWeDo)).toContain('src="/brand/logo-black.svg"');
+    // De menubalk is op elke pagina plum met het groene logo.
+    for (const path of Object.values(pages)) expect(page(path), path).toMatch(/<header class="site-header" data-tone="plum"/);
+    expect(page(pages.whatWeDo)).not.toContain('src="/brand/logo-black.svg"');
   });
 
   it('toont foto’s als responsive WebP', () => {
@@ -350,7 +352,8 @@ describe('animaties', () => {
 
   it('gebruikt animaties op de pagina’s', () => {
     const home = page(pages.home);
-    for (const motion of ['intro', 'reveal', 'sequence', 'drift', 'zoom']) expect(home).toContain(`data-motion="${motion}"`);
+    for (const motion of ['intro', 'reveal', 'sequence', 'zoom']) expect(home).toContain(`data-motion="${motion}"`);
+    expect(page(pages.whatWeDo)).toContain('data-motion="drift"');
     expect(page(pages.whatWeDo)).toContain('data-motion="stagger"');
     expect(page(pages.whoWeAre)).toMatch(/<picture[^>]*data-motion="image"/);
   });
