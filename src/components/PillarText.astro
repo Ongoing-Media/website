@@ -1,0 +1,77 @@
+---
+import type { Pillar } from '../data/services';
+
+// De inhoud van één pijler: nummer, titel met schuine ondertitel, tekst en eventueel de losse diensten.
+// Gedeeld door de pijlers op home (PillarGrid) en de draaiende cirkel op "what we do" (PillarCircle).
+interface Props {
+  pillar: Pillar;
+  index: number;
+  showServices?: boolean;
+}
+
+const { pillar, index, showServices = false } = Astro.props;
+---
+
+<span class="number">0{index + 1}</span>
+<h3 class="title">
+  {pillar.title} <span class="aside">{pillar.aside}</span>
+</h3>
+<p class="summary">{pillar.summary}</p>
+{
+  showServices && (
+    <ul class="services list-reset">
+      {pillar.services.map((service) => (
+        <li>{service}</li>
+      ))}
+    </ul>
+  )
+}
+
+<style>
+  .number {
+    font-size: var(--text-sm);
+    color: var(--muted);
+  }
+
+  .title {
+    font-size: var(--text-xl);
+  }
+
+  /* Evenveel ruimte tussen titel en ondertitel als tussen ondertitel en tekst. Iets meer dan 1rem:
+     de grote titel heeft meer ruimte onder de letters dan de tekst eronder. */
+  .aside {
+    display: block;
+    margin-top: 1.6rem;
+    font-size: 0.55em;
+    font-style: italic;
+    font-weight: 300;
+    letter-spacing: -0.02em;
+    color: var(--accent);
+  }
+
+  .summary {
+    color: var(--muted);
+    max-width: 44ch;
+  }
+
+  .services {
+    display: grid;
+    gap: 0.4rem;
+  }
+
+  .services li {
+    display: flex;
+    gap: 0.7em;
+    align-items: baseline;
+  }
+
+  .services li::before {
+    content: '';
+    flex: none;
+    width: 0.5em;
+    height: 0.5em;
+    border-radius: 50%;
+    background: var(--line);
+    transform: translateY(-0.05em);
+  }
+</style>
