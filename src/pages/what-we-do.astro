@@ -3,9 +3,10 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import Section from '../components/Section.astro';
 import SplitHeading from '../components/SplitHeading.astro';
 import PillarCircle from '../components/PillarCircle.astro';
-import CallToAction from '../components/CallToAction.astro';
+import LinkBar from '../components/LinkBar.astro';
 import PhotoBackdrop from '../components/PhotoBackdrop.astro';
 import { channels, processSteps } from '../data/services';
+import { routes } from '../config/routes';
 
 import litWindows from '../assets/images/lit-windows.jpg';
 ---
@@ -67,7 +68,8 @@ import litWindows from '../assets/images/lit-windows.jpg';
     </div>
   </section>
 
-  <CallToAction />
+  <!-- In plaats van "let's talk": een smalle groene balk naar de cases. -->
+  <LinkBar href={routes.ourWork} text="Curious what this looks like in practice?" linkLabel="see our work" />
 </BaseLayout>
 
 <style>

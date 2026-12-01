@@ -46,7 +46,7 @@ Deze afspraken gelden bij elke sessie, voor iedereen die aan dit project werkt:
 
 - De site is **Engelstalig**. Lettertype: Helvetica LT Pro via Adobe Fonts (kit in `site.ts`).
 - **Kleurparen (zoals het deck):** plum met groen accent, beige met (bijna) zwart accent, bruin met oranje accent; groen en oranje nooit samen. Menubalk en footer zijn plum met het groene logo.
-- **Losse elementen op wit:** de pagina is wit; elk onderdeel (menubalk, elk blok, footer) is een los vlak met licht ronde hoeken (gedeelde klasse `.element` in `global.css`; `Section`, menubalk en footer gebruiken die; foto als achtergrond via `PhotoBackdrop`). Lime nooit als achtergrond van een blok, alleen als accent.
+- **Losse elementen op wit:** de pagina is wit; elk onderdeel (menubalk, elk blok, footer) is een los vlak met licht ronde hoeken (gedeelde klasse `.element` in `global.css`; `Section`, menubalk en footer gebruiken die; foto als achtergrond via `PhotoBackdrop`). Lime nooit als achtergrond van een blok, alleen als accent; enige uitzondering is de smalle klikbare balk `LinkBar` (bijv. naar our work).
 - Lime (`#9FFF3E`) alleen op donkere achtergronden; op licht is het onleesbaar.
 - De pagina **Work** (cases met Vimeo-video's) is tijdelijk weggehaald tot er echte cases zijn. Terughalen: de code staat in commit `e5d2ddf` (`src/pages/work/`, `src/data/cases.ts`, `src/lib/vimeo.ts`, `CaseCard`, `VimeoPlayer`); zet dan ook `frame-src https://player.vimeo.com` terug in `netlify.toml`.
 - Geen inline scripts of stijlen: de beveiligingsregels (CSP) in `netlify.toml` blokkeren die.
