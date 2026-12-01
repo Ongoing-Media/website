@@ -114,7 +114,8 @@ describe('homepage', () => {
 
   it('heeft onder de kop de tekst over content in de feed', () => {
     const top = html.slice(html.indexOf('<h1'), html.indexOf('id="intro-heading"'));
-    expect(top).toContain('We deliver content that earns its place in the feed, and its way into the conversation offline.');
+    // Twee regels: afbreken na de komma.
+    expect(top).toMatch(/We deliver content that earns its place in the feed,<br[^>]*>and its way into the conversation offline\./);
   });
 
   it('toont "hi, we are" + logo met knipperend streepje in een beige blok, zonder foto’s', () => {
