@@ -9,7 +9,6 @@
    data-motion="image"     foto die van onder naar boven in zijn kader schuift
    data-motion="stagger"   lijst waarvan de items één voor één binnenkomen
    data-motion="sequence"  rij die naarmate je verder scrolt stuk voor stuk omhoog swipet (mobiel: per item)
-   data-motion="drift"     foto die langzaam meebeweegt met scrollen (diepte-effect)
    data-motion="zoom"      foto die uitzoomt terwijl je erlangs scrolt */
 
 /* Knipperend streepje (_) zoals in het logo, als een typemachine-cursor. Ook zonder scroll-animaties. */
@@ -66,12 +65,6 @@
   to {
     opacity: 1;
     transform: none;
-  }
-}
-
-@keyframes motion-drift {
-  to {
-    transform: translateY(var(--drift, -3rem));
   }
 }
 
@@ -169,12 +162,6 @@
       animation: motion-unveil linear both;
       animation-timeline: view();
       animation-range: entry 0% entry 100%;
-    }
-
-    [data-motion='drift'] {
-      animation: motion-drift linear both;
-      animation-timeline: scroll(root);
-      animation-range: 0 100vh;
     }
 
     [data-motion='zoom'] img {

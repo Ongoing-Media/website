@@ -220,19 +220,23 @@ describe('what we do', () => {
 
   it('toont strategy, campaigns en data als draaiende cirkel, met alle teksten en diensten', () => {
     const circle = html.slice(html.indexOf('data-pillar-circle'), html.indexOf('id="channels-heading"'));
-    for (const title of ['strategy', 'campaigns', 'data']) expect(circle).toMatch(new RegExp(`class="label[^"]*"[^>]*>${title}<`));
+    for (const title of ['strategy', 'campaigns', 'data']) expect(circle).toMatch(new RegExp(`<button[^>]+class="label[^"]*"[^>]*>\\s*${title}\\s*<`));
     for (const text of ['consumer &amp; platform insights', 'people can’t scroll past', 'measure to learn', 'Live dashboards']) {
       expect(circle).toContain(text);
     }
-    // Alleen het eerste punt staat vooraan; de stappen bepalen tijdens het scrollen welk punt actief is.
+    // Alleen het eerste punt staat vooraan; de woorden op de cirkel zijn knoppen om te wisselen.
     expect(circle.match(/class="text is-active"/g)).toHaveLength(1);
-    expect(circle.match(/data-step="/g)).toHaveLength(3);
+    expect(circle.match(/aria-pressed="true"/g)).toHaveLength(1);
   });
 
-  it('heeft geen "what we do" boven de kop, wel een foto ernaast', () => {
-    const top = html.slice(html.indexOf('<main'), html.indexOf('</h1>'));
-    expect(top).not.toContain('class="eyebrow"');
-    expect(html.slice(html.indexOf('</h1>'), html.indexOf('class="on-repeat"'))).toContain('<picture');
+  it('begint met "we are your partner in" en de cirkel in één blok, zonder foto of band', () => {
+    const first = html.slice(html.indexOf('<main'), html.indexOf('id="channels-heading"'));
+    expect(first).not.toContain('class="eyebrow"');
+    expect(first).toMatch(/<h1[^>]*>[\s\S]*we are your[\s\S]*partner in/);
+    expect(first).toContain('A seamless collaboration under one roof');
+    expect(first).toContain('data-pillar-circle');
+    expect(first).not.toContain('<picture');
+    expect(first).not.toContain('class="on-repeat"');
   });
 
   it('heeft geen witte achtergrond maar crème', () => {
@@ -388,7 +392,6 @@ describe('animaties', () => {
   it('gebruikt animaties op de pagina’s', () => {
     const home = page(pages.home);
     for (const motion of ['intro', 'reveal', 'sequence', 'zoom']) expect(home).toContain(`data-motion="${motion}"`);
-    expect(page(pages.whatWeDo)).toContain('data-motion="drift"');
     expect(page(pages.whatWeDo)).toContain('data-motion="stagger"');
     expect(page(pages.whoWeAre)).toMatch(/<picture[^>]*data-motion="image"/);
   });
@@ -400,7 +403,6 @@ describe('animaties', () => {
 
   it('zet de scroll-tijdlijn nooit in de "animation"-verkorting (die browsers niet begrijpen)', () => {
     expect(css).toMatch(/animation-timeline:\s*view\(\)\s*[;}]/);
-    expect(css).toMatch(/animation-timeline:\s*scroll\(root\)\s*[;}]/);
     // De pijlers swipen op een breed scherm na elkaar omhoog, gekoppeld aan de hele rij.
     expect(css).toMatch(/view-timeline-name:\s*--sequence/);
     expect(css).toMatch(/animation-timeline:\s*--sequence\s*[;}]/);
