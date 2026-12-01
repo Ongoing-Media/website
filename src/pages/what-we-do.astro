@@ -4,7 +4,10 @@ import Section from '../components/Section.astro';
 import SplitHeading from '../components/SplitHeading.astro';
 import PillarCircle from '../components/PillarCircle.astro';
 import CallToAction from '../components/CallToAction.astro';
+import PhotoBackdrop from '../components/PhotoBackdrop.astro';
 import { channels, processSteps } from '../data/services';
+
+import litWindows from '../assets/images/lit-windows.jpg';
 ---
 
 <BaseLayout
@@ -43,14 +46,18 @@ import { channels, processSteps } from '../data/services';
   </Section>
 
 
-  <Section tone="cream" labelledby="process-heading">
-    <div class="container process">
-      <SplitHeading id="process-heading" bold="our way" italic="of working" />
+  <!-- Twee losse blokken naast elkaar: links de kop op een vervaagde foto, rechts de vier stappen. -->
+  <section class="way" aria-labelledby="process-heading">
+    <div class="element way-intro" data-tone="plum">
+      <PhotoBackdrop src={litWindows} />
+      <SplitHeading id="process-heading" bold="our way" italic="of working" stacked class="way-heading" />
+    </div>
+    <div class="element way-steps" data-tone="cream">
       <ol class="steps list-reset" data-motion="stagger">
         {
           processSteps.map((step, index) => (
             <li>
-              <span class="step-number">({index + 1}.)</span>
+              <span class="step-number">0{index + 1}</span>
               <h3>{step.title}</h3>
               <p>{step.text}</p>
             </li>
@@ -58,7 +65,7 @@ import { channels, processSteps } from '../data/services';
         }
       </ol>
     </div>
-  </Section>
+  </section>
 
   <CallToAction />
 </BaseLayout>
@@ -93,27 +100,54 @@ import { channels, processSteps } from '../data/services';
   }
 
 
-  .process {
+  .way {
     display: grid;
-    gap: clamp(2.5rem, 6vw, 4rem);
+    gap: var(--panel-gap);
+    margin: 0 var(--panel-gap) var(--panel-gap);
+  }
+
+  /* De blokken zelf staan al in een rij met witte rand; geen extra marge per blok. */
+  .way > :global(.element) {
+    margin: 0;
+  }
+
+  /* Links: kop op een sterk vervaagde foto met een plum waas. */
+  .way-intro {
+    display: grid;
+    align-content: end;
+    min-height: clamp(18rem, 45vw, 34rem);
+    padding: clamp(1.75rem, 4vw, 3.5rem);
+    --backdrop-overlay: color-mix(in srgb, var(--color-plum) 55%, transparent);
+  }
+
+  .way-intro :global(.photo-backdrop img) {
+    filter: blur(18px) saturate(0.9);
+  }
+
+  .way-intro :global(.way-heading) {
+    position: relative;
+  }
+
+  /* Rechts: de vier stappen. */
+  .way-steps {
+    padding: clamp(1.75rem, 4vw, 3.5rem);
   }
 
   .steps {
     display: grid;
-    gap: 2rem;
+    gap: clamp(1.75rem, 4vw, 2.5rem) 2rem;
   }
 
   .steps li {
     display: grid;
     align-content: start;
     gap: 0.6rem;
-    padding: 1.5rem;
-    border: 1.5px solid var(--line);
-    border-radius: 1.25rem;
+    padding-top: 1rem;
+    border-top: 1.5px solid var(--line);
   }
 
   .step-number {
-    font-style: italic;
+    font-size: var(--text-sm);
     color: var(--muted);
   }
 
@@ -121,7 +155,7 @@ import { channels, processSteps } from '../data/services';
     font-size: var(--text-xl);
   }
 
-  @media (min-width: 48rem) {
+  @media (min-width: 40rem) {
     .steps {
       grid-template-columns: repeat(2, 1fr);
     }
@@ -132,8 +166,8 @@ import { channels, processSteps } from '../data/services';
       grid-template-columns: 1fr 1fr;
     }
 
-    .steps {
-      grid-template-columns: repeat(4, 1fr);
+    .way {
+      grid-template-columns: 1fr 1fr;
     }
   }
 </style>
