@@ -25,12 +25,12 @@ import crosswalkSunlight from '../assets/images/crosswalk-sunlight.jpg';
       <div class="hero-text">
         <h1 id="hero-heading" class="hero-heading" data-motion="intro">
           <span>social &amp;</span>
-          <span>creator agency<span class="underscore cursor-blink" aria-hidden="true"></span></span>
+          <span>creator agency</span>
         </h1>
         <p class="lead hero-lead" data-motion="intro-late">
           We deliver content that earns its place in the feed,<br />and its way into the conversation offline.
         </p>
-        <div data-motion="intro-late"><Button href={routes.contact} weight="light">let’s talk</Button></div>
+        <div data-motion="intro-late"><Button href={routes.contact} italic>let’s talk</Button></div>
       </div>
       <!-- Groen beeldmerk rechtsonder, op dezelfde hoogte als de knop zodat het meteen in beeld is. -->
       <Brandmark class="hero-mark" />
@@ -130,7 +130,7 @@ import crosswalkSunlight from '../assets/images/crosswalk-sunlight.jpg';
     color: var(--fg);
   }
 
-  /* Groot en op twee regels: "social &" en daaronder "creator agency_". */
+  /* Groot en op twee regels: "social &" en daaronder "creator agency". */
   .hero-heading {
     font-size: clamp(2.6rem, 1rem + 5.6vw, 6.25rem);
     line-height: 0.95;
@@ -139,15 +139,6 @@ import crosswalkSunlight from '../assets/images/crosswalk-sunlight.jpg';
 
   .hero-heading > span {
     display: block;
-  }
-
-  /* Knipperend streepje achter "agency", zoals het streepje in het logo. */
-  .underscore {
-    display: inline-block;
-    width: 0.5em;
-    height: 0.2em;
-    margin-left: 0.08em;
-    background: currentColor;
   }
 
   .stack {
