@@ -35,7 +35,7 @@ describe('alle pagina’s', () => {
 
   it.each(Object.entries(pages))('%s heeft social share-gegevens en favicons', (_, path) => {
     const html = page(path);
-    expect(html).toContain('<meta property="og:image" content="https://ongoingmedia.nl/share-image.jpg">');
+    expect(html).toContain('<meta property="og:image" content="https://ongoingmedia.nl/share-image-2.jpg">');
     expect(html).toContain('<meta name="twitter:card" content="summary_large_image">');
     expect(html).toContain('href="/favicon.svg"');
     expect(html).toContain('href="/apple-touch-icon.png"');
@@ -84,6 +84,12 @@ describe('homepage', () => {
     expect(footer).toContain('src="/brand/logo-green.svg"');
     expect(footer).toContain('We connect brands, influencers and social content through strategy and culture.');
     expect(footer).not.toContain('we turn behavior into strategy');
+  });
+
+  it('beschrijft Ongoing Media als social media & creator marketing agency (zoekmachines en deelplaatje)', () => {
+    expect(html).toContain('content="Ongoing Media is an Amsterdam-based social media &amp; creator marketing agency.');
+    expect(html).toContain('<meta property="og:image:alt" content="Ongoing Media: social media &amp; creator marketing agency">');
+    expect(html).not.toContain('We turn behavior into strategy');
   });
 
   it('toont "social & creator agency" en de drie pijlers', () => {
@@ -331,7 +337,7 @@ describe('bestanden', () => {
   });
 
   it('heeft alle favicon-formaten', () => {
-    for (const file of ['favicon.ico', 'favicon.svg', 'apple-touch-icon.png', 'icon-192.png', 'icon-512.png', 'share-image.jpg']) {
+    for (const file of ['favicon.ico', 'favicon.svg', 'apple-touch-icon.png', 'icon-192.png', 'icon-512.png', 'share-image-2.jpg']) {
       expect(existsSync(join(dist, file)), file).toBe(true);
     }
   });
