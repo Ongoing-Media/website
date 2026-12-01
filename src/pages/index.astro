@@ -5,6 +5,7 @@ import SplitHeading from '../components/SplitHeading.astro';
 import Button from '../components/Button.astro';
 import Photo from '../components/Photo.astro';
 import Brandmark from '../components/Brandmark.astro';
+import TypewriterLogo from '../components/TypewriterLogo.astro';
 import OnRepeat from '../components/OnRepeat.astro';
 import PillarGrid from '../components/PillarGrid.astro';
 import CallToAction from '../components/CallToAction.astro';
@@ -37,10 +38,12 @@ import crosswalkSunlight from '../assets/images/crosswalk-sunlight.jpg';
     </div>
   </Section>
 
-  <!-- Korte introductie, gecentreerd en los op wit (zoals de voorbeelden van Rhode). -->
-  <Section tone="white" compact labelledby="intro-heading">
+  <!-- Korte introductie, gecentreerd in een beige blok; "ongoing" is het logo met knipperend streepje. -->
+  <Section tone="cream" compact labelledby="intro-heading">
     <div class="container intro" data-motion="reveal">
-      <h2 id="intro-heading">hi, we are ongoing!</h2>
+      <SplitHeading id="intro-heading" size="xl" bold="hi, we are">
+        <TypewriterLogo slot="aside" class="inline-logo" />
+      </SplitHeading>
       <p class="lead">{site.footerText}</p>
     </div>
   </Section>
@@ -119,7 +122,7 @@ import crosswalkSunlight from '../assets/images/crosswalk-sunlight.jpg';
     color: var(--fg);
   }
 
-  /* Introductie: gecentreerd, donkerbruin op wit. */
+  /* Introductie: gecentreerd, donkerbruin op beige. */
   .intro {
     display: grid;
     justify-items: center;
@@ -128,8 +131,12 @@ import crosswalkSunlight from '../assets/images/crosswalk-sunlight.jpg';
     text-align: center;
   }
 
-  .intro h2 {
-    font-size: var(--text-xl);
+  /* Logo in de kop: zelfde kleur als de tekst; breedte = hoogte (0.95em) × verhouding van het logo. */
+  .intro :global(.inline-logo) {
+    display: inline-block;
+    width: 4.2em;
+    color: var(--fg);
+    vertical-align: -0.12em;
   }
 
   .hero-heading {

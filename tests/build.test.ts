@@ -116,17 +116,19 @@ describe('homepage', () => {
     expect(top).toContain('We deliver content that earns its place in the feed, and its way into the conversation offline.');
   });
 
-  it('toont "hi, we are ongoing!" als gecentreerde tekst op wit, zonder foto’s', () => {
+  it('toont "hi, we are" + logo met knipperend streepje in een beige blok, zonder foto’s', () => {
     const start = html.indexOf('id="intro-heading"');
     const intro = html.slice(html.lastIndexOf('<section', start), html.indexOf('</section>', start));
-    expect(intro).toContain('data-tone="white"');
-    expect(intro).toContain('hi, we are ongoing!');
+    expect(intro).toContain('data-tone="cream"');
+    expect(intro).toContain('hi, we are');
+    expect(intro).toMatch(/<svg[^>]+aria-label="Ongoing Media"/);
+    expect(intro).toContain('<rect class="cursor"');
     expect(intro).toContain('We connect brands, influencers and social content through strategy and culture.');
     expect(intro).not.toContain('<picture');
   });
 
-  it('band "partner in" met kleine woorden en een "read more"-knop', () => {
-    for (const word of ['strategy', 'creators', 'pr', 'events', 'social content', 'data']) {
+  it('band "partner in" met kleine woorden (PR als uitzondering) en een "read more"-knop', () => {
+    for (const word of ['strategy', 'creators', 'PR', 'events', 'social content', 'data']) {
       expect(html).toMatch(new RegExp(`class="word"[^>]*>${word}<`));
     }
     expect(html).toMatch(/>read more</);

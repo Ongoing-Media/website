@@ -55,15 +55,6 @@
   --muted: rgb(255 255 255 / 0.75);
 }
 
-/* Wit: tekst los op de witte pagina (geen zichtbaar vlak), donkerbruin. */
-[data-tone='white'] {
-  --bg: var(--color-white);
-  --fg: var(--color-ink);
-  --accent: var(--color-ink);
-  --line: var(--color-ink);
-  --muted: rgb(47 13 5 / 0.75);
-}
-
 [data-tone='cream'] {
   --bg: var(--color-cream);
   --fg: var(--color-ink);
