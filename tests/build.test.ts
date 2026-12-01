@@ -94,7 +94,7 @@ describe('homepage', () => {
 
   it('toont "social & creator agency" en de drie pijlers', () => {
     // Twee regels: "social & creator" en daaronder "agency".
-    expect(html).toMatch(/<h1[^>]*>\s*<span[^>]*>social &amp; creator<\/span>\s*<span[^>]*>agency<\/span>/);
+    expect(html).toMatch(/<h1[^>]*>\s*<span[^>]*>social &amp; creator<\/span>\s*<span[^>]*>agency<span class="underscore cursor-blink"/);
     for (const word of ['strategy', 'campaigns', 'data']) expect(html).toContain(`>${word}`);
   });
 
@@ -123,7 +123,7 @@ describe('homepage', () => {
     expect(intro).toContain('data-tone="cream"');
     expect(intro).toContain('hi, we are');
     expect(intro).toMatch(/<svg[^>]+aria-label="Ongoing Media"/);
-    expect(intro).toContain('<rect class="cursor"');
+    expect(intro).toContain('<rect class="cursor cursor-blink"');
     expect(intro).toContain('We connect brands, influencers and social content through strategy and culture.');
     expect(intro).not.toContain('<picture');
   });
@@ -241,7 +241,7 @@ describe('who we are-pagina', () => {
     const h1 = html.match(/<h1[\s\S]*?<\/h1>/)![0];
     expect(h1).toMatch(/hi! we<\/span> <span[^>]*>are<\/span>/);
     expect(h1).toMatch(/<svg[^>]+role="img"[^>]+aria-label="Ongoing Media"/);
-    expect(h1).toContain('<rect class="cursor"');
+    expect(h1).toContain('<rect class="cursor cursor-blink"');
   });
 
   it('heeft als titel "Who we are"', () => {
