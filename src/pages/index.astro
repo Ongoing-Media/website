@@ -25,7 +25,7 @@ import crosswalkSunlight from '../assets/images/crosswalk-sunlight.jpg';
       <div class="hero-text">
         <h1 id="hero-heading" class="hero-heading" data-motion="intro">
           <span>social &amp; creator</span>
-          <span>agency</span>
+          <span>agency<span class="underscore cursor-blink" aria-hidden="true"></span></span>
         </h1>
         <p class="lead hero-lead" data-motion="intro-late">
           We deliver content that earns its place in the feed, and its way into the conversation offline.
@@ -105,7 +105,7 @@ import crosswalkSunlight from '../assets/images/crosswalk-sunlight.jpg';
 
   /* Kleiner dan een gewone intro, zodat de kop het meest spreekt. */
   .hero-lead {
-    max-width: 34ch;
+    max-width: 62ch;
     font-size: var(--text-base);
     color: var(--fg);
   }
@@ -137,8 +137,17 @@ import crosswalkSunlight from '../assets/images/crosswalk-sunlight.jpg';
     color: var(--accent);
   }
 
-  .hero-heading span {
+  .hero-heading > span {
     display: block;
+  }
+
+  /* Knipperend streepje achter "agency", zoals het streepje in het logo. */
+  .underscore {
+    display: inline-block;
+    width: 0.5em;
+    height: 0.2em;
+    margin-left: 0.08em;
+    background: currentColor;
   }
 
   .stack {
