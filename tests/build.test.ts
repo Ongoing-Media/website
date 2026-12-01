@@ -86,8 +86,8 @@ describe('homepage', () => {
     expect(footer).not.toContain('we turn behavior into strategy');
   });
 
-  it('toont de slogan en de drie pijlers', () => {
-    expect(html).toContain('we turn behavior into strategy,');
+  it('toont "social & creator agency" en de drie pijlers', () => {
+    expect(html).toMatch(/<h1[^>]*>\s*<span[^>]*>social &amp; creator agency<\/span>/);
     for (const word of ['strategy', 'campaigns', 'data']) expect(html).toContain(`>${word}`);
   });
 
