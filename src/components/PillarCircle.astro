@@ -54,16 +54,17 @@ import { pillars } from '../data/services';
     const step = 360 / count;
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-    // Hoe ver je door de teksten bent: 0 = eerste tekst in het midden van het scherm, 1 = tweede, enz.
+    // Hoe ver het wiel gedraaid is: 0 bovenaan de pagina, 1 als de tweede tekst in het midden van het scherm
+    // staat, 2 bij de derde, enz. Zo draait het wiel vanaf de eerste scrollbeweging.
     const progress = () => {
-      const middle = window.innerHeight / 2;
-      const centers = texts.map((text) => {
+      const scroll = window.scrollY;
+      const anchors = texts.map((text, i) => {
+        if (i === 0) return 0;
         const box = text.getBoundingClientRect();
-        return box.top + box.height / 2 - middle;
+        return Math.max(1, scroll + box.top + box.height / 2 - window.innerHeight / 2);
       });
-      if (centers[0] >= 0) return 0;
       for (let i = 0; i < count - 1; i++) {
-        if (centers[i + 1] >= 0) return i + -centers[i] / (centers[i + 1] - centers[i]);
+        if (scroll < anchors[i + 1]) return i + (scroll - anchors[i]) / (anchors[i + 1] - anchors[i]);
       }
       return count - 1;
     };
