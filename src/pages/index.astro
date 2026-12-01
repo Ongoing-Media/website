@@ -28,7 +28,7 @@ import crosswalkSunlight from '../assets/images/crosswalk-sunlight.jpg';
           <span>agency<span class="underscore cursor-blink" aria-hidden="true"></span></span>
         </h1>
         <p class="lead hero-lead" data-motion="intro-late">
-          We deliver content that earns its place in the feed, and its way into the conversation offline.
+          We deliver content that earns its place in the feed,<br />and its way into the conversation offline.
         </p>
         <div data-motion="intro-late"><Button href={routes.contact}>let’s talk</Button></div>
       </div>
@@ -103,10 +103,10 @@ import crosswalkSunlight from '../assets/images/crosswalk-sunlight.jpg';
     gap: clamp(1.5rem, 4vw, 2.5rem);
   }
 
-  /* Kleiner dan een gewone intro, zodat de kop het meest spreekt. */
+  /* Twee regels (afbreken na de komma), iets kleiner dan een gewone intro zodat de kop het meest spreekt. */
   .hero-lead {
-    max-width: 62ch;
-    font-size: var(--text-base);
+    max-width: none;
+    font-size: clamp(1.05rem, 0.98rem + 0.4vw, 1.3rem);
     color: var(--fg);
   }
 
