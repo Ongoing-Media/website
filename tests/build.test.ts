@@ -107,15 +107,29 @@ describe('homepage', () => {
 
   it('toont foto’s als responsive WebP', () => {
     expect(html).toMatch(/<source[^>]+type="image\/webp"/);
-    expect(html).toMatch(/srcset="[^"]+ 360w/);
+    expect(html).toMatch(/srcset="[^"]+ 640w/);
     expect(html).toContain('loading="lazy"');
   });
 
-  it('toont bij "hi! we are" het logo met knipperend streepje', () => {
-    const h2 = html.match(/<h2 id="about-heading"[\s\S]*?<\/h2>/)![0];
-    expect(h2).toContain('hi! we are');
-    expect(h2).toMatch(/<svg[^>]+aria-label="Ongoing Media"/);
-    expect(h2).toContain('<rect class="cursor"');
+  it('heeft onder de kop de tekst over content in de feed', () => {
+    const top = html.slice(html.indexOf('<h1'), html.indexOf('id="intro-heading"'));
+    expect(top).toContain('We deliver content that earns its place in the feed, and its way into the conversation offline.');
+  });
+
+  it('toont "hi, we are ongoing!" als gecentreerde tekst op wit, zonder foto’s', () => {
+    const start = html.indexOf('id="intro-heading"');
+    const intro = html.slice(html.lastIndexOf('<section', start), html.indexOf('</section>', start));
+    expect(intro).toContain('data-tone="white"');
+    expect(intro).toContain('hi, we are ongoing!');
+    expect(intro).toContain('We connect brands, influencers and social content through strategy and culture.');
+    expect(intro).not.toContain('<picture');
+  });
+
+  it('band "partner in" met kleine woorden en een "read more"-knop', () => {
+    for (const word of ['strategy', 'creators', 'pr', 'events', 'social content', 'data']) {
+      expect(html).toMatch(new RegExp(`class="word"[^>]*>${word}<`));
+    }
+    expect(html).toMatch(/>read more</);
   });
 
   it('heeft geen "influencer marketing agency · amsterdam" boven de kop', () => {

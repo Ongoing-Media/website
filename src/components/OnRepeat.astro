@@ -1,9 +1,8 @@
 ---
-// "we are your partner in STRATEGY — CAMPAIGNS — DATA … on repeat", als doorlopende band.
+// "we are your partner in strategy — creators — pr — … on repeat", als doorlopende band.
 import Brandmark from './Brandmark.astro';
-import { pillars } from '../data/services';
+import { partnerWords as words } from '../data/services';
 
-const words = pillars.map((pillar) => pillar.title);
 // Vier keer dezelfde reeks: breder dan elk scherm. De band schuift precies één reeks (een kwart) op en
 // begint dan opnieuw; omdat de reeksen gelijk zijn, is er nooit een sprong te zien.
 const loops = [0, 1, 2, 3];
@@ -63,7 +62,7 @@ const loops = [0, 1, 2, 3];
     font-size: var(--text-xl);
     font-weight: 700;
     letter-spacing: -0.03em;
-    text-transform: uppercase;
+    white-space: nowrap;
   }
 
   .line {
