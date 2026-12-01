@@ -11,7 +11,7 @@ import PillarGrid from '../components/PillarGrid.astro';
 import CallToAction from '../components/CallToAction.astro';
 import { routes } from '../config/routes';
 
-import metroGlassHeader from '../assets/images/metro-glass-header.jpg';
+import flutedGlassHeader from '../assets/images/fluted-glass-header.jpg';
 import couchLaptops from '../assets/images/couch-laptops.jpg';
 import litWindows from '../assets/images/lit-windows.jpg';
 import crosswalkSunlight from '../assets/images/crosswalk-sunlight.jpg';
@@ -19,10 +19,10 @@ import crosswalkSunlight from '../assets/images/crosswalk-sunlight.jpg';
 ---
 
 <BaseLayout>
-  <!-- Kop: één grote foto (metro achter geribbeld glas) met een lichte waas en het groene beeldmerk rechtsonder. -->
+  <!-- Kop: één grote foto (geribbeld glas, zoals de cover van het deck) met een lichte waas en het groene beeldmerk rechtsonder. -->
   <Section tone="plum" top="small" class="hero" labelledby="hero-heading">
     <div class="hero-background" aria-hidden="true">
-      <Photo src={metroGlassHeader} alt="" sizes="100vw" widths={[640, 960, 1280, 1600]} priority motion="zoom" fit="cover" />
+      <Photo src={flutedGlassHeader} alt="" sizes="100vw" widths={[640, 960, 1280, 1600]} priority motion="zoom" fit="cover" />
     </div>
     <div class="container hero-grid">
       <div class="hero-text">
