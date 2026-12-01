@@ -4,13 +4,14 @@ import Section from '../components/Section.astro';
 import SplitHeading from '../components/SplitHeading.astro';
 import Button from '../components/Button.astro';
 import Photo from '../components/Photo.astro';
+import Brandmark from '../components/Brandmark.astro';
 import TypewriterLogo from '../components/TypewriterLogo.astro';
 import OnRepeat from '../components/OnRepeat.astro';
 import PillarGrid from '../components/PillarGrid.astro';
 import CallToAction from '../components/CallToAction.astro';
 import { routes } from '../config/routes';
 
-import metroWindow from '../assets/images/metro-window.jpg';
+import flutedGlassHeader from '../assets/images/fluted-glass-header.jpg';
 import couchLaptops from '../assets/images/couch-laptops.jpg';
 import litWindows from '../assets/images/lit-windows.jpg';
 import crosswalkSunlight from '../assets/images/crosswalk-sunlight.jpg';
@@ -18,11 +19,12 @@ import crosswalkSunlight from '../assets/images/crosswalk-sunlight.jpg';
 ---
 
 <BaseLayout>
-  <!-- Kop: één grote foto met een plum waas erover, zodat de tekst goed leesbaar blijft. -->
+  <!-- Kop: één grote foto (geribbeld glas, zoals de cover van het deck) met een lichte waas en het groene beeldmerk rechtsonder. -->
   <Section tone="plum" top="small" class="hero" labelledby="hero-heading">
     <div class="hero-background" aria-hidden="true">
-      <Photo src={metroWindow} alt="" sizes="100vw" widths={[640, 960, 1280]} priority motion="zoom" fit="cover" />
+      <Photo src={flutedGlassHeader} alt="" sizes="100vw" widths={[640, 960, 1280, 1600]} priority motion="zoom" fit="cover" />
     </div>
+    <Brandmark class="hero-mark" />
     <div class="container hero-grid">
       <div class="hero-text">
         <h1 id="hero-heading" class="hero-heading" data-motion="intro">
@@ -89,16 +91,25 @@ import crosswalkSunlight from '../assets/images/crosswalk-sunlight.jpg';
     inset: 0;
   }
 
-  /* Plum waas over de foto: de foto blijft zichtbaar als sfeer, de tekst is goed leesbaar. */
+  /* Lichte plum waas (de foto is zelf al donker): links onder iets sterker, zodat de tekst goed leesbaar blijft. */
   .hero-background::after {
     content: '';
     position: absolute;
     inset: 0;
     background: linear-gradient(
       to top right,
-      color-mix(in srgb, var(--color-plum) 94%, transparent),
-      color-mix(in srgb, var(--color-plum) 76%, transparent)
+      color-mix(in srgb, var(--color-plum) 70%, transparent),
+      color-mix(in srgb, var(--color-plum) 15%, transparent) 70%
     );
+  }
+
+  /* Het groene beeldmerk rechtsonder, zoals op de cover van het deck. */
+  :global(.hero .hero-mark) {
+    position: absolute;
+    right: clamp(1.25rem, 4vw, 3.5rem);
+    bottom: clamp(1.25rem, 4vw, 3.5rem);
+    width: clamp(4.5rem, 14vw, 12rem);
+    color: var(--color-lime);
   }
 
   .hero-grid {
