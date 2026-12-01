@@ -54,29 +54,20 @@ import { pillars } from '../data/services';
     const spacing = 360 / count;
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-    // Langzaam beginnen en rustig aankomen: zo staat de volgende pijler pas links als je bij zijn tekst bent.
-    const ease = (f: number) => (f < 0.5 ? 4 * f ** 3 : 1 - (-2 * f + 2) ** 3 / 2);
-
-    // Hoe ver het wiel gedraaid is: 0 bovenaan de pagina, 1 als de bovenkant van de tweede tekst op een kwart van
-    // het scherm staat (de vorige tekst is dan uitgelezen), 2 bij de derde, enz. Draait vanaf de eerste scroll.
+    // Hoe ver het wiel gedraaid is, in een vast tempo: 0 bovenaan de pagina en de laatste pijler (count - 1)
+    // als de bovenkant van de laatste tekst op een kwart van het scherm staat. Draait vanaf de eerste scroll
+    // en staat onderweg nooit stil.
     const progress = () => {
       const scroll = window.scrollY;
-      const anchors = texts.map((text, i) => {
-        if (i === 0) return 0;
-        return Math.max(1, scroll + text.getBoundingClientRect().top - window.innerHeight * 0.25);
-      });
-      for (let i = 0; i < count - 1; i++) {
-        if (scroll < anchors[i + 1]) return i + (scroll - anchors[i]) / (anchors[i + 1] - anchors[i]);
-      }
-      return count - 1;
+      const last = texts[count - 1];
+      const end = Math.max(1, scroll + last.getBoundingClientRect().top - window.innerHeight * 0.25);
+      return Math.min(1, scroll / end) * (count - 1);
     };
 
     const update = () => {
       const exact = progress();
-      const step = Math.floor(exact);
-      const t = reduceMotion ? Math.round(exact) : step + ease(exact - step);
-      // De volgende tekst wordt pas "actief" (vol van kleur) als het wiel er bijna is.
-      const active = exact - step >= 0.7 ? step + 1 : step;
+      const t = reduceMotion ? Math.round(exact) : exact;
+      const active = Math.round(exact);
       labels.forEach((label, i) => {
         // Elk woord staat op de lijn; het wiel draait mee met het scrollen.
         const angle = ACTIVE_ANGLE + (i - t) * spacing;
