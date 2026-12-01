@@ -6,8 +6,8 @@ interface Props {
   tone?: Tone;
   class?: string;
   labelledby?: string;
-  /** Ruimte aan de bovenkant: `small` direct onder de menubalk, `none` als vervolg op het blok erboven. */
-  top?: 'default' | 'small' | 'none';
+  /** Ruimte aan de bovenkant: `small` direct onder de menubalk, `tight` als vervolg op het blok erboven. */
+  top?: 'default' | 'small' | 'tight';
   /** Minder ruimte boven en onder, voor een rustiger blok. */
   compact?: boolean;
 }
@@ -16,24 +16,13 @@ const { tone = 'cream', class: className, labelledby, top = 'default', compact =
 ---
 
 <!-- Elk blok is een los element: een vlak met licht ronde hoeken op de witte pagina. -->
-<section aria-labelledby={labelledby} class:list={['section', className]}>
-  <div data-tone={tone} class:list={['panel', { compact }, `top-${top}`]}>
-    <slot />
-  </div>
+<section data-tone={tone} aria-labelledby={labelledby} class:list={['element', 'section', { compact }, `top-${top}`, className]}>
+  <slot />
 </section>
 
 <style>
   .section {
-    padding: 0 var(--panel-gap) var(--panel-gap);
-  }
-
-  .panel {
-    position: relative;
-    /* Marges van de inhoud blijven binnen het eigen vlak (anders komt de achtergrond van de pagina erdoorheen). */
-    display: flow-root;
-    overflow: hidden;
     padding-block: var(--section-space);
-    border-radius: var(--radius-card);
   }
 
   .compact {
@@ -45,7 +34,7 @@ const { tone = 'cream', class: className, labelledby, top = 'default', compact =
   }
 
   /* Vervolg op het blok erboven: wel een eigen vlak, maar met minder ruimte bovenin. */
-  .top-none {
+  .top-tight {
     padding-top: clamp(2rem, 5vw, 3.5rem);
   }
 </style>

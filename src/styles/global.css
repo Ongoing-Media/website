@@ -127,6 +127,17 @@ a {
   padding-inline: var(--gutter);
 }
 
+/* Een los element op de witte pagina: vlak met licht ronde hoeken en een witte rand.
+   Gebruikt door Section, de menubalk, de footer en losse fotoblokken. */
+.element {
+  position: relative;
+  /* Marges van de inhoud blijven binnen het eigen vlak (anders komt de achtergrond van de pagina erdoorheen). */
+  display: flow-root;
+  overflow: clip;
+  margin: 0 var(--panel-gap) var(--panel-gap);
+  border-radius: var(--radius-card);
+}
+
 .list-reset {
   list-style: none;
   margin: 0;

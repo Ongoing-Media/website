@@ -8,11 +8,11 @@ import { mainNav, routes } from '../config/routes';
 const year = new Date().getFullYear();
 ---
 
-<footer class="site-footer" data-tone="plum">
+<footer class="site-footer element" data-tone="plum">
   <div class="container grid">
     <div class="brand">
       <Logo variant="green" width={180} />
-      <p class="tagline">{site.footerText}</p>
+      <p class="footer-text">{site.footerText}</p>
     </div>
 
     <ContactDetails />
@@ -40,12 +40,8 @@ const year = new Date().getFullYear();
 
 <style>
   /* Footer: groen als enige accent (logo, beeldmerk, labels en klikbare tekst bij aanwijzen), nooit oranje. */
-  /* Ook de footer is een los blok met ronde hoeken. */
+  /* Ook de footer is een los element (zie .element); plum met groen als enige accent. */
   .site-footer {
-    margin: 0 var(--panel-gap) var(--panel-gap);
-    border-radius: var(--radius-card);
-    --accent: var(--color-lime);
-    --line: var(--color-lime);
     padding-block: clamp(3.5rem, 8vw, 6rem) 2rem;
   }
 
@@ -54,7 +50,7 @@ const year = new Date().getFullYear();
     gap: 2.5rem;
   }
 
-  .tagline {
+  .footer-text {
     margin-top: 1.25rem;
     max-width: 46ch;
     font-style: italic;

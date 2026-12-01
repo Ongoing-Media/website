@@ -101,7 +101,7 @@ describe('homepage', () => {
     expect(html).toContain('src="/brand/logo-green.svg"');
     expect(html).not.toContain('src="/brand/logo-white.svg"');
     // De menubalk is op elke pagina plum met het groene logo.
-    for (const path of Object.values(pages)) expect(page(path), path).toMatch(/<header class="site-header" data-tone="plum"/);
+    for (const path of Object.values(pages)) expect(page(path), path).toMatch(/<header class="site-header element" data-tone="plum"/);
     expect(page(pages.whatWeDo)).not.toContain('src="/brand/logo-black.svg"');
   });
 

@@ -9,7 +9,7 @@
    data-motion="image"     foto die van onder naar boven in zijn kader schuift
    data-motion="stagger"   lijst waarvan de items één voor één binnenkomen
    data-motion="sequence"  rij die naarmate je verder scrolt stuk voor stuk omhoog swipet (mobiel: per item)
-   data-motion="drift" / "drift-fast"   foto die langzaam meebeweegt met scrollen (diepte-effect)
+   data-motion="drift"     foto die langzaam meebeweegt met scrollen (diepte-effect)
    data-motion="zoom"      foto die uitzoomt terwijl je erlangs scrolt */
 
 @keyframes motion-rise {
@@ -158,15 +158,10 @@
       animation-range: entry 0% entry 100%;
     }
 
-    [data-motion='drift'],
-    [data-motion='drift-fast'] {
+    [data-motion='drift'] {
       animation: motion-drift linear both;
       animation-timeline: scroll(root);
       animation-range: 0 100vh;
-    }
-
-    [data-motion='drift-fast'] {
-      --drift: -6rem;
     }
 
     [data-motion='zoom'] img {
