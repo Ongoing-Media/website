@@ -70,8 +70,11 @@ const motion = level === 1 && stacked ? 'intro' : 'reveal';
     padding-left: 0.9em;
   }
 
-  .keep-together .italic {
-    white-space: nowrap;
+  /* Op heel smalle schermen mag het toch afbreken, anders valt het buiten het blok. */
+  @media (min-width: 30rem) {
+    .keep-together .italic {
+      white-space: nowrap;
+    }
   }
 
   .centered {
