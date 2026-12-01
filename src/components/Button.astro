@@ -3,16 +3,16 @@
 interface Props {
   href?: string;
   variant?: 'solid' | 'outline';
-  /** `bold` (standaard): Helvetica bold. `light`: dun en schuin, zoals de schuine koppen. */
-  weight?: 'bold' | 'light';
+  /** Schuin (wel bold, zoals alle knoppen). */
+  italic?: boolean;
   class?: string;
 }
 
-const { href, variant = 'solid', weight = 'bold', class: className } = Astro.props;
+const { href, variant = 'solid', italic = false, class: className } = Astro.props;
 const Tag = href ? 'a' : 'button';
 ---
 
-<Tag href={href} type={href ? undefined : 'submit'} class:list={['button', variant, { light: weight === 'light' }, className]}>
+<Tag href={href} type={href ? undefined : 'submit'} class:list={['button', variant, { italic }, className]}>
   <span><slot /></span>
 </Tag>
 
@@ -35,8 +35,7 @@ const Tag = href ? 'a' : 'button';
       color 0.3s var(--ease);
   }
 
-  .light {
-    font-weight: 300;
+  .italic {
     font-style: italic;
   }
 
