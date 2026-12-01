@@ -218,6 +218,17 @@ describe('menu en footer', () => {
 describe('what we do', () => {
   const html = page(pages.whatWeDo);
 
+  it('toont strategy, campaigns en data als draaiende cirkel, met alle teksten en diensten', () => {
+    const circle = html.slice(html.indexOf('data-pillar-circle'), html.indexOf('id="channels-heading"'));
+    for (const title of ['strategy', 'campaigns', 'data']) expect(circle).toMatch(new RegExp(`class="label[^"]*"[^>]*>${title}<`));
+    for (const text of ['consumer &amp; platform insights', 'people can’t scroll past', 'measure to learn', 'Live dashboards']) {
+      expect(circle).toContain(text);
+    }
+    // Alleen het eerste punt staat vooraan; de stappen bepalen tijdens het scrollen welk punt actief is.
+    expect(circle.match(/class="text is-active"/g)).toHaveLength(1);
+    expect(circle.match(/data-step="/g)).toHaveLength(3);
+  });
+
   it('heeft geen "what we do" boven de kop, wel een foto ernaast', () => {
     const top = html.slice(html.indexOf('<main'), html.indexOf('</h1>'));
     expect(top).not.toContain('class="eyebrow"');
