@@ -111,17 +111,17 @@ import litWindows from '../assets/images/lit-windows.jpg';
     margin: 0;
   }
 
-  /* Links: kop links in het midden, op een vervaagde foto met een lichte plum waas. */
+  /* Links: kop links in het midden, op een sterk vervaagde foto met een plum waas. */
   .way-intro {
     display: grid;
     align-content: center;
     min-height: clamp(16rem, 40vw, 30rem);
     padding: clamp(1.75rem, 4vw, 3.5rem);
-    --backdrop-overlay: color-mix(in srgb, var(--color-plum) 40%, transparent);
+    --backdrop-overlay: color-mix(in srgb, var(--color-plum) 55%, transparent);
   }
 
   .way-intro :global(.photo-backdrop img) {
-    filter: blur(8px);
+    filter: blur(18px) saturate(0.9);
   }
 
   .way-heading {
@@ -151,6 +151,14 @@ import litWindows from '../assets/images/lit-windows.jpg';
     padding: clamp(1rem, 2vw, 1.5rem);
     border: 1.5px solid var(--line);
     border-radius: var(--radius-card);
+    transition: transform 0.35s var(--ease);
+  }
+
+  /* Bij aanwijzen komt een blokje iets naar voren. */
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .steps li:hover {
+      transform: scale(1.04);
+    }
   }
 
   .step-number {
