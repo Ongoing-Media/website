@@ -151,13 +151,14 @@ import litWindows from '../assets/images/lit-windows.jpg';
     padding: clamp(1rem, 2vw, 1.5rem);
     border: 1.5px solid var(--line);
     border-radius: var(--radius-card);
-    transition: transform 0.35s var(--ease);
+    transition: scale 0.35s var(--ease);
   }
 
-  /* Bij aanwijzen komt een blokje iets naar voren. */
+  /* Bij aanwijzen komt een blokje iets naar voren. Via "scale" (niet "transform"), zodat het niet botst met
+     de animatie waarmee de blokjes binnenkomen. */
   @media (hover: hover) and (prefers-reduced-motion: no-preference) {
     .steps li:hover {
-      transform: scale(1.04);
+      scale: 1.04;
     }
   }
 
