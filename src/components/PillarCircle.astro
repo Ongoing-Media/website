@@ -2,15 +2,13 @@
 import PillarText from './PillarText.astro';
 import { pillars } from '../data/services';
 
-// De drie pijlers als draaiende cirkel (zoals in het introductiedeck): de actieve pijler staat groot links
-// op de cirkel met de bijbehorende tekst ernaast, de andere twee klein rechts. De cirkel draait vanzelf door;
-// klik op een woord om er direct heen te gaan. Zodra je de muis erop hebt of klikt, stopt het draaien zodat
-// je rustig kunt lezen. Op mobiel (en zonder JavaScript of met "minder beweging") staan de teksten onder elkaar.
-// De slot (bijv. de kop van de pagina) komt links boven de tekst.
-const AUTOPLAY_MS = 6000;
+// De drie pijlers met een draaiende cirkel (zoals in het introductiedeck). Links staan de kop (slot) en de
+// teksten van strategy, campaigns en data onder elkaar; rechts scrolt de cirkel mee. Bij de tekst die je leest
+// staat die pijler groot links op de cirkel, de andere twee klein rechts. Klik op een woord om naar die tekst te
+// gaan. Op mobiel (en zonder JavaScript) staan de teksten gewoon onder elkaar, zonder cirkel.
 ---
 
-<div class="pillar-circle" data-pillar-circle data-autoplay={AUTOPLAY_MS}>
+<div class="pillar-circle" data-pillar-circle>
   <div class="side">
     <slot />
     <div class="texts">
@@ -49,12 +47,8 @@ const AUTOPLAY_MS = 6000;
     const texts = [...root.querySelectorAll<HTMLElement>('.text')];
     const labels = [...root.querySelectorAll<HTMLButtonElement>('.label')];
     const count = texts.length;
-    const delay = Number(root.dataset.autoplay);
-    let active = 0;
-    let timer: number | undefined;
 
-    const activate = (index: number) => {
-      active = index;
+    const activate = (active: number) => {
       texts.forEach((text, i) => text.classList.toggle('is-active', i === active));
       labels.forEach((label, i) => {
         label.className = `label pos-${(i - active + count) % count}`;
@@ -62,29 +56,24 @@ const AUTOPLAY_MS = 6000;
       });
     };
 
-    const stop = () => window.clearInterval(timer);
-    const start = () => {
-      stop();
-      if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-        timer = window.setInterval(() => activate((active + 1) % count), delay);
-      }
-    };
-
-    labels.forEach((label, index) =>
-      label.addEventListener('click', () => {
-        activate(index);
-        // Na een klik blijft de gekozen pijler staan, zodat je rustig kunt lezen.
-        stop();
-        root.dataset.paused = 'true';
-      }),
+    // De tekst die het midden van het scherm passeert, wordt de actieve pijler.
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) activate(texts.indexOf(entry.target as HTMLElement));
+        }
+      },
+      { rootMargin: '-45% 0px -45% 0px' },
     );
-    // Even pauzeren zolang de muis of het toetsenbord op de cirkel staat.
-    root.addEventListener('pointerenter', stop);
-    root.addEventListener('pointerleave', () => root.dataset.paused !== 'true' && start());
-    root.addEventListener('focusin', stop);
+    texts.forEach((text) => observer.observe(text));
+
+    // Klik op een woord: scroll naar de bijbehorende tekst.
+    const smooth = window.matchMedia('(prefers-reduced-motion: no-preference)').matches ? 'smooth' : 'auto';
+    labels.forEach((label, index) =>
+      label.addEventListener('click', () => texts[index].scrollIntoView({ behavior: smooth, block: 'center' })),
+    );
 
     root.classList.add('is-ready');
-    start();
   }
 </script>
 
@@ -112,42 +101,29 @@ const AUTOPLAY_MS = 6000;
     border-top: 1.5px solid var(--line);
   }
 
-  /* Breed scherm met JavaScript: tekst links, draaiende cirkel rechts. */
-  @media (min-width: 60rem) and (prefers-reduced-motion: no-preference) {
+  /* Breed scherm met JavaScript: teksten links onder elkaar, cirkel rechts die meescrolt. */
+  @media (min-width: 60rem) {
     .is-ready {
       display: grid;
       grid-template-columns: 1.1fr 1fr;
-      align-items: center;
+      align-items: start;
       gap: clamp(2rem, 5vw, 5rem);
     }
 
+    /* Ruimte tussen de teksten, zodat elke pijler even "aan de beurt" is tijdens het scrollen. */
     .is-ready .texts {
-      display: grid;
+      gap: clamp(6rem, 22vh, 14rem);
+      padding-bottom: clamp(2rem, 10vh, 6rem);
     }
 
-    /* Alle teksten op dezelfde plek; alleen de actieve is zichtbaar. */
+    /* De tekst die je leest is vol, de andere iets lichter. */
     .is-ready .text {
-      grid-area: 1 / 1;
-      border-top: 0;
-      padding-top: 0;
-      opacity: 0;
-      transform: translateY(1rem);
-      visibility: hidden;
-      transition:
-        opacity 0.5s var(--ease),
-        transform 0.5s var(--ease),
-        visibility 0.5s;
+      opacity: 0.35;
+      transition: opacity 0.5s var(--ease);
     }
 
     .is-ready .text.is-active {
       opacity: 1;
-      transform: none;
-      visibility: visible;
-    }
-
-    /* Naast de cirkel geen nummer: de cirkel laat al zien waar je bent. */
-    .is-ready .text :global(.number) {
-      display: none;
     }
 
     .is-ready .text :global(.services) {
@@ -155,8 +131,10 @@ const AUTOPLAY_MS = 6000;
       column-gap: 1.5rem;
     }
 
+    /* De cirkel blijft in het midden van het scherm staan terwijl de teksten langs scrollen. */
     .is-ready .circle {
-      position: relative;
+      position: sticky;
+      top: calc(50vh - min(16rem, 21vw));
       display: block;
       width: min(100%, 32rem);
       aspect-ratio: 1;
@@ -225,6 +203,13 @@ const AUTOPLAY_MS = 6000;
       left: 98%;
       top: 58%;
       font-size: var(--text-lg);
+    }
+  }
+
+  @media (min-width: 60rem) and (prefers-reduced-motion: reduce) {
+    .label,
+    .is-ready .text {
+      transition: none;
     }
   }
 </style>
