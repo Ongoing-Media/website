@@ -93,8 +93,8 @@ describe('homepage', () => {
   });
 
   it('toont "social & creator agency" en de drie pijlers', () => {
-    // Twee regels: "social & creator" en daaronder "agency".
-    expect(html).toMatch(/<h1[^>]*>\s*<span[^>]*>social &amp; creator<\/span>\s*<span[^>]*>agency<span class="underscore cursor-blink"/);
+    // Twee regels: "social &" en daaronder "creator agency_".
+    expect(html).toMatch(/<h1[^>]*>\s*<span[^>]*>social &amp;<\/span>\s*<span[^>]*>creator agency<span class="underscore cursor-blink"/);
     for (const word of ['strategy', 'campaigns', 'data']) expect(html).toContain(`>${word}`);
   });
 
