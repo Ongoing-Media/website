@@ -41,7 +41,7 @@ import crosswalkSunlight from '../assets/images/crosswalk-sunlight.jpg';
   <!-- Korte introductie, gecentreerd in een beige blok; "ongoing" is het logo met knipperend streepje. -->
   <Section tone="cream" compact labelledby="intro-heading">
     <div class="container intro" data-motion="reveal">
-      <SplitHeading id="intro-heading" bold="hi, we are" stacked>
+      <SplitHeading id="intro-heading" size="xl" bold="hi, we are" stacked>
         <TypewriterLogo slot="aside" class="inline-logo" />
       </SplitHeading>
       <p class="lead">{site.footerText}</p>
@@ -139,9 +139,10 @@ import crosswalkSunlight from '../assets/images/crosswalk-sunlight.jpg';
   }
 
   /* Logo in de kop: zelfde kleur als de tekst; breedte = hoogte (0.95em) × verhouding van het logo. */
+  /* "hi, we are" iets kleiner, het logo blijft groot (breedte in verhouding tot de kleinere tekst). */
   .intro :global(.inline-logo) {
     display: inline-block;
-    width: 4.2em;
+    width: 7.2em;
     margin-top: 0.15em;
     color: var(--fg);
   }
