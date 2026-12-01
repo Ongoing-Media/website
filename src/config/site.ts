@@ -4,6 +4,9 @@ export const site = {
   locale: 'en_US',
   url: 'https://ongoingmedia.nl',
   tagline: 'we turn behavior into strategy, creators into momentum, and attention into impact.',
+  /** Korte tekst onder het logo in de footer. */
+  footerText:
+    'We connect brands, influencers and social content through strategy and culture. Going beyond one-off campaigns, to create cohesive brand stories.',
   description:
     'Ongoing Media is an Amsterdam-based influencer marketing agency. We turn behavior into strategy, creators into momentum, and attention into impact.',
   email: 'info@ongoingmedia.nl',

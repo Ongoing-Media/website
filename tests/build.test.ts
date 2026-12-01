@@ -79,6 +79,13 @@ describe('homepage', () => {
     expect(html).toContain('<link rel="canonical" href="https://ongoingmedia.nl/">');
   });
 
+  it('footer: groen logo en de tekst over merken, influencers en content', () => {
+    const footer = html.slice(html.indexOf('<footer'), html.indexOf('</footer>'));
+    expect(footer).toContain('src="/brand/logo-green.svg"');
+    expect(footer).toContain('We connect brands, influencers and social content through strategy and culture.');
+    expect(footer).not.toContain('we turn behavior into strategy');
+  });
+
   it('toont de slogan en de drie pijlers', () => {
     expect(html).toContain('we turn behavior into strategy,');
     for (const word of ['strategy', 'campaigns', 'data']) expect(html).toContain(`>${word}`);
@@ -86,7 +93,7 @@ describe('homepage', () => {
 
   it('gebruikt de officiële logo’s met webveilige namen', () => {
     expect(html).toContain('src="/brand/logo-green.svg"');
-    expect(html).toContain('src="/brand/logo-white.svg"');
+    expect(html).not.toContain('src="/brand/logo-white.svg"');
     expect(page(pages.whatWeDo)).toContain('src="/brand/logo-black.svg"');
   });
 
