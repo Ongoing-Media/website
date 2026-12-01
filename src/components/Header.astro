@@ -1,24 +1,17 @@
 ---
 import Logo from './Logo.astro';
-import type { Tone } from './Section.astro';
 import { mainNav, routes } from '../config/routes';
 import { site } from '../config/site';
 import { isActivePath } from '../lib/url';
 
-interface Props {
-  /** Kleur van de bovenkant van de pagina, zodat de balk er naadloos op aansluit. */
-  tone: Tone;
-}
-
-const { tone } = Astro.props;
-const isDark = tone === 'plum' || tone === 'brown';
+// De menubalk is op elke pagina hetzelfde plum blok met het groene logo (huisstijl).
 const currentPath = Astro.url.pathname;
 ---
 
-<header class="site-header" data-tone={tone}>
+<header class="site-header element" data-tone="plum">
   <div class="container bar">
     <a href={routes.home} class="home-link" aria-label={`${site.name}, home`}>
-      <Logo variant={isDark ? 'green' : 'black'} width={132} />
+      <Logo variant="green" width={132} />
     </a>
 
     <!-- Op mobiel opent de knop het menu als "popover": werkt zonder extra JavaScript. -->
@@ -44,12 +37,11 @@ const currentPath = Astro.url.pathname;
 </header>
 
 <style>
-  /* De menubalk is ook een los blok met ronde hoeken. */
+  /* De menubalk is ook een los element (zie .element); als eerste blok ook een witte rand bovenaan. */
   .site-header {
-    position: relative;
     z-index: 10;
-    margin: var(--panel-gap);
-    border-radius: var(--radius-card);
+    margin-top: var(--panel-gap);
+    overflow: visible;
   }
 
   .bar {

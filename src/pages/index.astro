@@ -3,7 +3,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import Section from '../components/Section.astro';
 import SplitHeading from '../components/SplitHeading.astro';
 import Button from '../components/Button.astro';
-import Photo from '../components/Photo.astro';
+import PhotoBackdrop from '../components/PhotoBackdrop.astro';
 import Brandmark from '../components/Brandmark.astro';
 import TypewriterLogo from '../components/TypewriterLogo.astro';
 import OnRepeat from '../components/OnRepeat.astro';
@@ -20,9 +20,7 @@ import crosswalkSunlight from '../assets/images/crosswalk-sunlight.jpg';
 <BaseLayout>
   <!-- Kop: één grote foto (geribbeld glas, zoals de cover van het deck) met een lichte waas en het groene beeldmerk rechtsonder. -->
   <Section tone="plum" top="small" class="hero" labelledby="hero-heading">
-    <div class="hero-background" aria-hidden="true">
-      <Photo src={flutedGlassHeader} alt="" sizes="100vw" widths={[640, 960, 1280, 1600]} priority motion="zoom" fit="cover" />
-    </div>
+    <PhotoBackdrop src={flutedGlassHeader} widths={[640, 960, 1280, 1600]} priority />
     <div class="container hero-grid">
       <div class="hero-text">
         <h1 id="hero-heading" class="hero-heading" data-motion="intro">
@@ -41,7 +39,7 @@ import crosswalkSunlight from '../assets/images/crosswalk-sunlight.jpg';
   <!-- Korte introductie, gecentreerd in een beige blok; "ongoing" is het logo met knipperend streepje. -->
   <Section tone="cream" compact labelledby="intro-heading">
     <div class="container intro" data-motion="reveal">
-      <SplitHeading id="intro-heading" size="xl" bold="hi, we are" stacked>
+      <SplitHeading id="intro-heading" size="xl" bold="hi, we are" stacked align="center">
         <TypewriterLogo slot="aside" class="inline-logo" />
       </SplitHeading>
       <p class="lead">{site.footerText}</p>
@@ -59,8 +57,8 @@ import crosswalkSunlight from '../assets/images/crosswalk-sunlight.jpg';
     </div>
   </Section>
 
-  <section class="statement" aria-labelledby="statement-heading">
-    <Photo src={crosswalkSunlight} alt="" sizes="100vw" widths={[640, 960, 1280]} motion="zoom" fit="cover" class="statement-photo" />
+  <section class="statement element" aria-labelledby="statement-heading">
+    <PhotoBackdrop src={crosswalkSunlight} />
     <div class="container statement-text">
       <h2 id="statement-heading" data-motion="reveal">we move beyond the feed</h2>
       <p class="lead" data-motion="reveal">Where the right people, at the right moment, move culture forward.</p>
@@ -72,22 +70,9 @@ import crosswalkSunlight from '../assets/images/crosswalk-sunlight.jpg';
 </BaseLayout>
 
 <style>
-  .hero-background {
-    position: absolute;
-    inset: 0;
-  }
-
-  .hero-background :global(.photo-frame) {
-    position: absolute;
-    inset: 0;
-  }
-
   /* Lichte plum waas (de foto is zelf al donker): links onder iets sterker, zodat de tekst goed leesbaar blijft. */
-  .hero-background::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(
+  :global(.hero) {
+    --backdrop-overlay: linear-gradient(
       to top right,
       color-mix(in srgb, var(--color-plum) 70%, transparent),
       color-mix(in srgb, var(--color-plum) 15%, transparent) 70%
@@ -95,7 +80,7 @@ import crosswalkSunlight from '../assets/images/crosswalk-sunlight.jpg';
   }
 
   /* Het groene beeldmerk rechtsonder, zoals op de cover van het deck. */
-  :global(.hero .hero-mark) {
+  .hero-grid :global(.hero-mark) {
     justify-self: end;
     align-self: end;
     width: clamp(4.5rem, 12vw, 10rem);
@@ -133,11 +118,6 @@ import crosswalkSunlight from '../assets/images/crosswalk-sunlight.jpg';
     text-align: center;
   }
 
-  /* "hi, we are" en het logo onder elkaar, allebei precies in het midden (niet ingesprongen). */
-  .intro :global(.split-heading .italic) {
-    padding-left: 0;
-  }
-
   /* Logo in de kop: zelfde kleur als de tekst; breedte = hoogte (0.95em) × verhouding van het logo. */
   /* "hi, we are" iets kleiner, het logo blijft groot (breedte in verhouding tot de kleinere tekst). */
   .intro :global(.inline-logo) {
@@ -162,28 +142,13 @@ import crosswalkSunlight from '../assets/images/crosswalk-sunlight.jpg';
     justify-self: stretch;
   }
 
-  /* Ook dit fotoblok is een los element met ronde hoeken. */
+  /* Fotoblok als los element (zie .element), met een bruine waas onderin. */
   .statement {
-    position: relative;
-    margin: 0 var(--panel-gap) var(--panel-gap);
-    border-radius: var(--radius-card);
     display: grid;
     min-height: min(90vh, 52rem);
     color: var(--color-white);
     background: var(--color-brown);
-    overflow: hidden;
-  }
-
-  .statement :global(.statement-photo) {
-    position: absolute;
-    inset: 0;
-  }
-
-  .statement::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(
+    --backdrop-overlay: linear-gradient(
       to top,
       color-mix(in srgb, var(--color-brown) 85%, transparent),
       color-mix(in srgb, var(--color-brown) 10%, transparent) 60%

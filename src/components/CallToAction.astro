@@ -7,14 +7,12 @@ import { site } from '../config/site';
 ---
 
 <Section tone="cream" labelledby="cta-heading">
-  <div class="container">
-    <div class="cta">
-      <SplitHeading id="cta-heading" bold="let’s talk" italic="what is going on?" stacked />
-      <div class="actions" data-motion="reveal">
-        <p class="lead">Got a brand, a briefing or just an idea?<br />We’d love to hear about it.</p>
-        <Button href={routes.contact}>get in touch</Button>
-        <a class="mail" href={`mailto:${site.email}`}>{site.email}</a>
-      </div>
+  <div class="container cta">
+    <SplitHeading id="cta-heading" bold="let’s talk" italic="what is going on?" stacked keepTogether />
+    <div class="actions" data-motion="reveal">
+      <p class="lead">Got a brand, a briefing or just an idea?<br />We’d love to hear about it.</p>
+      <Button href={routes.contact}>get in touch</Button>
+      <a class="mail" href={`mailto:${site.email}`}>{site.email}</a>
     </div>
   </div>
 </Section>
@@ -34,13 +32,6 @@ import { site } from '../config/site';
 
   .mail {
     text-underline-offset: 0.2em;
-  }
-
-  /* "what is going on?" op één regel zodra er ruimte is. */
-  @media (min-width: 40rem) {
-    .cta :global(.split-heading .italic) {
-      white-space: nowrap;
-    }
   }
 
   @media (min-width: 60rem) {
