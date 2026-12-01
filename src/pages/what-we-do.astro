@@ -1,33 +1,23 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import PageHero from '../components/PageHero.astro';
 import Section from '../components/Section.astro';
 import SplitHeading from '../components/SplitHeading.astro';
 import PillarCircle from '../components/PillarCircle.astro';
-import OnRepeat from '../components/OnRepeat.astro';
 import CallToAction from '../components/CallToAction.astro';
 import { channels, processSteps } from '../data/services';
-
-import chessBoard from '../assets/images/chess-board.jpg';
 ---
 
 <BaseLayout
   title="What we do"
   description="Strategy, campaigns and data, on repeat. Ongoing Media develops and runs full-scale social media and influencer marketing campaigns."
 >
-  <PageHero
-    tone="cream"
-    bold="we are your"
-    italic="partner in"
-    intro="A seamless collaboration under one roof: from the first insight to the final report."
-    image={{ src: chessBoard, alt: 'Two hands mid-game on a marble chessboard, thinking a few moves ahead' }}
-  />
-
-  <Section tone="cream" top="tight" labelledby="pillars-heading">
-    <OnRepeat />
+  <!-- Eerste blok: "we are your partner in" met strategy, campaigns en data als draaiende cirkel. -->
+  <Section tone="cream" top="small" labelledby="partner-title">
     <div class="container">
-      <h2 id="pillars-heading" class="visually-hidden">Our services</h2>
-      <PillarCircle />
+      <PillarCircle>
+        <SplitHeading id="partner-title" level={1} size="3xl" bold="we are your" italic="partner in" stacked />
+        <p class="lead" data-motion="intro-late">A seamless collaboration under one roof: from the first insight to the final report.</p>
+      </PillarCircle>
     </div>
   </Section>
 

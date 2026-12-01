@@ -3,79 +3,99 @@ import PillarText from './PillarText.astro';
 import { pillars } from '../data/services';
 
 // De drie pijlers als draaiende cirkel (zoals in het introductiedeck): de actieve pijler staat groot links
-// op de cirkel met de bijbehorende tekst, de andere twee klein rechts. Tijdens het scrollen blijft het blok
-// staan en schuift de volgende pijler naar links. Op mobiel (en zonder JavaScript of met "minder beweging")
-// staan de drie teksten gewoon onder elkaar.
+// op de cirkel met de bijbehorende tekst ernaast, de andere twee klein rechts. De cirkel draait vanzelf door;
+// klik op een woord om er direct heen te gaan. Zodra je de muis erop hebt of klikt, stopt het draaien zodat
+// je rustig kunt lezen. Op mobiel (en zonder JavaScript of met "minder beweging") staan de teksten onder elkaar.
+// De slot (bijv. de kop van de pagina) komt links boven de tekst.
+const AUTOPLAY_MS = 6000;
 ---
 
-<div class="pillar-circle" data-pillar-circle>
-  <div class="track">
-    <div class="stage">
-      <div class="texts">
-        {
-          pillars.map((pillar, index) => (
-            <article class:list={['text', { 'is-active': index === 0 }]} data-index={index}>
-              <PillarText pillar={pillar} index={index} showServices />
-            </article>
-          ))
-        }
-      </div>
-
-      <div class="circle" aria-hidden="true">
-        <svg class="ring" viewBox="0 0 100 100" focusable="false">
-          <circle cx="50" cy="50" r="49.5" />
-        </svg>
-        {
-          pillars.map((pillar, index) => (
-            <span class:list={['label', `pos-${index}`]} data-index={index}>
-              {pillar.title}
-            </span>
-          ))
-        }
-      </div>
+<div class="pillar-circle" data-pillar-circle data-autoplay={AUTOPLAY_MS}>
+  <div class="side">
+    <slot />
+    <div class="texts">
+      {
+        pillars.map((pillar, index) => (
+          <article class:list={['text', { 'is-active': index === 0 }]} id={`pillar-${pillar.title}`}>
+            <PillarText pillar={pillar} index={index} showServices />
+          </article>
+        ))
+      }
     </div>
+  </div>
 
-    <!-- Onzichtbare stappen: elke stap is één scherm scrollen en maakt één pijler actief. -->
-    <div class="steps" aria-hidden="true">
-      {pillars.map((_, index) => <div class="step" data-step={index} />)}
-    </div>
+  <div class="circle">
+    <svg class="ring" viewBox="0 0 100 100" aria-hidden="true" focusable="false">
+      <circle cx="50" cy="50" r="49.5"></circle>
+    </svg>
+    {
+      pillars.map((pillar, index) => (
+        <button
+          type="button"
+          class:list={['label', `pos-${index}`]}
+          data-index={index}
+          aria-controls={`pillar-${pillar.title}`}
+          aria-pressed={index === 0 ? 'true' : 'false'}
+        >
+          {pillar.title}
+        </button>
+      ))
+    }
   </div>
 </div>
 
 <script>
-  // Maakt de pijler actief waarvan de stap het midden van het scherm passeert.
   for (const root of document.querySelectorAll<HTMLElement>('[data-pillar-circle]')) {
     const texts = [...root.querySelectorAll<HTMLElement>('.text')];
-    const labels = [...root.querySelectorAll<HTMLElement>('.label')];
+    const labels = [...root.querySelectorAll<HTMLButtonElement>('.label')];
     const count = texts.length;
-    // Eén scherm scrollen per pijler (via de stijl-eigenschap, want inline style-attributen blokkeert de CSP).
-    root.style.setProperty('--count', String(count));
+    const delay = Number(root.dataset.autoplay);
+    let active = 0;
+    let timer: number | undefined;
 
-    const activate = (active: number) => {
-      texts.forEach((text, index) => text.classList.toggle('is-active', index === active));
-      labels.forEach((label, index) => {
-        const position = (index - active + count) % count;
-        label.className = `label pos-${position}`;
+    const activate = (index: number) => {
+      active = index;
+      texts.forEach((text, i) => text.classList.toggle('is-active', i === active));
+      labels.forEach((label, i) => {
+        label.className = `label pos-${(i - active + count) % count}`;
+        label.setAttribute('aria-pressed', String(i === active));
       });
     };
 
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (entry.isIntersecting) activate(Number((entry.target as HTMLElement).dataset.step));
-        }
-      },
-      { rootMargin: '-50% 0px -50% 0px' },
+    const stop = () => window.clearInterval(timer);
+    const start = () => {
+      stop();
+      if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        timer = window.setInterval(() => activate((active + 1) % count), delay);
+      }
+    };
+
+    labels.forEach((label, index) =>
+      label.addEventListener('click', () => {
+        activate(index);
+        // Na een klik blijft de gekozen pijler staan, zodat je rustig kunt lezen.
+        stop();
+        root.dataset.paused = 'true';
+      }),
     );
-    root.querySelectorAll('.step').forEach((step) => observer.observe(step));
+    // Even pauzeren zolang de muis of het toetsenbord op de cirkel staat.
+    root.addEventListener('pointerenter', stop);
+    root.addEventListener('pointerleave', () => root.dataset.paused !== 'true' && start());
+    root.addEventListener('focusin', stop);
+
     root.classList.add('is-ready');
+    start();
   }
 </script>
 
 <style>
-  /* Basis (mobiel, zonder JavaScript): de drie pijlers onder elkaar, zonder cirkel. */
-  .circle,
-  .steps {
+  /* Basis (mobiel, zonder JavaScript): kop en de drie pijlers onder elkaar, zonder cirkel. */
+  .side {
+    display: grid;
+    gap: clamp(2rem, 5vw, 3rem);
+  }
+
+  .circle {
     display: none;
   }
 
@@ -92,31 +112,13 @@ import { pillars } from '../data/services';
     border-top: 1.5px solid var(--line);
   }
 
-  /* Breed scherm met JavaScript: de draaiende cirkel. */
+  /* Breed scherm met JavaScript: tekst links, draaiende cirkel rechts. */
   @media (min-width: 60rem) and (prefers-reduced-motion: no-preference) {
-    .is-ready .track {
-      position: relative;
-      /* Eén scherm scrollen per pijler. */
-      height: calc(var(--count) * 100vh);
-    }
-
-    .is-ready .stage {
-      position: sticky;
-      top: 0;
+    .is-ready {
       display: grid;
       grid-template-columns: 1.1fr 1fr;
       align-items: center;
       gap: clamp(2rem, 5vw, 5rem);
-      height: 100vh;
-    }
-
-    /* De onzichtbare stappen liggen over de hele hoogte: elk één scherm. */
-    .is-ready .steps {
-      position: absolute;
-      inset: 0;
-      display: grid;
-      grid-template-rows: repeat(var(--count), 1fr);
-      pointer-events: none;
     }
 
     .is-ready .texts {
@@ -129,7 +131,7 @@ import { pillars } from '../data/services';
       border-top: 0;
       padding-top: 0;
       opacity: 0;
-      transform: translateY(1.5rem);
+      transform: translateY(1rem);
       visibility: hidden;
       transition:
         opacity 0.5s var(--ease),
@@ -156,7 +158,7 @@ import { pillars } from '../data/services';
     .is-ready .circle {
       position: relative;
       display: block;
-      width: min(100%, 34rem);
+      width: min(100%, 32rem);
       aspect-ratio: 1;
       justify-self: center;
     }
@@ -174,15 +176,19 @@ import { pillars } from '../data/services';
       opacity: 0.6;
     }
 
-    /* Labels op de cirkel. Een achtergrond in de kleur van het vlak "knipt" de lijn achter de tekst weg. */
+    /* Woorden op de cirkel. Een achtergrond in de kleur van het vlak "knipt" de lijn achter de tekst weg. */
     .label {
       position: absolute;
       padding: 0.1em 0.3em;
+      border: 0;
       background: var(--bg);
+      color: inherit;
+      font: inherit;
       font-weight: 700;
       letter-spacing: -0.04em;
       line-height: 1;
       white-space: nowrap;
+      cursor: pointer;
       transform: translate(-50%, -50%);
       transition:
         left 0.8s var(--ease),
@@ -190,11 +196,22 @@ import { pillars } from '../data/services';
         font-size 0.8s var(--ease);
     }
 
-    /* Actief: groot, links onderaan op de cirkel (net als in het deck), volledig binnen de cirkelkolom. */
+    .label:hover {
+      text-decoration: underline;
+      text-decoration-thickness: 0.06em;
+      text-underline-offset: 0.15em;
+    }
+
+    /* Actief: groot, links onderaan op de cirkel (net als in het deck). */
     .pos-0 {
       left: 28%;
       top: 66%;
       font-size: var(--text-2xl);
+      cursor: default;
+    }
+
+    .pos-0:hover {
+      text-decoration: none;
     }
 
     /* De andere twee: klein, rechts op de cirkel. */
