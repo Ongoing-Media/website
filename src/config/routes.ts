@@ -2,6 +2,7 @@
 export const routes = {
   home: '/',
   whatWeDo: '/what-we-do/',
+  ourWork: '/our-work/',
   whoWeAre: '/who-we-are/',
   contact: '/contact/',
   contactThanks: '/contact/thanks/',

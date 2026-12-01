@@ -1,0 +1,54 @@
+---
+// Smalle, opvallende balk die als geheel klikbaar is, bijv. "curious what this looks like in practice? → our work".
+// Huisstijl-uitzondering: dit is de enige plek waar lime als (smalle) achtergrond mag; tekst in plum.
+interface Props {
+  href: string;
+  text: string;
+  linkLabel: string;
+}
+
+const { href, text, linkLabel } = Astro.props;
+---
+
+<a class="element link-bar" href={href}>
+  <span class="text">{text}</span>
+  <span class="link-label">{linkLabel} <span aria-hidden="true">→</span></span>
+</a>
+
+<style>
+  .link-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem 2rem;
+    min-height: clamp(4.5rem, 9vw, 6rem);
+    padding: 1.25rem clamp(1.5rem, 4vw, 3.5rem);
+    background: var(--color-lime);
+    color: var(--color-plum);
+    text-decoration: none;
+  }
+
+  .text {
+    font-size: var(--text-lg);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+
+  .link-label {
+    font-size: var(--text-lg);
+    font-style: italic;
+    white-space: nowrap;
+  }
+
+  .link-label span {
+    display: inline-block;
+    font-style: normal;
+    transition: translate 0.3s var(--ease);
+  }
+
+  .link-bar:hover .link-label span,
+  .link-bar:focus-visible .link-label span {
+    translate: 0.3em 0;
+  }
+</style>

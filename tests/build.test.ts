@@ -275,12 +275,19 @@ describe('who we are-pagina', () => {
 });
 
 describe("let's talk", () => {
-  it.each(Object.entries(pages).filter(([name]) => ['home', 'whatWeDo', 'whoWeAre'].includes(name)))(
+  it.each(Object.entries(pages).filter(([name]) => ['home', 'whoWeAre'].includes(name)))(
     '%s: "We’d love to hear about it." begint op een nieuwe regel',
     (_, path) => {
       expect(page(path)).toMatch(/just an idea\?<br[^>]*>We’d love to hear about it\./);
     },
   );
+
+  it('what we do: in plaats van let’s talk een smalle groene balk naar our work', () => {
+    const html = page(pages.whatWeDo);
+    expect(html).not.toContain('id="cta-heading"');
+    expect(html).toMatch(/<a class="element link-bar"[^>]*href="\/our-work\/"|<a href="\/our-work\/" class="element link-bar"/);
+    expect(html).toContain('see our work');
+  });
 
   it('contact: "Send us a message" begint op een nieuwe regel', () => {
     expect(page(pages.contact)).toMatch(/just an idea\?<br[^>]*>Send us a message/);
