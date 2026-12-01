@@ -5,15 +5,13 @@ import SplitHeading from '../components/SplitHeading.astro';
 import Button from '../components/Button.astro';
 import Photo from '../components/Photo.astro';
 import Brandmark from '../components/Brandmark.astro';
-import TypewriterLogo from '../components/TypewriterLogo.astro';
 import OnRepeat from '../components/OnRepeat.astro';
 import PillarGrid from '../components/PillarGrid.astro';
 import CallToAction from '../components/CallToAction.astro';
 import { routes } from '../config/routes';
+import { site } from '../config/site';
 
 import flutedGlassHeader from '../assets/images/fluted-glass-header.jpg';
-import couchLaptops from '../assets/images/couch-laptops.jpg';
-import litWindows from '../assets/images/lit-windows.jpg';
 import crosswalkSunlight from '../assets/images/crosswalk-sunlight.jpg';
 
 ---
@@ -29,6 +27,9 @@ import crosswalkSunlight from '../assets/images/crosswalk-sunlight.jpg';
         <h1 id="hero-heading" class="hero-heading" data-motion="intro">
           <span>social &amp; creator agency</span>
         </h1>
+        <p class="lead hero-lead" data-motion="intro-late">
+          We deliver content that earns its place in the feed, and its way into the conversation offline.
+        </p>
         <div data-motion="intro-late"><Button href={routes.contact}>let’s talk</Button></div>
       </div>
       <!-- Groen beeldmerk rechtsonder, op dezelfde hoogte als de knop zodat het meteen in beeld is. -->
@@ -36,20 +37,11 @@ import crosswalkSunlight from '../assets/images/crosswalk-sunlight.jpg';
     </div>
   </Section>
 
-  <Section tone="cream" labelledby="about-heading">
-    <div class="container about-grid">
-      <div class="about-text">
-        <SplitHeading id="about-heading" bold="hi! we are" stacked>
-          <TypewriterLogo slot="aside" class="inline-logo" />
-        </SplitHeading>
-        <p class="lead" data-motion="reveal">
-          An Amsterdam-based influencer marketing agency. We deliver content that earns its place in the feed, and its way
-          into the conversation offline.
-        </p>
-        <Button href={routes.whoWeAre} variant="outline">who we are</Button>
-      </div>
-      <Photo src={couchLaptops} alt="A woman on a black leather couch, surrounded by laptops, checking her phone" sizes="(min-width: 60rem) 25vw, 60vw" class="photo about-a" />
-      <Photo src={litWindows} alt="A building at night, with everyday life going on behind every lit window" sizes="(min-width: 60rem) 28vw, 70vw" class="photo about-b" />
+  <!-- Korte introductie, gecentreerd en los op wit (zoals de voorbeelden van Rhode). -->
+  <Section tone="white" compact labelledby="intro-heading">
+    <div class="container intro" data-motion="reveal">
+      <h2 id="intro-heading">hi, we are ongoing!</h2>
+      <p class="lead">{site.footerText}</p>
     </div>
   </Section>
 
@@ -60,7 +52,7 @@ import crosswalkSunlight from '../assets/images/crosswalk-sunlight.jpg';
     <OnRepeat />
     <div class="container stack">
       <PillarGrid />
-      <Button href={routes.whatWeDo}>what we do</Button>
+      <Button href={routes.whatWeDo}>read more</Button>
     </div>
   </Section>
 
@@ -122,36 +114,27 @@ import crosswalkSunlight from '../assets/images/crosswalk-sunlight.jpg';
     gap: clamp(1.5rem, 4vw, 2.5rem);
   }
 
-  .hero-heading {
-    font-size: clamp(2rem, 1rem + 3.4vw, 4rem);
-    color: var(--accent);
-  }
-
-  /* Zelfde bruin als "hi! we are"; breedte = hoogte (0.95em) × verhouding van het logo. */
-  .about-text :global(.inline-logo) {
-    width: 4.2em;
-    margin-top: 0.15em;
+  .hero-lead {
+    max-width: 34ch;
     color: var(--fg);
   }
 
-  .about-grid {
+  /* Introductie: gecentreerd, donkerbruin op wit. */
+  .intro {
     display: grid;
-    gap: 2.5rem;
+    justify-items: center;
+    gap: 1.25rem;
+    max-width: 44rem;
+    text-align: center;
   }
 
-  .about-text {
-    display: grid;
-    justify-items: start;
-    gap: 1.75rem;
+  .intro h2 {
+    font-size: var(--text-xl);
   }
 
-  .about-grid :global(.about-a) {
-    width: 70%;
-  }
-
-  .about-grid :global(.about-b) {
-    width: 80%;
-    justify-self: end;
+  .hero-heading {
+    font-size: clamp(2rem, 1rem + 3.4vw, 4rem);
+    color: var(--accent);
   }
 
   .stack {
@@ -205,23 +188,5 @@ import crosswalkSunlight from '../assets/images/crosswalk-sunlight.jpg';
     font-size: var(--text-3xl);
     color: var(--color-lime);
     max-width: 10ch;
-  }
-
-
-
-  @media (min-width: 60rem) {
-    .about-grid {
-      grid-template-columns: 1.1fr 0.8fr 1fr;
-      align-items: end;
-    }
-
-    .about-grid :global(.about-a) {
-      width: 100%;
-      align-self: start;
-    }
-
-    .about-grid :global(.about-b) {
-      width: 100%;
-    }
   }
 </style>

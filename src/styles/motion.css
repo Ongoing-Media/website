@@ -120,7 +120,7 @@
       animation-range: entry 0% entry 80%;
     }
 
-    /* Breed scherm (items naast elkaar): gekoppeld aan het scrollen door de hele rij, dus na elkaar. */
+    /* Breed scherm (items naast elkaar): ze beginnen na elkaar, maar staan tegelijk op hun plek (netjes uitgelijnd). */
     @media (min-width: 60rem) {
       [data-motion='sequence'] {
         view-timeline-name: --sequence;
@@ -128,15 +128,15 @@
 
       [data-motion='sequence'] > * {
         animation-timeline: --sequence;
-        animation-range: cover 5% cover 22%;
+        animation-range: cover 5% cover 25%;
       }
 
       [data-motion='sequence'] > :nth-child(2) {
-        animation-range: cover 20% cover 37%;
+        animation-range: cover 10% cover 25%;
       }
 
       [data-motion='sequence'] > :nth-child(3) {
-        animation-range: cover 28% cover 43%;
+        animation-range: cover 15% cover 25%;
       }
     }
 
