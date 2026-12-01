@@ -11,17 +11,18 @@ import CallToAction from '../components/CallToAction.astro';
 import { routes } from '../config/routes';
 
 import metroWindow from '../assets/images/metro-window.jpg';
-import flutedGlassPlum from '../assets/images/fluted-glass-plum.jpg';
 import couchLaptops from '../assets/images/couch-laptops.jpg';
 import litWindows from '../assets/images/lit-windows.jpg';
 import crosswalkSunlight from '../assets/images/crosswalk-sunlight.jpg';
 
-// De hero-foto's staan klein in beeld; grotere bestanden zijn niet nodig.
-const heroWidths = [360, 540, 720];
 ---
 
 <BaseLayout>
+  <!-- Kop: één grote foto met een plum waas erover, zodat de tekst goed leesbaar blijft. -->
   <Section tone="plum" top="small" class="hero" labelledby="hero-heading">
+    <div class="hero-background" aria-hidden="true">
+      <Photo src={metroWindow} alt="" sizes="100vw" widths={[640, 960, 1280]} priority motion="zoom" fit="cover" />
+    </div>
     <div class="container hero-grid">
       <div class="hero-text">
         <h1 id="hero-heading" class="hero-heading" data-motion="intro">
@@ -33,14 +34,6 @@ const heroWidths = [360, 540, 720];
           <span class="soft indent-2">into impact.</span>
         </h1>
         <div data-motion="intro-late"><Button href={routes.contact}>let’s talk</Button></div>
-      </div>
-      <div class="hero-photos">
-        <div data-motion="drift">
-          <Photo src={metroWindow} alt="" sizes="(min-width: 60rem) 22vw, 45vw" widths={heroWidths} priority motion="none" class="photo" />
-        </div>
-        <div class="photo-b" data-motion="drift-fast">
-          <Photo src={flutedGlassPlum} alt="" sizes="(min-width: 60rem) 18vw, 38vw" widths={heroWidths} motion="none" class="photo" />
-        </div>
       </div>
     </div>
   </Section>
@@ -62,7 +55,7 @@ const heroWidths = [360, 540, 720];
     </div>
   </Section>
 
-  <Section tone="cream" top="none" labelledby="partner-heading">
+  <Section tone="plum" labelledby="partner-heading">
     <div class="container stack">
       <SplitHeading id="partner-heading" bold="we are your" italic="partner in" stacked />
     </div>
@@ -86,13 +79,33 @@ const heroWidths = [360, 540, 720];
 </BaseLayout>
 
 <style>
-  .hero {
-    overflow: hidden;
+  .hero-background {
+    position: absolute;
+    inset: 0;
+  }
+
+  .hero-background :global(.photo-frame) {
+    position: absolute;
+    inset: 0;
+  }
+
+  /* Plum waas over de foto: de foto blijft zichtbaar als sfeer, de tekst is goed leesbaar. */
+  .hero-background::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      to top right,
+      color-mix(in srgb, var(--color-plum) 94%, transparent),
+      color-mix(in srgb, var(--color-plum) 76%, transparent)
+    );
   }
 
   .hero-grid {
+    position: relative;
     display: grid;
-    gap: 3rem;
+    min-height: min(72vh, 42rem);
+    align-content: end;
   }
 
   .hero-text {
@@ -102,7 +115,7 @@ const heroWidths = [360, 540, 720];
   }
 
   .hero-heading {
-    font-size: clamp(2.2rem, 1.1rem + 4vw, 4.75rem);
+    font-size: clamp(2rem, 1rem + 3.4vw, 4rem);
     color: var(--accent);
   }
 
@@ -135,19 +148,6 @@ const heroWidths = [360, 540, 720];
     margin-top: 0.15em;
     color: var(--fg);
   }
-
-  .hero-photos {
-    position: relative;
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 1rem;
-    align-items: start;
-  }
-
-  .hero-photos .photo-b {
-    margin-top: 30%;
-  }
-
 
   .about-grid {
     display: grid;
@@ -225,11 +225,6 @@ const heroWidths = [360, 540, 720];
 
 
   @media (min-width: 60rem) {
-    .hero-grid {
-      grid-template-columns: 1.5fr 1fr;
-      align-items: center;
-    }
-
     .about-grid {
       grid-template-columns: 1.1fr 0.8fr 1fr;
       align-items: end;
