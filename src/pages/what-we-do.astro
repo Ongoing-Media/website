@@ -124,21 +124,22 @@ import litWindows from '../assets/images/lit-windows.jpg';
     color: var(--color-cream);
   }
 
-  /* Rechts: de vier stappen als blokjes met ronde hoeken en een dun donker randje. */
+  /* Rechts: de vier stappen als blokjes met ronde hoeken en een dun donker randje. De blokjes vullen samen
+     het hele beige vlak (even hoog als het blok links), zonder lege ruimte erboven of eronder. */
   .way-steps {
     display: grid;
-    align-content: center;
     padding: clamp(1rem, 2.5vw, 2rem);
   }
 
   .steps {
     display: grid;
+    grid-auto-rows: 1fr;
     gap: clamp(0.75rem, 1.5vw, 1rem);
   }
 
   .steps li {
     display: grid;
-    align-content: start;
+    align-content: center;
     gap: 0.5rem;
     padding: clamp(1rem, 2vw, 1.5rem);
     border: 1.5px solid var(--line);

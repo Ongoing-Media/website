@@ -339,6 +339,15 @@ describe('our work', () => {
 describe('what we do', () => {
   const html = page(pages.whatWeDo);
 
+  it('our way of working: de vier blokjes vullen samen het hele beige vlak (even hoge rijen, geen lege ruimte)', () => {
+    const css = allFiles(join(dist, '_astro'))
+      .filter((file) => file.endsWith('.css'))
+      .map((file) => readFileSync(file, 'utf8'))
+      .join('\n');
+    expect(css).toMatch(/\.steps\[[^\]]+\]\{[^}]*grid-auto-rows:1fr/);
+    expect(css).not.toMatch(/\.way-steps\[[^\]]+\]\{[^}]*align-content:center/);
+  });
+
   it('toont strategy, campaigns en data als draaiende cirkel, met alle teksten en diensten', () => {
     const circle = html.slice(html.indexOf('data-pillar-circle'), html.indexOf('id="channels-heading"'));
     for (const title of ['strategy', 'campaigns', 'data']) expect(circle).toMatch(new RegExp(`<button[^>]+class="label[^"]*"[^>]*>\\s*${title}\\s*<`));
