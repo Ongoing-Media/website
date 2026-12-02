@@ -265,6 +265,24 @@ describe('our work', () => {
     expect(html).toContain('class="eyebrow corner"');
   });
 
+  it('case-pagina: "about the brand" is één uitgevulde alinea (kleine lettertjes), de video een eigen blok naast de tekst', () => {
+    const html = page(pages.mosjCase);
+    const about = html.slice(html.indexOf('id="about-heading"'), html.indexOf('id="challenge-heading"'));
+    expect(about).toContain('fine-print');
+    expect(about.match(/<p[\s>]/g)).toHaveLength(1);
+    const content = html.slice(html.indexOf('id="content-heading"') - 400, html.indexOf('id="results-heading"'));
+    expect(content).toContain('class="element-row content-row');
+    expect(content).toMatch(/class="vimeo-loop element main-video/);
+  });
+
+  it('case-pagina: bij community de foto met de rood-mint sjaal, bij boosting die met de zonnebril', () => {
+    const html = page(pages.mosjCase);
+    const approach = html.slice(html.indexOf('id="approach-heading"'), html.indexOf('id="content-heading"'));
+    expect(approach.indexOf('red and mint striped scarf')).toBeLessThan(approach.indexOf('>community<'));
+    expect(approach.indexOf('orange sunglasses')).toBeGreaterThan(approach.indexOf('>community<'));
+    expect(approach.indexOf('orange sunglasses')).toBeLessThan(approach.indexOf('>boosting<'));
+  });
+
   it('case-pagina heeft bovenaan een los blok met achtergrondfoto en geen video', () => {
     const html = page(pages.mosjCase);
     const hero = html.slice(html.indexOf('<main'), html.indexOf('id="about-heading"'));
