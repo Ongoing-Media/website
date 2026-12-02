@@ -11,9 +11,13 @@ interface Props {
 }
 
 const { values, suffix = '', decimals = 0, class: className } = Astro.props;
+// Het eindgetal als tekst, voor schermlezers en zoekmachines (die het optellen niet zien).
+const finalText = values.map((value) => value.toFixed(decimals)).join('-') + suffix;
 ---
 
 <span class:list={['count-up', className]} data-count-up data-decimals={decimals}>
+  <span class="visually-hidden">{finalText}</span>
+  <span aria-hidden="true">
   {
     values.map((value, index) => (
       <>
@@ -24,6 +28,7 @@ const { values, suffix = '', decimals = 0, class: className } = Astro.props;
       </>
     ))
   }{suffix}
+  </span>
 </span>
 
 <script>

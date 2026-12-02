@@ -22,6 +22,18 @@ if (!parsed) {
   ></iframe>
 </div>
 
+<script>
+  // Wie "minder beweging" heeft aangezet, krijgt geen vanzelf spelende video maar de gewone speler met knoppen.
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    for (const frame of document.querySelectorAll<HTMLIFrameElement>('.vimeo-loop iframe')) {
+      const url = new URL(frame.src);
+      for (const key of ['autoplay', 'background', 'loop']) url.searchParams.set(key, '0');
+      frame.src = url.href;
+      frame.removeAttribute('tabindex');
+    }
+  }
+</script>
+
 <style>
   .vimeo-loop {
     position: relative;

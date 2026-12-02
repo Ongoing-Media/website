@@ -307,9 +307,18 @@ describe('our work', () => {
     const beyond = html.slice(html.lastIndexOf('<section', html.indexOf('id="beyond-heading"')), html.indexOf('id="beyond-heading"'));
     expect(beyond).toContain('data-tone="cream"');
     expect(html).not.toContain('id="cta-heading"');
-    const bar = html.match(/<nav class="element link-bar"[\s\S]*?<\/nav>/)![0];
+    const bar = html.slice(html.indexOf('class="element link-bar"'), html.indexOf('</main>'));
     expect(bar).toMatch(/<a class="text"[^>]*href="\/our-work\/"[^>]*>\s*watch all of our other cases/);
     expect(bar).toMatch(/<a class="link-label"[^>]*href="\/contact\/"[^>]*>\s*or get in touch/);
+  });
+
+  it('case-pagina: de resultaten staan als eindgetal in de tekst voor schermlezers (het optellen is alleen beeld)', () => {
+    const html = page(pages.mosjCase);
+    for (const text of ['10', '3.4M', '8000+']) expect(html).toMatch(new RegExp(`<span class="visually-hidden"[^>]*>${text.replace('+', '\\+')}</span>`));
+  });
+
+  it('privacyverklaring noemt Vimeo (video’s op de case-pagina’s)', () => {
+    expect(page('privacy/index.html')).toContain('Vimeo');
   });
 
   it('case-pagina heeft bovenaan een los blok met achtergrondfoto en geen video', () => {
