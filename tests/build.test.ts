@@ -217,10 +217,18 @@ describe('menu en footer', () => {
 });
 
 describe('our work', () => {
-  it('toont de cases als kaarten die naar de eigen case-pagina linken', () => {
+  it('toont de cases als kaarten die naar de eigen case-pagina linken (zoomen in bij aanwijzen)', () => {
     const html = page(pages.ourWork);
-    expect(html).toContain('href="/our-work/mosj-atelier/"');
+    expect(html).toMatch(/<a href="\/our-work\/mosj-atelier\/" class="element case-card[^"]*hover-zoom/);
     expect(html).toContain('MOSJ Atelier');
+  });
+
+  it('overzicht: "our work" in één regel bold, met de introductie "Don’t just take our word for it"', () => {
+    const html = page(pages.ourWork);
+    const h1 = html.match(/<h1[\s\S]*?<\/h1>/)![0];
+    expect(h1).toContain('our work');
+    expect(h1).not.toContain('class="italic');
+    expect(html).toContain('Don’t just take our word for it.');
   });
 
   it('case-pagina vertelt het hele verhaal met resultaten', () => {
