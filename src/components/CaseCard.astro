@@ -3,7 +3,7 @@ import Photo from './Photo.astro';
 import type { CaseStudy } from '../data/cases';
 import { caseRoute } from '../config/routes';
 
-// Eén case in het overzicht: de hele kaart is klikbaar en opent de case op een eigen pagina.
+// Eén case in het overzicht: een los bruin blok met foto; het hele blok is klikbaar en opent de case.
 interface Props {
   item: CaseStudy;
 }
@@ -11,42 +11,48 @@ interface Props {
 const { item } = Astro.props;
 ---
 
-<article class="case-card">
-  <a href={caseRoute(item.slug)} class="link">
-    <Photo src={item.cover.src} alt={item.cover.alt} sizes="(min-width: 60rem) 30vw, (min-width: 40rem) 45vw, 90vw" class="cover" />
+<a href={caseRoute(item.slug)} class="element case-card quiet-accent" data-tone="brown">
+  <Photo src={item.cover.src} alt={item.cover.alt} sizes="(min-width: 60rem) 30vw, (min-width: 40rem) 45vw, 90vw" widths={[360, 540, 720]} class="cover" />
+  <div class="text">
     <p class="client">{item.client}</p>
     <h2 class="title">{item.title}</h2>
     <p class="summary">{item.summary}</p>
-    <span class="more">view case</span>
-  </a>
-</article>
+    <span class="more">view case <span aria-hidden="true">→</span></span>
+  </div>
+</a>
 
 <style>
-  .link {
+  .case-card {
     display: grid;
-    gap: 0.6rem;
+    grid-template-rows: auto 1fr;
+    margin: 0;
     text-decoration: none;
   }
 
-  .link :global(.cover) {
+  .case-card :global(.cover) {
     display: block;
-    margin-bottom: 0.6rem;
     overflow: hidden;
   }
 
-  .link :global(.cover img) {
+  .case-card :global(.cover img) {
     aspect-ratio: 4 / 5;
     object-fit: cover;
     transition: transform 0.6s var(--ease);
   }
 
-  .link:hover :global(.cover img) {
+  .case-card:hover :global(.cover img) {
     transform: scale(1.04);
+  }
+
+  .text {
+    display: grid;
+    align-content: start;
+    gap: 0.6rem;
+    padding: clamp(1.25rem, 3vw, 2rem);
   }
 
   .client {
     font-weight: 700;
-    color: var(--accent);
   }
 
   .title {
@@ -59,16 +65,16 @@ const { item } = Astro.props;
 
   .summary {
     max-width: 40ch;
+    color: var(--muted);
   }
 
   .more {
-    justify-self: start;
-    font-style: italic;
-    text-decoration: underline;
-    text-underline-offset: 0.25em;
+    margin-top: 0.4rem;
+    font-weight: 700;
   }
 
-  .link:hover .more {
-    color: var(--accent);
+  .case-card:hover .more {
+    text-decoration: underline;
+    text-underline-offset: 0.25em;
   }
 </style>

@@ -4,18 +4,11 @@ import SplitHeading from './SplitHeading.astro';
 import Button from './Button.astro';
 import { routes } from '../config/routes';
 import { site } from '../config/site';
-import type { Tone } from './Section.astro';
-
-interface Props {
-  tone?: Tone;
-}
-
-const { tone = 'lime' } = Astro.props;
 ---
 
-<Section tone={tone} labelledby="cta-heading">
+<Section tone="cream" labelledby="cta-heading">
   <div class="container cta">
-    <SplitHeading id="cta-heading" bold="let’s talk" italic="what is going on?" stacked />
+    <SplitHeading id="cta-heading" bold="let’s talk" italic="what is going on?" stacked keepTogether />
     <div class="actions" data-motion="reveal">
       <p class="lead">Got a brand, a briefing or just an idea?<br />We’d love to hear about it.</p>
       <Button href={routes.contact}>get in touch</Button>

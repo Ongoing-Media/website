@@ -13,11 +13,11 @@
   --gutter: clamp(1.25rem, 5vw, 5rem);
   --max-width: 90rem;
   --section-space: clamp(4.5rem, 12vw, 10rem);
-  /* Ruimte van een rustiger blok, en tussen losse blokken op één pagina. */
-  --section-space-compact: clamp(3rem, 7vw, 5.5rem);
   --radius-pill: 999px;
-  /* Ronde hoeken van blokken en foto's (zoals de case-pagina's). */
-  --radius-card: clamp(1rem, 2.2vw, 1.75rem);
+  /* De site bestaat uit losse blokken met licht ronde hoeken op een witte pagina. */
+  --radius-card: clamp(0.75rem, 1.5vw, 1.25rem);
+  /* Witte rand rond de blokken en de ruimte ertussen. */
+  --panel-gap: clamp(0.5rem, 1.25vw, 1rem);
 
   --text-sm: 0.875rem;
   --text-base: clamp(1rem, 0.95rem + 0.25vw, 1.125rem);
@@ -41,7 +41,7 @@
   --bg: var(--color-plum);
   --fg: var(--color-cream);
   --accent: var(--color-lime);
-  /* Huisstijl: lime en oranje nooit samen in één blok. */
+  /* Plum met een groen accent; nooit oranje erbij. */
   --line: var(--color-lime);
   --muted: rgb(247 248 223 / 0.75);
 }
@@ -50,49 +50,24 @@
   --bg: var(--color-brown);
   --fg: var(--color-white);
   --accent: var(--color-orange);
+  /* Bruin met een oranje accent; nooit groen erbij. */
   --line: var(--color-orange);
   --muted: rgb(255 255 255 / 0.75);
 }
 
-[data-tone='white'] {
-  --bg: var(--color-white);
-  --fg: var(--color-ink);
-  --accent: var(--color-plum);
-  --line: var(--color-orange);
-  --muted: rgb(47 13 5 / 0.75);
+/* Rustig blok: het accent in de tekstkleur (geen oranje of groen), bijv. de bruine blokken op de case-pagina's. */
+.quiet-accent {
+  --accent: var(--fg);
+  --line: var(--fg);
 }
 
 [data-tone='cream'] {
   --bg: var(--color-cream);
   --fg: var(--color-ink);
-  --accent: var(--color-plum);
-  --line: var(--color-orange);
-  --muted: rgb(47 13 5 / 0.75);
-}
-
-/* Rustige varianten met alleen beige en bruin (geen lime, oranje of plum), bijv. voor de case-pagina's. */
-[data-tone='brown-plain'] {
-  --bg: var(--color-brown);
-  --fg: var(--color-cream);
-  --accent: var(--color-cream);
-  --line: var(--color-cream);
-  --muted: rgb(247 248 223 / 0.75);
-}
-
-[data-tone='cream-plain'] {
-  --bg: var(--color-cream);
-  --fg: var(--color-ink);
+  /* Beige met een donker (bijna zwart) accent. */
   --accent: var(--color-ink);
   --line: var(--color-ink);
   --muted: rgb(47 13 5 / 0.75);
-}
-
-[data-tone='lime'] {
-  --bg: var(--color-lime);
-  --fg: var(--color-plum);
-  --accent: var(--color-plum);
-  --line: var(--color-plum);
-  --muted: rgb(65 25 42 / 0.8);
 }
 
 *,
@@ -156,6 +131,44 @@ a {
   max-width: var(--max-width);
   margin-inline: auto;
   padding-inline: var(--gutter);
+}
+
+/* Een los element op de witte pagina: vlak met licht ronde hoeken en een witte rand.
+   Gebruikt door Section, de menubalk, de footer en losse fotoblokken. */
+.element {
+  position: relative;
+  /* Marges van de inhoud blijven binnen het eigen vlak (anders komt de achtergrond van de pagina erdoorheen). */
+  display: flow-root;
+  overflow: clip;
+  margin: 0 var(--panel-gap) var(--panel-gap);
+  border-radius: var(--radius-card);
+}
+
+/* Lichte plum waas over een PhotoBackdrop (de foto is zelf al donker): links onder iets sterker, zodat de
+   tekst goed leesbaar blijft. Gebruikt door de home-kop en de TikTok-teller op who we are. */
+.plum-haze {
+  --backdrop-overlay: linear-gradient(
+    to top right,
+    color-mix(in srgb, var(--color-plum) 70%, transparent),
+    color-mix(in srgb, var(--color-plum) 15%, transparent) 70%
+  );
+}
+
+/* Twee (of meer) losse elementen naast elkaar, met dezelfde witte rand en tussenruimte. */
+.element-row {
+  display: grid;
+  gap: var(--panel-gap);
+  margin: 0 var(--panel-gap) var(--panel-gap);
+}
+
+.element-row > .element {
+  margin: 0;
+}
+
+@media (min-width: 60rem) {
+  .element-row {
+    grid-template-columns: 1fr 1fr;
+  }
 }
 
 .list-reset {

@@ -1,6 +1,4 @@
 ---
-import Brandmark from './Brandmark.astro';
-
 // De pill-knop van de huisstijl. Met `href` een link, zonder `href` een verzendknop voor formulieren.
 interface Props {
   href?: string;
@@ -14,7 +12,6 @@ const Tag = href ? 'a' : 'button';
 
 <Tag href={href} type={href ? undefined : 'submit'} class:list={['button', variant, className]}>
   <span><slot /></span>
-  <Brandmark class="button-mark" />
 </Tag>
 
 <style>
@@ -23,12 +20,12 @@ const Tag = href ? 'a' : 'button';
     font: inherit;
     cursor: pointer;
     align-items: center;
-    gap: 0.9em;
     min-height: 3rem;
-    padding: 0.75em 1.4em 0.75em 1.6em;
+    padding: 0.75em 1.6em;
     border-radius: var(--radius-pill);
     font-size: var(--text-base);
-    font-style: italic;
+    /* Alle knoppen in Helvetica bold, zonder beeldmerk. */
+    font-weight: 700;
     text-decoration: none;
     transition:
       transform 0.3s var(--ease),
@@ -50,14 +47,5 @@ const Tag = href ? 'a' : 'button';
 
   .button:hover {
     transform: translateY(-2px);
-  }
-
-  .button :global(.button-mark) {
-    width: 1.8em;
-    transition: transform 0.3s var(--ease);
-  }
-
-  .button:hover :global(.button-mark) {
-    transform: translateX(4px);
   }
 </style>
