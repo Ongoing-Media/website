@@ -93,7 +93,7 @@ export const cases: readonly CaseStudy[] = [
     ],
     caseVideo: 'https://vimeo.com/1251379724',
     creatorVideos: [],
-    challengePhoto: { src: blueScarfStanding, focus: 'top', alt: 'A model in an oversized pinstripe shirt with a blue and brown striped scarf and mittens' },
+    challengePhoto: { src: blueScarfStanding, focus: 'upper', alt: 'A model in an oversized pinstripe shirt with a blue and brown striped scarf and mittens' },
     streetPhotos: [
       { src: pinkScarfLamppost, focus: 'low', alt: 'A creator in a pink coat and pink striped scarf leaning against an Amsterdam lamppost' },
       { src: redScarfDoorway, focus: 'low', alt: 'A creator in a brown jacket with a red striped scarf in front of an Amsterdam canal house' },

@@ -65,10 +65,10 @@ describe('cases', () => {
     expect(challenge).not.toContain('–');
   });
 
-  it('foto’s met een focuspunt gebruiken alleen bekende waarden (top, middle, low)', () => {
+  it('foto’s met een focuspunt gebruiken alleen bekende waarden (top, upper, middle, low)', () => {
     for (const item of cases) {
       for (const photo of [item.cover, item.challengePhoto, ...item.streetPhotos]) {
-        if (photo.focus) expect(['top', 'middle', 'low']).toContain(photo.focus);
+        if (photo.focus) expect(['top', 'upper', 'middle', 'low']).toContain(photo.focus);
       }
     }
   });
