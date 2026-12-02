@@ -138,6 +138,16 @@ a {
   border-radius: var(--radius-card);
 }
 
+/* Lichte plum waas over een PhotoBackdrop (de foto is zelf al donker): links onder iets sterker, zodat de
+   tekst goed leesbaar blijft. Gebruikt door de home-kop en de TikTok-teller op who we are. */
+.plum-haze {
+  --backdrop-overlay: linear-gradient(
+    to top right,
+    color-mix(in srgb, var(--color-plum) 70%, transparent),
+    color-mix(in srgb, var(--color-plum) 15%, transparent) 70%
+  );
+}
+
 /* Twee (of meer) losse elementen naast elkaar, met dezelfde witte rand en tussenruimte. */
 .element-row {
   display: grid;
