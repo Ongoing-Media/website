@@ -8,7 +8,7 @@ import VimeoLoop from '../../components/VimeoLoop.astro';
 import CountUp from '../../components/CountUp.astro';
 import Brandmark from '../../components/Brandmark.astro';
 import Button from '../../components/Button.astro';
-import CallToAction from '../../components/CallToAction.astro';
+import LinkBar from '../../components/LinkBar.astro';
 import { cases, nextCase, type CaseStudy } from '../../data/cases';
 import { caseRoute, routes } from '../../config/routes';
 
@@ -31,7 +31,7 @@ const cardWidths = [360, 540, 720];
 <!--
   Opbouw (losse blokken op wit, rustig: beige en plum (past bij de casevideo), groen alleen in de kop en bij beyond; alle koppen in Helvetica bold):
   kop met foto (plum waas) → about (beige) → foto + challenge (plum) → the results (beige, vier plum tegels)
-  → the content (plum, de aanpak + video's) → beyond (plum, streetstyle) → let's talk.
+  → the content (plum, de aanpak + video's) → beyond (beige, streetstyle) → groene balk (other cases / get in touch) → let's talk.
 -->
 <BaseLayout title={`${item.client}: ${item.title}`} description={item.summary}>
   <section class="element case-hero plum-haze" data-tone="plum" aria-labelledby="case-title">
@@ -106,10 +106,10 @@ const cardWidths = [360, 540, 720];
   }
 
 
-  <Section tone="plum" compact class="quiet-accent" labelledby="beyond-heading">
+  <Section tone="cream" compact labelledby="beyond-heading">
     <div class="container stack">
       <div class="centered" data-motion="reveal">
-        <SplitHeading id="beyond-heading" size="xl" bold="beyond the campaign" class="green-heading" />
+        <SplitHeading id="beyond-heading" size="xl" bold="beyond the campaign" />
         {item.beyond.map((paragraph) => <p>{paragraph}</p>)}
       </div>
 
@@ -123,14 +123,17 @@ const cardWidths = [360, 540, 720];
         )
       }
 
-      <div class="more">
-        <Button href={routes.ourWork} variant="outline">all work</Button>
-        {next && <Button href={caseRoute(next.slug)}>next: {next.client}</Button>}
-      </div>
+      {
+        next && (
+          <div class="more">
+            <Button href={caseRoute(next.slug)}>next: {next.client}</Button>
+          </div>
+        )
+      }
     </div>
   </Section>
 
-  <CallToAction compact />
+  <LinkBar href={routes.ourWork} text="watch all of our other cases" linkLabel="or get in touch" linkHref={routes.contact} />
 </BaseLayout>
 
 <style>
@@ -192,7 +195,7 @@ const cardWidths = [360, 540, 720];
     color: var(--accent);
   }
 
-  /* Een vleugje groen: de koppen in de plum blokken (challenge, content, beyond). */
+  /* Een vleugje groen: de koppen in de plum blokken (challenge en content). */
   :global(.green-heading) {
     color: var(--color-lime);
   }
@@ -221,11 +224,13 @@ const cardWidths = [360, 540, 720];
     --zoom-to: 1.1;
   }
 
+  /* Iets kleinere tekst, zodat dit blok (en de foto ernaast) niet te lang wordt. */
   .text-card {
     display: grid;
     align-content: center;
-    gap: 1.1em;
-    padding: clamp(1.75rem, 5vw, 4rem);
+    gap: 1em;
+    padding: clamp(1.75rem, 4vw, 3.5rem);
+    font-size: 0.95rem;
   }
 
   /* "about the brand": kop in het midden, tekst breed en laag. */
@@ -328,9 +333,14 @@ const cardWidths = [360, 540, 720];
   }
 
   @media (min-width: 60rem) {
+    /* Het tekstblok bepaalt de hoogte; de foto vult die hoogte (en duwt het blok niet langer). */
     .photo-card {
       aspect-ratio: auto;
-      min-height: 100%;
+    }
+
+    .photo-card :global(.photo-frame) {
+      position: absolute;
+      inset: 0;
     }
 
     /* Video zo groot als past: staand (9:16), even hoog als het tekstblok of hoger. */
