@@ -201,6 +201,18 @@ a {
   max-width: 38ch;
 }
 
+/* Blokje dat bij aanwijzen licht inzoomt (bijv. "our way of working" en "our approach"). Via "scale" (niet
+   "transform"), zodat het niet botst met de animatie waarmee de blokjes binnenkomen. */
+.hover-zoom {
+  transition: scale 0.35s var(--ease);
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .hover-zoom:hover {
+    scale: 1.04;
+  }
+}
+
 /* De kleine lettertjes: iets kleiner, uitgevuld zoals in een tijdschrift (elke regel even breed),
    alleen de laatste regel in het midden. Bijv. het oprichtersverhaal en "about the brand". */
 .fine-print {

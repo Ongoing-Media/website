@@ -6,6 +6,7 @@ import SplitHeading from '../../components/SplitHeading.astro';
 import Photo from '../../components/Photo.astro';
 import VimeoLoop from '../../components/VimeoLoop.astro';
 import CountUp from '../../components/CountUp.astro';
+import Brandmark from '../../components/Brandmark.astro';
 import Button from '../../components/Button.astro';
 import CallToAction from '../../components/CallToAction.astro';
 import { cases, nextCase, type CaseStudy } from '../../data/cases';
@@ -59,7 +60,7 @@ const cardWidths = [360, 540, 720];
       <Photo src={item.challengePhoto.src} alt={item.challengePhoto.alt} sizes="(min-width: 60rem) 45vw, 90vw" motion="zoom-in" fit="cover" />
     </div>
     <div class="element text-card quiet-accent" data-tone="plum" data-motion="reveal">
-      <SplitHeading id="challenge-heading" size="xl" bold="the challenge" />
+      <SplitHeading id="challenge-heading" size="xl" bold="the challenge" class="green-heading" />
       {item.challenge.map((paragraph) => <p>{paragraph}</p>)}
     </div>
   </section>
@@ -70,7 +71,7 @@ const cardWidths = [360, 540, 720];
       <div class="trio" data-motion="stagger">
         {
           item.approach.map((step) => (
-            <article class="step">
+            <article class="step hover-zoom">
               <Photo src={step.photo.src} alt={step.photo.alt} sizes="(min-width: 60rem) 30vw, 90vw" widths={cardWidths} motion="none" class="step-photo" />
               <div class="step-text">
                 <h3>{step.title}</h3>
@@ -87,7 +88,7 @@ const cardWidths = [360, 540, 720];
     mainVideo && (
       <section class="element-row content-row" aria-labelledby="content-heading">
         <div class="element content-text quiet-accent" data-tone="plum" data-motion="reveal">
-          <SplitHeading id="content-heading" size="xl" bold="the content" />
+          <SplitHeading id="content-heading" size="xl" bold="the content" class="green-heading" />
           <p>{item.contentIntro}</p>
           {
             moreVideos.length > 0 && (
@@ -98,6 +99,7 @@ const cardWidths = [360, 540, 720];
               </div>
             )
           }
+          <Brandmark class="content-mark" />
         </div>
         <VimeoLoop video={mainVideo} title={`${item.client} campaign video`} class="element main-video" />
       </section>
@@ -125,7 +127,7 @@ const cardWidths = [360, 540, 720];
   <Section tone="plum" compact class="quiet-accent" labelledby="beyond-heading">
     <div class="container stack">
       <div class="centered" data-motion="reveal">
-        <SplitHeading id="beyond-heading" size="xl" bold="beyond the campaign" class="beyond-heading" />
+        <SplitHeading id="beyond-heading" size="xl" bold="beyond the campaign" class="green-heading" />
         {item.beyond.map((paragraph) => <p>{paragraph}</p>)}
       </div>
 
@@ -208,8 +210,8 @@ const cardWidths = [360, 540, 720];
     color: var(--accent);
   }
 
-  /* Een vleugje groen: de kop van "beyond the campaign" (groen past bij plum). */
-  .stack :global(.beyond-heading) {
+  /* Een vleugje groen: de koppen in de plum blokken (challenge, content, beyond). */
+  :global(.green-heading) {
     color: var(--color-lime);
   }
 
@@ -293,6 +295,17 @@ const cardWidths = [360, 540, 720];
     align-content: center;
     gap: 1.1em;
     padding: clamp(1.75rem, 5vw, 4rem);
+    /* Ruimte onderin voor het beeldmerk, zodat het nooit over de tekst valt. */
+    padding-bottom: clamp(4.5rem, 10vw, 8rem);
+  }
+
+  /* Ons beeldmerk rechtsonder in het blok, in groen. */
+  .content-text :global(.content-mark) {
+    position: absolute;
+    right: clamp(1.25rem, 3vw, 2.5rem);
+    bottom: clamp(1.25rem, 3vw, 2.5rem);
+    width: clamp(3.5rem, 7vw, 6rem);
+    color: var(--color-lime);
   }
 
   .more-videos {

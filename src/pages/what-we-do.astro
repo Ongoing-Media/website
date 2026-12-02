@@ -57,7 +57,7 @@ import litWindows from '../assets/images/lit-windows.jpg';
       <ol class="steps list-reset" data-motion="stagger">
         {
           processSteps.map((step, index) => (
-            <li>
+            <li class="hover-zoom">
               <span class="step-number">0{index + 1}</span>
               <h3>{step.title}</h3>
               <p>{step.text}</p>
@@ -143,15 +143,6 @@ import litWindows from '../assets/images/lit-windows.jpg';
     padding: clamp(1rem, 2vw, 1.5rem);
     border: 1.5px solid var(--line);
     border-radius: var(--radius-card);
-    transition: scale 0.35s var(--ease);
-  }
-
-  /* Bij aanwijzen komt een blokje iets naar voren. Via "scale" (niet "transform"), zodat het niet botst met
-     de animatie waarmee de blokjes binnenkomen. */
-  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
-    .steps li:hover {
-      scale: 1.04;
-    }
   }
 
   .step-number {
