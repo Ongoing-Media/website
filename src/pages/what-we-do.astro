@@ -48,7 +48,7 @@ import litWindows from '../assets/images/lit-windows.jpg';
 
 
   <!-- Twee losse blokken naast elkaar: links de kop op een vervaagde foto, rechts de vier stappen. -->
-  <section class="way" aria-labelledby="process-heading">
+  <section class="element-row" aria-labelledby="process-heading">
     <div class="element way-intro" data-tone="plum">
       <PhotoBackdrop src={litWindows} />
       <h2 id="process-heading" class="way-heading">our way of working</h2>
@@ -101,17 +101,6 @@ import litWindows from '../assets/images/lit-windows.jpg';
     color: var(--accent);
   }
 
-
-  .way {
-    display: grid;
-    gap: var(--panel-gap);
-    margin: 0 var(--panel-gap) var(--panel-gap);
-  }
-
-  /* De blokken zelf staan al in een rij met witte rand; geen extra marge per blok. */
-  .way > :global(.element) {
-    margin: 0;
-  }
 
   /* Links: kop links in het midden, op een sterk vervaagde foto met een plum waas. */
   .way-intro {
@@ -187,11 +176,6 @@ import litWindows from '../assets/images/lit-windows.jpg';
 
   @media (min-width: 60rem) {
     .channels-grid {
-      grid-template-columns: 1fr 1fr;
-    }
-
-    /* Twee even brede blokken. */
-    .way {
       grid-template-columns: 1fr 1fr;
     }
   }

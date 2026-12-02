@@ -4,11 +4,10 @@ import Section from '../components/Section.astro';
 import SplitHeading from '../components/SplitHeading.astro';
 import HiWeAreOngoing from '../components/HiWeAreOngoing.astro';
 import Photo from '../components/Photo.astro';
+import CountUp from '../components/CountUp.astro';
 import CallToAction from '../components/CallToAction.astro';
 import { site } from '../config/site';
 
-import couchLaptops from '../assets/images/couch-laptops.jpg';
-import litWindows from '../assets/images/lit-windows.jpg';
 import crosswalkCreamCoat from '../assets/images/crosswalk-cream-coat.jpg';
 ---
 
@@ -19,22 +18,38 @@ import crosswalkCreamCoat from '../assets/images/crosswalk-cream-coat.jpg';
   <!-- Blokken wisselen af: beige, plum, beige, plum, beige (let's talk). -->
   <HiWeAreOngoing id="about-title" level={1} first />
 
-  <Section tone="plum" labelledby="grown-up-heading">
-    <div class="container grown-up">
+  <!-- Twee losse blokken: links een teller op wit, rechts de vraag en het verhaal in plum. -->
+  <section class="element-row" aria-labelledby="stand-out-heading">
+    <div class="element tiktok-stat" data-motion="reveal">
+      <p class="stat">
+        <CountUp values={[23, 35]} suffix="M" class="stat-number" />
+        <span class="stat-label">videos are posted on TikTok, every single day.</span>
+      </p>
+    </div>
+    <div class="element stand-out" data-tone="plum">
       <div class="prose" data-motion="reveal">
-        <SplitHeading id="grown-up-heading" size="xl-plus" bold="the influencer industry" italic="has grown up" />
+        <h2 id="stand-out-heading">how do you make your content the one that stands out?</h2>
         <p>
           People have gotten too good at spotting ads. The moment something feels like marketing, they’re already scrolling
-          past it. Marketing has grown up, so you need a partner that helps you find a new road around this: content that
-          earns its place in the feed, and its way into the conversation offline.
+          past it. Marketing has grown up, and so have audiences. At {site.name}, we help brands find a new way forward.
+        </p>
+        <p>
+          We work with the algorithm, not against it. By combining in-depth research into platform dynamics, audience
+          behaviour and creator data, we turn insights into strategies that drive results.
+        </p>
+        <p>
+          With a consumer-driven strategy and a creator-centric approach, we develop and execute full-scale social media
+          campaigns that capture attention and evolve alongside the platforms. We connect brands, creators and content to
+          create meaningful interactions that resonate with audiences, both online and offline.
+        </p>
+        <p>
+          Our name reflects the ever-changing media landscape and our ambition to create one cohesive story rather than a
+          series of disconnected activations. Because the strongest campaigns don’t just capture attention. They build
+          connections that last.
         </p>
       </div>
-      <div class="photos">
-        <Photo src={couchLaptops} alt="" sizes="(min-width: 60rem) 18vw, 45vw" class="photo" />
-        <Photo src={litWindows} alt="" sizes="(min-width: 60rem) 16vw, 40vw" class="photo offset" />
-      </div>
     </div>
-  </Section>
+  </section>
 
   <Section tone="cream" labelledby="story-heading">
     <div class="container story">
@@ -85,25 +100,51 @@ import crosswalkCreamCoat from '../assets/images/crosswalk-cream-coat.jpg';
 </BaseLayout>
 
 <style>
-  .grown-up,
+  /* Links: grote groene teller op wit (geen zichtbaar vlak). */
+  .tiktok-stat {
+    display: grid;
+    align-content: center;
+    padding: clamp(2rem, 5vw, 4rem) clamp(1rem, 3vw, 2.5rem);
+  }
+
+  .stat {
+    display: grid;
+    gap: 1rem;
+    max-width: 22ch;
+  }
+
+  .stat :global(.stat-number) {
+    font-size: clamp(4rem, 2rem + 8vw, 9rem);
+    font-weight: 700;
+    line-height: 0.9;
+    letter-spacing: -0.05em;
+    color: var(--color-lime);
+  }
+
+  .stat-label {
+    font-size: var(--text-xl);
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: -0.03em;
+  }
+
+  /* Rechts: de vraag en het verhaal in plum. */
+  .stand-out {
+    padding: clamp(2rem, 5vw, 4rem);
+  }
+
+  .stand-out h2 {
+    margin-top: 0;
+    font-size: var(--text-xl);
+    line-height: 1.05;
+    letter-spacing: -0.03em;
+  }
+
   .beyond {
     display: grid;
     gap: 3rem;
     align-items: center;
   }
-
-  .photos {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 1rem;
-    align-items: start;
-    max-width: 28rem;
-  }
-
-  .photos :global(.offset) {
-    margin-top: 35%;
-  }
-
 
   .story {
     display: grid;
@@ -138,14 +179,10 @@ import crosswalkCreamCoat from '../assets/images/crosswalk-cream-coat.jpg';
   }
 
   @media (min-width: 60rem) {
-    .grown-up,
     .beyond {
       grid-template-columns: 1.3fr 1fr;
     }
 
-    .photos {
-      justify-self: end;
-    }
 
     .story {
       grid-template-columns: 1fr 1.4fr;

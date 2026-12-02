@@ -263,6 +263,15 @@ describe('who we are-pagina', () => {
     expect(first).toContain('We connect brands, influencers and social content through strategy and culture.');
   });
 
+  it('toont links de TikTok-teller en rechts in plum de vraag met het verhaal', () => {
+    const row = html.slice(html.indexOf('class="element-row"'), html.indexOf('id="story-heading"'));
+    expect(row).toMatch(/data-to="23"[^>]*>\s*23\s*<[\s\S]*data-to="35"[^>]*>\s*35\s*</);
+    expect(row).toContain('videos are posted on TikTok, every single day.');
+    expect(row).toContain('data-tone="plum"');
+    expect(row).toContain('how do you make your content the one that stands out?');
+    expect(row).toContain('They build connections that last.');
+  });
+
   it('heeft als titel "Who we are"', () => {
     expect(html).toContain('<title>Who we are — Ongoing Media</title>');
   });

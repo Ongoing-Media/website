@@ -138,6 +138,23 @@ a {
   border-radius: var(--radius-card);
 }
 
+/* Twee (of meer) losse elementen naast elkaar, met dezelfde witte rand en tussenruimte. */
+.element-row {
+  display: grid;
+  gap: var(--panel-gap);
+  margin: 0 var(--panel-gap) var(--panel-gap);
+}
+
+.element-row > .element {
+  margin: 0;
+}
+
+@media (min-width: 60rem) {
+  .element-row {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
 .list-reset {
   list-style: none;
   margin: 0;
