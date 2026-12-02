@@ -18,6 +18,12 @@ import { site } from '../config/site';
 </Section>
 
 <style>
+  /* "get in touch" wordt groen bij aanwijzen (met plum tekst, zodat het leesbaar blijft op het lichte vlak). */
+  .actions :global(.button:hover) {
+    background: var(--color-lime);
+    color: var(--color-plum);
+  }
+
   .cta {
     display: grid;
     gap: 2.5rem;
