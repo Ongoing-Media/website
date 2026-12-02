@@ -4,18 +4,11 @@ import SplitHeading from './SplitHeading.astro';
 import Button from './Button.astro';
 import { routes } from '../config/routes';
 import { site } from '../config/site';
-
-interface Props {
-  /** Kleinere versie (lager blok, kleinere letters), bijv. onderaan een case-pagina. */
-  compact?: boolean;
-}
-
-const { compact = false } = Astro.props;
 ---
 
-<Section tone="cream" compact={compact ? 'tight' : false} labelledby="cta-heading">
-  <div class:list={['container', 'cta', { 'cta-compact': compact }]}>
-    <SplitHeading id="cta-heading" size={compact ? 'xl' : '2xl'} bold="let’s talk" italic="what is going on?" stacked keepTogether />
+<Section tone="cream" labelledby="cta-heading">
+  <div class="container cta">
+    <SplitHeading id="cta-heading" bold="let’s talk" italic="what is going on?" stacked keepTogether />
     <div class="actions" data-motion="reveal">
       <p class="lead">Got a brand, a briefing or just an idea?<br />We’d love to hear about it.</p>
       <Button href={routes.contact}>get in touch</Button>
@@ -40,18 +33,6 @@ const { compact = false } = Astro.props;
     display: grid;
     justify-items: start;
     gap: 1.5rem;
-  }
-
-  .cta-compact {
-    gap: 1.5rem;
-  }
-
-  .cta-compact .actions {
-    gap: 1rem;
-  }
-
-  .cta-compact .lead {
-    font-size: var(--text-base);
   }
 
   .mail {

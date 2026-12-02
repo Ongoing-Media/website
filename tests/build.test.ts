@@ -287,11 +287,21 @@ describe('our work', () => {
 
   it('case-pagina: groene koppen in de plum blokken, beeldmerk bij the content', () => {
     const html = page(pages.mosjCase);
-    for (const heading of ['challenge-heading', 'content-heading', 'beyond-heading']) {
+    for (const heading of ['challenge-heading', 'content-heading']) {
       expect(html).toMatch(new RegExp(`<h2 id="${heading}"[^>]*class="[^"]*green-heading`));
     }
     const content = html.slice(html.indexOf('id="content-heading"'), html.indexOf('id="beyond-heading"'));
     expect(content).toMatch(/<svg class="brandmark content-mark/);
+  });
+
+  it('case-pagina eindigt met beyond in beige en de groene balk naar alle cases of contact (geen let’s talk)', () => {
+    const html = page(pages.mosjCase);
+    const beyond = html.slice(html.lastIndexOf('<section', html.indexOf('id="beyond-heading"')), html.indexOf('id="beyond-heading"'));
+    expect(beyond).toContain('data-tone="cream"');
+    expect(html).not.toContain('id="cta-heading"');
+    const bar = html.match(/<nav class="element link-bar"[\s\S]*?<\/nav>/)![0];
+    expect(bar).toMatch(/<a class="text"[^>]*href="\/our-work\/"[^>]*>\s*watch all of our other cases/);
+    expect(bar).toMatch(/<a class="link-label"[^>]*href="\/contact\/"[^>]*>\s*or get in touch/);
   });
 
   it('case-pagina heeft bovenaan een los blok met achtergrondfoto en geen video', () => {
