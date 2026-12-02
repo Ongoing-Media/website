@@ -2,7 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Section from '../components/Section.astro';
 import SplitHeading from '../components/SplitHeading.astro';
-import TypewriterLogo from '../components/TypewriterLogo.astro';
+import HiWeAreOngoing from '../components/HiWeAreOngoing.astro';
 import Photo from '../components/Photo.astro';
 import CallToAction from '../components/CallToAction.astro';
 import { site } from '../config/site';
@@ -16,19 +16,7 @@ import crosswalkCreamCoat from '../assets/images/crosswalk-cream-coat.jpg';
   title="Who we are"
   description="Ongoing Media was founded by Michelle de Vroed, with the knowledge and help of Chantal Janzen and Marco Geeratz: the bridge between the media that shaped a generation and the media shaping the next one."
 >
-  <Section tone="brown" top="small" labelledby="about-title">
-    <div class="container hero">
-      <!-- Het logo begint in de ruimte tussen "we" en "are". -->
-      <h1 id="about-title" class="hello" data-motion="intro">
-        <span class="hello-start">hi! we</span> <span class="hello-end">are</span>
-        <TypewriterLogo class="hero-logo" />
-      </h1>
-      <p class="lead" data-motion="intro-late">
-        An Amsterdam-based influencer marketing agency turning behavior into strategy, creators into momentum, and attention
-        into impact.
-      </p>
-    </div>
-  </Section>
+  <HiWeAreOngoing id="about-title" level={1} first />
 
   <Section tone="cream" labelledby="grown-up-heading">
     <div class="container grown-up">
@@ -96,29 +84,6 @@ import crosswalkCreamCoat from '../assets/images/crosswalk-cream-coat.jpg';
 </BaseLayout>
 
 <style>
-  .hero {
-    display: grid;
-    gap: clamp(1.5rem, 4vw, 2.5rem);
-  }
-
-  .hello {
-    display: grid;
-    grid-template-columns: auto 1fr;
-    column-gap: 0.26em;
-    row-gap: 0.1em;
-    justify-items: start;
-    font-size: var(--text-2xl);
-    color: var(--color-white);
-  }
-
-  .hello :global(.hero-logo) {
-    grid-column: 2;
-    justify-self: stretch;
-    max-width: 34rem;
-    margin-left: -0.13em;
-    color: var(--color-orange);
-  }
-
   .grown-up,
   .beyond {
     display: grid;

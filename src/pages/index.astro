@@ -5,12 +5,11 @@ import SplitHeading from '../components/SplitHeading.astro';
 import Button from '../components/Button.astro';
 import PhotoBackdrop from '../components/PhotoBackdrop.astro';
 import Brandmark from '../components/Brandmark.astro';
-import TypewriterLogo from '../components/TypewriterLogo.astro';
+import HiWeAreOngoing from '../components/HiWeAreOngoing.astro';
 import OnRepeat from '../components/OnRepeat.astro';
 import PillarGrid from '../components/PillarGrid.astro';
 import CallToAction from '../components/CallToAction.astro';
 import { routes } from '../config/routes';
-import { site } from '../config/site';
 
 import flutedGlassHeader from '../assets/images/fluted-glass-header.jpg';
 import crosswalkSunlight from '../assets/images/crosswalk-sunlight.jpg';
@@ -37,15 +36,7 @@ import crosswalkSunlight from '../assets/images/crosswalk-sunlight.jpg';
     </div>
   </Section>
 
-  <!-- Korte introductie, gecentreerd in een beige blok; "ongoing" is het logo met knipperend streepje. -->
-  <Section tone="cream" compact labelledby="intro-heading">
-    <div class="container intro" data-motion="reveal">
-      <SplitHeading id="intro-heading" size="xl" bold="hi, we are" stacked align="center">
-        <TypewriterLogo slot="aside" class="inline-logo" />
-      </SplitHeading>
-      <p class="lead">{site.footerText}</p>
-    </div>
-  </Section>
+  <HiWeAreOngoing id="intro-heading" />
 
   <Section tone="plum" labelledby="partner-heading">
     <div class="container stack">
@@ -110,26 +101,7 @@ import crosswalkSunlight from '../assets/images/crosswalk-sunlight.jpg';
     color: var(--fg);
   }
 
-  /* Introductie: gecentreerd, donkerbruin op beige. */
-  .intro {
-    display: grid;
-    justify-items: center;
-    gap: 1.5rem;
-    /* Iets meer hoogte dan een compact blok, maar niet zo hoog als een gewoon blok. */
-    padding-block: clamp(1rem, 3vw, 2.5rem);
-    max-width: 44rem;
-    text-align: center;
-  }
-
   /* Logo in de kop: zelfde kleur als de tekst; breedte = hoogte (0.95em) × verhouding van het logo. */
-  /* "hi, we are" iets kleiner, het logo blijft groot (breedte in verhouding tot de kleinere tekst). */
-  .intro :global(.inline-logo) {
-    display: inline-block;
-    width: 7.2em;
-    margin-top: 0.15em;
-    color: var(--fg);
-  }
-
   /* Groot en op twee regels: "social &" en daaronder "creator agency". */
   .hero-heading {
     font-size: clamp(2.6rem, 1rem + 5.6vw, 6.25rem);
