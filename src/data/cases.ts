@@ -3,9 +3,6 @@ import type { ImageMetadata } from 'astro';
 import blueScarfBag from '../assets/images/cases/mosj-atelier/blue-scarf-bag.jpg';
 import blueMittensCloseup from '../assets/images/cases/mosj-atelier/blue-mittens-closeup.jpg';
 import blueScarfStanding from '../assets/images/cases/mosj-atelier/blue-scarf-standing.jpg';
-import faceGreenSunglasses from '../assets/images/cases/mosj-atelier/face-green-sunglasses.jpg';
-import faceRedScarf from '../assets/images/cases/mosj-atelier/face-red-scarf.jpg';
-import facePinkScarf from '../assets/images/cases/mosj-atelier/face-pink-scarf.jpg';
 import pinkScarfLamppost from '../assets/images/cases/mosj-atelier/pink-scarf-lamppost.jpg';
 import redScarfDoorway from '../assets/images/cases/mosj-atelier/red-scarf-doorway.jpg';
 import pinkScarfSoho from '../assets/images/cases/mosj-atelier/pink-scarf-soho.jpg';
@@ -16,13 +13,6 @@ import pinkScarfSuedeJacket from '../assets/images/cases/mosj-atelier/pink-scarf
 export interface CasePhoto {
   src: ImageMetadata;
   alt: string;
-}
-
-/** Eén blok uit "our approach": korte titel, tekst en een foto. */
-export interface CaseStep {
-  title: string;
-  text: string;
-  photo: CasePhoto;
 }
 
 /** Resultaat dat optelt als je ernaartoe scrolt, bijv. 3.4 + "M" = "3.4M". */
@@ -49,10 +39,8 @@ export interface CaseStudy {
   heroBackground: ImageMetadata;
   about: readonly string[];
   challenge: readonly string[];
-  /** Drie blokken naast elkaar. */
-  approach: readonly CaseStep[];
-  /** Korte inleiding boven het grote blok met video's. */
-  contentIntro: string;
+  /** Tekst naast de video('s) in "the content": hoe we het hebben aangepakt. */
+  content: readonly string[];
   results: readonly CaseStat[];
   beyond: readonly string[];
   /** Vimeo-link van de casevideo; speelt vanzelf als eerste in het grote videoblok. Video's nooit in de repo. */
@@ -85,24 +73,11 @@ export const cases: readonly CaseStudy[] = [
       'The launch of the scarves and mittens was the chance to change that and bring the product story to life. From the key USPs, think super-soft, non-itchy scarves that keep you warm without compromising on style, to how a pop of colour brings joy to the colder, darker days ahead.',
       'The goal? Content that not only looked good, but made people understand why these pieces deserved a place in their winter wardrobe.',
     ],
-    approach: [
-      {
-        title: 'community',
-        text: 'We chose true fans of the brand: creators who had already posted about MOSJ Atelier organically, without a fee.',
-        photo: { src: faceRedScarf, alt: 'Portrait of a model wearing a red and mint striped scarf' },
-      },
-      {
-        title: 'boosting',
-        text: 'We amplified the creator content with a small budget. Never overkill, but just enough to make sure every content piece got the attention it deserved.',
-        photo: { src: faceGreenSunglasses, alt: 'Close-up of a model in orange sunglasses holding green striped mittens to her face' },
-      },
-      {
-        title: 'learning',
-        text: 'This was the first creator campaign MOSJ Atelier ever did. The results were not the only objective: it was also about creating a foundation to build on.',
-        photo: { src: facePinkScarf, alt: 'Portrait of a model in a shaggy coat with a pink and navy striped scarf' },
-      },
+    content: [
+      'We chose true fans of the brand: creators who had already posted about MOSJ Atelier organically, without a fee.',
+      'We amplified the creator content with a small budget. Never overkill, but just enough to make sure every content piece got the attention it deserved.',
+      'This was the first creator campaign MOSJ Atelier ever did. The results were not the only objective: it was also about creating a foundation to build on.',
     ],
-    contentIntro: 'After the campaign, we held a recap session to look at the results, KPIs and learnings. Each campaign sets the ground rules for the next one.',
     results: [
       { value: 10, label: 'creators' },
       { value: 10, label: 'videos' },
