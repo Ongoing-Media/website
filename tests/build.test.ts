@@ -278,8 +278,13 @@ describe('who we are-pagina', () => {
     expect(html).toContain('<title>Who we are — Ongoing Media</title>');
   });
 
-  it('noemt "Ongoing Media" (in groen, vet) in het oprichtersverhaal', () => {
-    expect(html).toMatch(/what <strong[^>]*>Ongoing Media<\/strong> is built on/);
+  it('het oprichtersverhaal is plum met de groene kop "we bridge the media…", zonder "two worlds" of de slotalinea', () => {
+    const story = html.slice(html.lastIndexOf('<section', html.indexOf('id="story-heading"')), html.indexOf('id="cta-heading"'));
+    expect(story).toContain('data-tone="plum"');
+    expect(story).toMatch(/<h2[^>]*id="story-heading"[^>]*>we bridge the media of today with the media of tomorrow\.<\/h2>/);
+    expect(story).toMatch(/fluent in what moves people even before it\s+becomes a trend report\./);
+    expect(html).not.toContain('two worlds');
+    expect(html).not.toContain('That combination is what');
   });
 
   it('vertelt het verhaal van de oprichters', () => {
@@ -289,6 +294,7 @@ describe('who we are-pagina', () => {
 
   it('nodigt uit om langs te komen op Herengracht 501, vóór "built out of two worlds"', () => {
     const visit = html.slice(html.indexOf('id="visit-heading"'), html.indexOf('id="story-heading"'));
+    expect(html.indexOf('id="visit-heading"')).toBeLessThan(html.indexOf('id="story-heading"'));
     expect(visit).toMatch(/Herengracht(&nbsp;|\u00a0)501, Amsterdam/);
     expect(visit).toContain('Feel free to drop by for a');
     expect(visit).toMatch(/<img[^>]+alt="Canal houses on the Herengracht/);

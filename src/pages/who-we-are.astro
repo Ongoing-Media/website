@@ -18,7 +18,7 @@ import flutedGlassHeader from '../assets/images/fluted-glass-header.jpg';
   title="Who we are"
   description="Ongoing Media was founded by Michelle de Vroed, with the knowledge and help of Chantal Janzen and Marco Geeratz: the bridge between the media that shaped a generation and the media shaping the next one."
 >
-  <!-- Beige, dan twee blokken naast elkaar (kopfoto en plum), dan beige (based at, two worlds en let's talk). -->
+  <!-- Beige, twee blokken naast elkaar (kopfoto en plum), beige (based at), plum (oprichters), beige (let's talk). -->
   <HiWeAreOngoing id="about-title" level={1} first />
 
   <!-- Twee losse blokken: links een groene teller op de foto van de home-kop (geribbeld glas), rechts de vraag en het verhaal in plum. -->
@@ -54,8 +54,8 @@ import flutedGlassHeader from '../assets/images/fluted-glass-header.jpg';
   <Section tone="cream" compact class="visit-block" labelledby="visit-heading">
     <div class="container visit">
       <div class="visit-text">
-        <!-- "Herengracht 501" nooit uit elkaar (harde spatie); de plaats mag op een nieuwe regel. -->
-        <SplitHeading id="visit-heading" size="xl" bold="based at" italic={`${site.address.street.replace(' ', '\u00a0')}, ${site.address.city}`} stacked />
+        <!-- Het adres precies onder "based at" (niet ingesprongen); "Herengracht 501" nooit uit elkaar (harde spatie). -->
+        <SplitHeading id="visit-heading" size="xl" bold="based at" italic={`${site.address.street.replace(' ', '\u00a0')}, ${site.address.city}`} stacked indent={false} />
         <div class="prose" data-motion="reveal">
           <p>
             You’ll find us in a canal house on the Herengracht, right in the heart of Amsterdam. Feel free to drop by for a
@@ -74,9 +74,10 @@ import flutedGlassHeader from '../assets/images/fluted-glass-header.jpg';
     </div>
   </Section>
 
-  <Section tone="cream" labelledby="story-heading">
+  <!-- Het verhaal van de oprichters: plum, in het midden, met de belofte als groene kop. -->
+  <Section tone="plum" compact labelledby="story-heading">
     <div class="container story">
-      <SplitHeading id="story-heading" bold="built out of" italic="two worlds" stacked />
+      <h2 id="story-heading" class="story-heading" data-motion="reveal">we bridge the media of today with the media of tomorrow.</h2>
       <div class="prose story-text" data-motion="stagger">
         <p>
           Ongoing Media was founded by <strong>Michelle de Vroed</strong>, with the knowledge and help of{' '}
@@ -89,15 +90,10 @@ import flutedGlassHeader from '../assets/images/fluted-glass-header.jpg';
         <p>
           <strong>Michelle</strong> represents the new generation. Three years in traditional media at &amp;C,
           Chantal Janzen’s media brand, were followed by three years of agency experience, with an expertise in creative and
-          strategic influencer marketing campaigns. Native to the feed, and fluent in what moves people before it becomes a
-          trend report.
-        </p>
-        <p>
-          That combination is what <strong>{site.name}</strong> is built on: the craft of the media that shaped a generation, and the instinct
-          for the media that’s shaping the next one.
+          strategic influencer marketing campaigns. Native to the feed, and fluent in what moves people even before it
+          becomes a trend report.
         </p>
       </div>
-      <p class="bridge" data-motion="reveal">we bridge the media of today with the media of tomorrow.</p>
     </div>
   </Section>
 
@@ -164,14 +160,9 @@ import flutedGlassHeader from '../assets/images/fluted-glass-header.jpg';
     gap: clamp(1rem, 3vw, 1.75rem);
   }
 
-  /* Kleinere kop en tekst dan de andere blokken. */
+  /* Kleinere kop en tekst dan de andere blokken; "based at" en het adres even groot. */
   .visit-text :global(h2) {
     font-size: calc(var(--text-xl) * 0.8);
-  }
-
-  /* Het adres een slag kleiner, zodat het niet groter oogt dan "based at". */
-  .visit-text :global(h2 .italic) {
-    font-size: 0.8em;
   }
 
   .visit .prose p {
@@ -199,9 +190,24 @@ import flutedGlassHeader from '../assets/images/fluted-glass-header.jpg';
     gap: 1.5rem;
   }
 
+  /* Alles in het midden: groene kop in gewone Helvetica bold, daaronder het verhaal. */
   .story {
     display: grid;
-    gap: clamp(2rem, 5vw, 3rem);
+    justify-items: center;
+    gap: clamp(1.5rem, 4vw, 2.5rem);
+    text-align: center;
+  }
+
+  .story-heading {
+    max-width: 22ch;
+    font-size: var(--text-xl);
+    line-height: 1.05;
+    letter-spacing: -0.03em;
+    color: var(--accent);
+  }
+
+  .story-text {
+    max-width: 60ch;
   }
 
   .story-text strong {
@@ -209,30 +215,9 @@ import flutedGlassHeader from '../assets/images/fluted-glass-header.jpg';
     color: var(--accent);
   }
 
-  .bridge {
-    max-width: 24ch;
-    padding-top: 1.25rem;
-    border-top: 1.5px solid var(--line);
-    font-style: italic;
-    font-weight: 300;
-    /* Iets kleiner dan de koppen (text-xl). */
-    font-size: calc(var(--text-xl) * 0.8);
-    line-height: 1.1;
-    letter-spacing: -0.03em;
-  }
-
   @media (min-width: 60rem) {
     .visit {
       grid-template-columns: 1.2fr 1fr;
-    }
-
-    .story {
-      grid-template-columns: 1fr 1.4fr;
-      align-items: start;
-    }
-
-    .bridge {
-      grid-column: 2;
     }
   }
 </style>
