@@ -8,19 +8,28 @@ import { cases } from '../../data/cases';
 
 <BaseLayout
   title="Our work"
-  description="Campaigns people can’t scroll past, and can’t stop talking about. A selection of work by Ongoing Media."
+  description="Don’t just take our word for it: the brands we’ve worked with and the creator campaigns we made together. A selection of work by Ongoing Media."
 >
-  <PageHero tone="plum" bold="our" italic="work" intro="Campaigns people can’t scroll past, and can’t stop talking about." />
+  <PageHero
+    tone="plum"
+    bold="our work"
+    intro="Don’t just take our word for it. These are the brands we’ve worked with, and the stories we told together: campaigns built with creators who genuinely love the product, made for the feed and designed to be talked about long after the last post. Have a look at how we did it, and what it brought them."
+  />
 
   <!-- Elke case is een los plum blok op de witte pagina. -->
   <section class="cases" aria-label="Cases" data-motion="stagger">
     {cases.map((item) => <CaseCard item={item} />)}
   </section>
 
-  <CallToAction />
+  <CallToAction compact />
 </BaseLayout>
 
 <style>
+  /* De introductie onder "our work" mag breder (een kort verhaaltje, geen losse zin). */
+  :global(.hero .lead) {
+    max-width: 62ch;
+  }
+
   .cases {
     display: grid;
     gap: var(--panel-gap);

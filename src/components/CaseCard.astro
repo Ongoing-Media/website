@@ -4,6 +4,7 @@ import type { CaseStudy } from '../data/cases';
 import { caseRoute } from '../config/routes';
 
 // Eén case in het overzicht: een los plum blok met foto; het hele blok is klikbaar en opent de case.
+// Bij aanwijzen zoomt het blok licht in en schuift het pijltje op, zodat duidelijk is dat je erop kunt klikken.
 interface Props {
   item: CaseStudy;
 }
@@ -11,7 +12,7 @@ interface Props {
 const { item } = Astro.props;
 ---
 
-<a href={caseRoute(item.slug)} class="element case-card quiet-accent" data-tone="plum">
+<a href={caseRoute(item.slug)} class="element case-card quiet-accent hover-zoom" data-tone="plum">
   <Photo src={item.cover.src} alt={item.cover.alt} sizes="(min-width: 60rem) 30vw, (min-width: 40rem) 45vw, 90vw" widths={[360, 540, 720]} class="cover" />
   <div class="text">
     <p class="client">{item.client}</p>
@@ -34,9 +35,11 @@ const { item } = Astro.props;
     overflow: hidden;
   }
 
+  /* Liggende, lage foto: gezicht en sjaal in beeld. */
   .case-card :global(.cover img) {
-    aspect-ratio: 4 / 5;
+    aspect-ratio: 4 / 3;
     object-fit: cover;
+    object-position: 50% 25%;
     transition: transform 0.6s var(--ease);
   }
 
@@ -56,6 +59,7 @@ const { item } = Astro.props;
   }
 
   .title {
+    color: var(--color-lime);
     font-size: var(--text-xl);
     font-style: italic;
     font-weight: 300;
@@ -73,8 +77,19 @@ const { item } = Astro.props;
     font-weight: 700;
   }
 
-  .case-card:hover .more {
+  .more span {
+    display: inline-block;
+    transition: translate 0.3s var(--ease);
+  }
+
+  .case-card:hover .more,
+  .case-card:focus-visible .more {
     text-decoration: underline;
     text-underline-offset: 0.25em;
+  }
+
+  .case-card:hover .more span,
+  .case-card:focus-visible .more span {
+    translate: 0.3em 0;
   }
 </style>
