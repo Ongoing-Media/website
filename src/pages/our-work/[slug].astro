@@ -22,20 +22,21 @@ interface Props {
 
 const { item } = Astro.props;
 const next = nextCase(item.slug);
-// Video's: de eerste (de casevideo) als eigen groot blok, de rest klein in het plum tekstblok ernaast.
+// Video's: de eerste (de casevideo) als eigen groot blok; de creator-video's (komen nog) klein in het plum tekstblok ernaast.
 const [mainVideo, ...moreVideos] = [...(item.caseVideo ? [item.caseVideo] : []), ...item.creatorVideos];
 // Foto's in blokken en rasters staan klein in beeld; grotere bestanden zijn niet nodig.
 const cardWidths = [360, 540, 720];
 ---
 
 <!--
-  Opbouw (losse blokken op wit, rustig: beige en plum (past bij de casevideo), groen alleen in de kop en bij beyond; alle koppen in Helvetica bold):
+  Opbouw (losse blokken op wit, rustig: beige en plum (past bij de casevideo); groen alleen in de kop en in de koppen
+  van de plum blokken; alle koppen in Helvetica bold):
   kop met foto (plum waas) → about (beige) → foto + challenge (plum) → the results (beige, vier plum tegels)
-  → the content (plum, de aanpak + video's) → beyond (beige, streetstyle) → groene balk (other cases / get in touch) → let's talk.
+  → the content (plum, de aanpak + video's) → beyond (beige, streetstyle) → groene balk (other cases / get in touch).
 -->
 <BaseLayout title={`${item.client}: ${item.title}`} description={item.summary}>
   <section class="element case-hero plum-haze" data-tone="plum" aria-labelledby="case-title">
-    <PhotoBackdrop src={item.heroBackground} widths={[640, 960, 1280, 1600]} priority />
+    <PhotoBackdrop src={item.heroBackground} widths={[640, 960, 1280, 1600]} sizes="(min-width: 60rem) 75vw, 100vw" priority />
     <p class="eyebrow corner" data-motion="intro">our work</p>
     <div class="container hero-text">
       <h1 id="case-title" class="hero-heading" data-motion="intro">
@@ -71,7 +72,7 @@ const cardWidths = [360, 540, 720];
       <dl class="results">
         {
           item.results.map((stat) => (
-            <div>
+            <div class="quiet-accent" data-tone="plum">
               <dt>{stat.label}</dt>
               <dd>
                 <CountUp values={[stat.value]} decimals={stat.decimals} suffix={stat.suffix} />
@@ -195,11 +196,6 @@ const cardWidths = [360, 540, 720];
     color: var(--accent);
   }
 
-  /* Een vleugje groen: de koppen in de plum blokken (challenge en content). */
-  :global(.green-heading) {
-    color: var(--color-lime);
-  }
-
   .stack {
     display: grid;
     gap: clamp(2rem, 5vw, 3rem);
@@ -291,8 +287,6 @@ const cardWidths = [360, 540, 720];
     gap: 0.4rem;
     padding: clamp(1rem, 2.5vw, 1.75rem);
     border-radius: var(--radius-card);
-    background: var(--color-plum);
-    color: var(--color-cream);
   }
 
   /* De cijfers tellen op als je ernaartoe scrolt (CountUp). */

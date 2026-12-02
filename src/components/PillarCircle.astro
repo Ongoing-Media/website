@@ -53,6 +53,9 @@ import { pillars } from '../data/services';
     const count = texts.length;
     const spacing = 360 / count;
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    // De cirkel staat alleen op een breed scherm; op mobiel hoeft het script niets te doen.
+    const wide = window.matchMedia('(min-width: 60rem)');
+    let shownActive = -1;
 
     // Hoe ver het wiel gedraaid is, in een vast tempo: 0 bovenaan de pagina en de laatste pijler (count - 1)
     // als de bovenkant van de laatste tekst op een kwart van het scherm staat. Draait vanaf de eerste scroll
@@ -65,6 +68,7 @@ import { pillars } from '../data/services';
     };
 
     const update = () => {
+      if (!wide.matches) return;
       const exact = progress();
       const t = reduceMotion ? Math.round(exact) : exact;
       const active = Math.round(exact);
@@ -81,8 +85,11 @@ import { pillars } from '../data/services';
         // Het woord ligt op de lijn en steekt vooral naar binnen de cirkel uit.
         label.style.transform = `translate(${-50 - 35 * cos}%, -50%) scale(${scale})`;
         label.style.transformOrigin = `${50 + 35 * cos}% 50%`;
-        label.setAttribute('aria-pressed', String(i === active));
       });
+      // Actieve pijler alleen bijwerken als die verandert (niet bij elke scroll).
+      if (active === shownActive) return;
+      shownActive = active;
+      labels.forEach((label, i) => label.setAttribute('aria-pressed', String(i === active)));
       texts.forEach((text, i) => text.classList.toggle('is-active', i === active));
     };
 
