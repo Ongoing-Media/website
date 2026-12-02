@@ -74,10 +74,10 @@ import flutedGlassHeader from '../assets/images/fluted-glass-header.jpg';
     </div>
   </Section>
 
-  <!-- Het verhaal van de oprichters: plum, in het midden, met de belofte als groene kop. -->
+  <!-- Het verhaal van de oprichters: plum, in het midden, met de belofte als groene kop (tussen aanhalingstekens). -->
   <Section tone="plum" compact labelledby="story-heading">
     <div class="container story">
-      <h2 id="story-heading" class="story-heading" data-motion="reveal">we bridge the media of today with the media of tomorrow.</h2>
+      <h2 id="story-heading" class="story-heading" data-motion="reveal">“we bridge the media of today with the media of tomorrow”</h2>
       <div class="prose story-text" data-motion="stagger">
         <p>
           Ongoing Media was founded by <strong>Michelle de Vroed</strong>, with the knowledge and help of{' '}
@@ -160,9 +160,14 @@ import flutedGlassHeader from '../assets/images/fluted-glass-header.jpg';
     gap: clamp(1rem, 3vw, 1.75rem);
   }
 
-  /* Kleinere kop en tekst dan de andere blokken; "based at" en het adres even groot. */
+  /* "based at" in de gewone kopmaat; het adres (dunne, brede schuine letters) iets kleiner, zodat beide
+     even groot ogen. */
   .visit-text :global(h2) {
-    font-size: calc(var(--text-xl) * 0.8);
+    font-size: var(--text-xl);
+  }
+
+  .visit-text :global(h2 .italic) {
+    font-size: 0.8em;
   }
 
   .visit .prose p {
@@ -199,20 +204,26 @@ import flutedGlassHeader from '../assets/images/fluted-glass-header.jpg';
   }
 
   .story-heading {
-    max-width: 22ch;
-    font-size: var(--text-xl);
+    max-width: 20ch;
+    font-size: var(--text-2xl);
+    text-wrap: balance;
     line-height: 1.05;
     letter-spacing: -0.03em;
     color: var(--accent);
   }
 
+  /* De kleine lettertjes: kleiner, en regels even lang verdeeld, zodat er links en rechts geen lege gaten vallen. */
   .story-text {
-    max-width: 60ch;
+    max-width: 62ch;
+    font-size: 0.95rem;
+  }
+
+  .story-text p {
+    text-wrap: balance;
   }
 
   .story-text strong {
     font-weight: 700;
-    color: var(--accent);
   }
 
   @media (min-width: 60rem) {

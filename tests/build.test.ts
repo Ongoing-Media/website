@@ -281,7 +281,7 @@ describe('who we are-pagina', () => {
   it('het oprichtersverhaal is plum met de groene kop "we bridge the media…", zonder "two worlds" of de slotalinea', () => {
     const story = html.slice(html.lastIndexOf('<section', html.indexOf('id="story-heading"')), html.indexOf('id="cta-heading"'));
     expect(story).toContain('data-tone="plum"');
-    expect(story).toMatch(/<h2[^>]*id="story-heading"[^>]*>we bridge the media of today with the media of tomorrow\.<\/h2>/);
+    expect(story).toMatch(/<h2[^>]*id="story-heading"[^>]*>“we bridge the media of today with the media of tomorrow”<\/h2>/);
     expect(story).toMatch(/fluent in what moves people even before it\s+becomes a trend report\./);
     expect(html).not.toContain('two worlds');
     expect(html).not.toContain('That combination is what');
