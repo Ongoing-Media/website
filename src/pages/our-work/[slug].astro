@@ -125,7 +125,7 @@ const cardWidths = [360, 540, 720];
   <Section tone="brown" compact class="quiet-accent" labelledby="beyond-heading">
     <div class="container stack">
       <div class="centered" data-motion="reveal">
-        <SplitHeading id="beyond-heading" size="xl" bold="beyond the campaign" />
+        <SplitHeading id="beyond-heading" size="xl" bold="beyond the campaign" class="beyond-heading" />
         {item.beyond.map((paragraph) => <p>{paragraph}</p>)}
       </div>
 
@@ -182,7 +182,7 @@ const cardWidths = [360, 540, 720];
      zodat de naam linksonder niet over het gezicht valt. */
   @media (min-width: 60rem) {
     .case-hero :global(.photo-backdrop) {
-      left: 42%;
+      left: 36%;
     }
 
     .case-hero :global(.photo-backdrop img) {
@@ -191,7 +191,7 @@ const cardWidths = [360, 540, 720];
   }
 
   .hero-heading {
-    font-size: clamp(2.6rem, 1rem + 5.6vw, 6.25rem);
+    font-size: clamp(2.2rem, 0.9rem + 4.4vw, 5rem);
     line-height: 0.95;
   }
 
@@ -204,6 +204,11 @@ const cardWidths = [360, 540, 720];
     font-weight: 300;
     letter-spacing: -0.035em;
     color: var(--accent);
+  }
+
+  /* Een vleugje groen: de kop van "beyond the campaign" (in een bruin blok zonder oranje). */
+  .stack :global(.beyond-heading) {
+    color: var(--color-lime);
   }
 
   .stack {
