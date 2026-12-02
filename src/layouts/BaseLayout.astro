@@ -18,7 +18,7 @@ interface Props {
 }
 
 const { title, description = site.description, noindex = false, structuredData: pageData = [] } = Astro.props;
-const pageTitle = buildPageTitle(site.name, title);
+const pageTitle = buildPageTitle(site.name, title, `${site.tagline} in ${site.address.city}`);
 // Pagina's die niet in zoekmachines horen (zoals de 404) krijgen geen eigen officieel adres.
 const canonicalUrl = noindex ? undefined : absoluteUrl(Astro.url.pathname, Astro.site!);
 const shareImageUrl = absoluteUrl(site.shareImage.path, Astro.site!);

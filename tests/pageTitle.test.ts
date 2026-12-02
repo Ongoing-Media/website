@@ -13,4 +13,14 @@ describe('buildPageTitle', () => {
   it('negeert een lege paginatitel', () => {
     expect(buildPageTitle('Ongoing Media', '   ')).toBe('Ongoing Media');
   });
+
+  it('homepage: sitenaam eerst, daarna wat we doen', () => {
+    expect(buildPageTitle('Ongoing Media', undefined, 'social media & creator marketing agency in Amsterdam')).toBe(
+      'Ongoing Media | social media & creator marketing agency in Amsterdam',
+    );
+  });
+
+  it('een paginatitel gaat altijd voor de homepage-ondertitel', () => {
+    expect(buildPageTitle('Ongoing Media', 'Contact', 'iets')).toBe('Contact — Ongoing Media');
+  });
 });

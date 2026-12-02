@@ -30,7 +30,7 @@ describe('alle pagina’s', () => {
   it.each(Object.entries(pages))('%s bestaat en heeft titel, omschrijving en Engelse taal', (_, path) => {
     const html = page(path);
     expect(html).toMatch(/<html lang="en"[\s>]/);
-    expect(html).toMatch(/<title>[^<]*Ongoing Media<\/title>/);
+    expect(html).toMatch(/<title>[^<]*Ongoing Media[^<]*<\/title>/);
     expect(html).toMatch(/<meta name="description" content="[^"]{20,}">/);
     expect(html.match(/<h1[\s>]/g)).toHaveLength(1);
   });
@@ -65,9 +65,9 @@ describe('alle pagina’s', () => {
 describe('homepage', () => {
   const html = page(pages.home);
 
-  it('heeft als titel alleen "Ongoing Media"', () => {
-    expect(html).toContain('<title>Ongoing Media</title>');
-    expect(html).toContain('<meta property="og:title" content="Ongoing Media">');
+  it('heeft als titel "Ongoing Media | social media & creator marketing agency in Amsterdam" (sitenaam naast het icoontje blijft "Ongoing Media")', () => {
+    expect(html).toContain('<title>Ongoing Media | social media &amp; creator marketing agency in Amsterdam</title>');
+    expect(html).toContain('<meta property="og:title" content="Ongoing Media | social media &amp; creator marketing agency in Amsterdam">');
   });
 
   it('vertelt Google de sitenaam "Ongoing Media"', () => {
