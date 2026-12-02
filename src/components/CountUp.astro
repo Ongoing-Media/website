@@ -1,8 +1,8 @@
 ---
-// Getal dat optelt zodra het in beeld komt, bijv. "23–35M". De eindwaarden staan al in de HTML,
+// Getal dat optelt zodra het in beeld komt, bijv. "23-35M+". De eindwaarden staan al in de HTML,
 // dus zonder JavaScript (of met "minder beweging") zie je meteen het eindgetal.
 interface Props {
-  /** Eén of twee getallen; twee worden getoond als bereik (bijv. 23–35). */
+  /** Eén of twee getallen; twee worden getoond als bereik (bijv. 23-35). */
   values: readonly number[];
   suffix?: string;
   class?: string;
@@ -15,7 +15,7 @@ const { values, suffix = '', class: className } = Astro.props;
   {
     values.map((value, index) => (
       <>
-        {index > 0 && '–'}
+        {index > 0 && <span class="range-dash">-</span>}
         <span class="value" data-to={value}>
           {value}
         </span>
@@ -56,5 +56,11 @@ const { values, suffix = '', class: className } = Astro.props;
   .count-up {
     font-variant-numeric: tabular-nums;
     white-space: nowrap;
+  }
+
+  /* Een smal streepje met een beetje ruimte aan beide kanten, zodat het de cijfers niet raakt. */
+  .range-dash {
+    margin-inline: 0.06em;
+    font-weight: 400;
   }
 </style>

@@ -263,11 +263,11 @@ describe('who we are-pagina', () => {
     expect(first).toContain('We connect brands, influencers and social content through strategy and culture.');
   });
 
-  it('toont links de TikTok-teller op de kopfoto en rechts in plum de vraag met het verhaal', () => {
-    const row = html.slice(html.indexOf('class="element-row"'), html.indexOf('id="story-heading"'));
-    expect(row).toMatch(/data-to="23"[^>]*>\s*23\s*<[\s\S]*data-to="35"[^>]*>\s*35\s*</);
+  it('toont links de TikTok-teller (23-35M+) op de kopfoto en rechts in bruin de vraag met het verhaal', () => {
+    const row = html.slice(html.indexOf('class="element-row"'), html.indexOf('id="cta-heading"'));
+    expect(row).toMatch(/data-to="23"[^>]*>\s*23\s*<[\s\S]*class="range-dash"[^>]*>-<[\s\S]*data-to="35"[^>]*>\s*35\s*<\/span>\s*M\+/);
     expect(row).toContain('videos are posted on TikTok, every single day.');
-    expect(row).toContain('data-tone="plum"');
+    expect(row).toContain('data-tone="brown"');
     expect(row).toContain('how do you make your content the one that stands out?');
     expect(row).toContain('photo-backdrop');
     expect(row).toContain('strategies that drive results.');
@@ -278,13 +278,9 @@ describe('who we are-pagina', () => {
     expect(html).toContain('<title>Who we are — Ongoing Media</title>');
   });
 
-  it('noemt "Ongoing Media" (in groen, vet) in het oprichtersverhaal', () => {
-    expect(html).toMatch(/what <strong[^>]*>Ongoing Media<\/strong> is built on/);
-  });
-
-  it('vertelt het verhaal van de oprichters', () => {
-    for (const name of ['Chantal Janzen', 'Marco Geeratz', 'Michelle de Vroed', '&amp;C']) expect(html).toContain(name);
-    expect(html).not.toContain('Geerats');
+  it('heeft (voorlopig) geen blokken "built out of two worlds" en "we move beyond the feed"', () => {
+    expect(html).not.toContain('two worlds');
+    expect(html).not.toContain('beyond the feed');
   });
 });
 
@@ -414,7 +410,7 @@ describe('animaties', () => {
     const home = page(pages.home);
     for (const motion of ['intro', 'reveal', 'sequence', 'zoom']) expect(home).toContain(`data-motion="${motion}"`);
     expect(page(pages.whatWeDo)).toContain('data-motion="stagger"');
-    expect(page(pages.whoWeAre)).toMatch(/<picture[^>]*data-motion="image"/);
+    expect(page(pages.whoWeAre)).toContain('data-motion="reveal"');
   });
 
   it('respecteert "minder beweging" en browsers zonder scroll-animaties', () => {
