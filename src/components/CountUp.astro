@@ -1,5 +1,5 @@
 ---
-// Getal dat optelt zodra het in beeld komt, bijv. "23-35M+". De eindwaarden staan al in de HTML,
+// Getal dat optelt zodra het in beeld komt (en opnieuw als je terugscrolt), bijv. "23-35M+". De eindwaarden staan al in de HTML,
 // dus zonder JavaScript (of met "minder beweging") zie je meteen het eindgetal.
 interface Props {
   /** Eén of twee getallen; twee worden getoond als bereik (bijv. 23-35). */
@@ -27,28 +27,42 @@ const { values, suffix = '', class: className } = Astro.props;
 <script>
   const DURATION = 1600;
 
+  // Telt op elke keer dat het getal in beeld komt, zodat het bij terugscrollen opnieuw optelt.
   for (const root of document.querySelectorAll<HTMLElement>('[data-count-up]')) {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) continue;
     const numbers = [...root.querySelectorAll<HTMLElement>('.value')];
-    numbers.forEach((n) => (n.textContent = '0'));
+    const show = (fraction: number) =>
+      numbers.forEach((n) => (n.textContent = String(Math.round(Number(n.dataset.to) * fraction))));
+    let frame = 0;
 
-    const observer = new IntersectionObserver(
-      (entries) => {
-        if (!entries.some((entry) => entry.isIntersecting)) return;
-        observer.disconnect();
-        const start = performance.now();
-        const tick = (now: number) => {
-          const progress = Math.min(1, (now - start) / DURATION);
-          // Snel beginnen, rustig eindigen.
-          const eased = 1 - (1 - progress) ** 3;
-          numbers.forEach((n) => (n.textContent = String(Math.round(Number(n.dataset.to) * eased))));
-          if (progress < 1) requestAnimationFrame(tick);
-        };
-        requestAnimationFrame(tick);
+    const countUp = () => {
+      const start = performance.now();
+      const tick = (now: number) => {
+        const progress = Math.min(1, (now - start) / DURATION);
+        // Snel beginnen, rustig eindigen.
+        show(1 - (1 - progress) ** 3);
+        if (progress < 1) frame = requestAnimationFrame(tick);
+      };
+      frame = requestAnimationFrame(tick);
+    };
+
+    // Optellen als het voor 60% in beeld is; pas terug naar 0 als het helemaal uit beeld is
+    // (dus niet halverwege, terwijl je het nog ziet).
+    let counted = false;
+    show(0);
+    new IntersectionObserver(
+      ([entry]) => {
+        if (entry.intersectionRatio >= 0.6 && !counted) {
+          counted = true;
+          countUp();
+        } else if (!entry.isIntersecting && counted) {
+          counted = false;
+          cancelAnimationFrame(frame);
+          show(0);
+        }
       },
-      { threshold: 0.6 },
-    );
-    observer.observe(root);
+      { threshold: [0, 0.6] },
+    ).observe(root);
   }
 </script>
 
