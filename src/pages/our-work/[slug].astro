@@ -11,6 +11,8 @@ import Button from '../../components/Button.astro';
 import LinkBar from '../../components/LinkBar.astro';
 import { cases, nextCase, type CaseStudy } from '../../data/cases';
 import { caseRoute, routes } from '../../config/routes';
+import { caseStructuredData } from '../../lib/structuredData';
+import { absoluteUrl } from '../../lib/url';
 
 export function getStaticPaths() {
   return cases.map((item) => ({ params: { slug: item.slug }, props: { item } }));
@@ -22,6 +24,17 @@ interface Props {
 
 const { item } = Astro.props;
 const next = nextCase(item.slug);
+// Voor Google: deze case is werk van Ongoing Media voor dit merk.
+const caseData = caseStructuredData(
+  {
+    client: item.client,
+    title: item.title,
+    summary: item.summary,
+    url: absoluteUrl(caseRoute(item.slug), Astro.site!),
+    image: absoluteUrl(item.cover.src.src, Astro.site!),
+  },
+  Astro.site!,
+);
 // Video's: de eerste (de casevideo) als eigen groot blok; de creator-video's (komen nog) klein in het plum tekstblok ernaast.
 const [mainVideo, ...moreVideos] = [...(item.caseVideo ? [item.caseVideo] : []), ...item.creatorVideos];
 // Foto's in blokken en rasters staan klein in beeld; grotere bestanden zijn niet nodig.
@@ -34,7 +47,7 @@ const cardWidths = [360, 540, 720];
   kop met foto (plum waas) → about (beige) → foto + challenge (plum) → the results (beige, vier plum tegels)
   → the content (plum, de aanpak + video's) → beyond (beige, streetstyle) → groene balk (other cases / get in touch).
 -->
-<BaseLayout title={`${item.client}: ${item.title}`} description={item.summary}>
+<BaseLayout title={`${item.client}: ${item.title}`} description={item.summary} structuredData={[caseData]}>
   <section class="element case-hero plum-haze" data-tone="plum" aria-labelledby="case-title">
     <PhotoBackdrop src={item.heroBackground} widths={[640, 960, 1280, 1600]} sizes="(min-width: 60rem) 75vw, 100vw" priority />
     <p class="eyebrow corner" data-motion="intro">our work</p>

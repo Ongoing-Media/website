@@ -30,7 +30,7 @@ describe('alle pagina’s', () => {
   it.each(Object.entries(pages))('%s bestaat en heeft titel, omschrijving en Engelse taal', (_, path) => {
     const html = page(path);
     expect(html).toMatch(/<html lang="en"[\s>]/);
-    expect(html).toMatch(/<title>[^<]*Ongoing Media<\/title>/);
+    expect(html).toMatch(/<title>[^<]*Ongoing Media[^<]*<\/title>/);
     expect(html).toMatch(/<meta name="description" content="[^"]{20,}">/);
     expect(html.match(/<h1[\s>]/g)).toHaveLength(1);
   });
@@ -65,9 +65,9 @@ describe('alle pagina’s', () => {
 describe('homepage', () => {
   const html = page(pages.home);
 
-  it('heeft als titel alleen "Ongoing Media"', () => {
-    expect(html).toContain('<title>Ongoing Media</title>');
-    expect(html).toContain('<meta property="og:title" content="Ongoing Media">');
+  it('heeft als titel "Ongoing Media | social media & creator marketing agency in Amsterdam" (sitenaam naast het icoontje blijft "Ongoing Media")', () => {
+    expect(html).toContain('<title>Ongoing Media | social media &amp; creator marketing agency in Amsterdam</title>');
+    expect(html).toContain('<meta property="og:title" content="Ongoing Media | social media &amp; creator marketing agency in Amsterdam">');
   });
 
   it('vertelt Google de sitenaam "Ongoing Media"', () => {
@@ -75,6 +75,14 @@ describe('homepage', () => {
     expect(data['@graph']).toContainEqual({ '@type': 'WebSite', name: 'Ongoing Media', url: 'https://ongoingmedia.nl/' });
     // Zelfde adres als de canonical van de homepage.
     expect(html).toContain('<link rel="canonical" href="https://ongoingmedia.nl/">');
+  });
+
+  it('vertelt Google dat Ongoing Media een marketingbureau in Amsterdam is, met expertise', () => {
+    const data = JSON.parse(html.match(/<script type="application\/ld\+json">(.*?)<\/script>/)![1]);
+    const org = data['@graph'].find((item: { '@id'?: string }) => item['@id'] === 'https://ongoingmedia.nl/#organization');
+    expect(org['@type']).toEqual(['Organization', 'ProfessionalService']);
+    expect(org.address.addressLocality).toBe('Amsterdam');
+    expect(org.knowsAbout).toContain('Influencer marketing');
   });
 
   it('noemt ongoingmedia.nl als officieel adres', () => {
@@ -328,6 +336,15 @@ describe('our work', () => {
     const street = html.slice(html.indexOf('class="street"'), html.indexOf('class="element link-bar"'));
     expect(street.match(/focus-low/g)).toHaveLength(4);
     expect(street.match(/focus-top/g)).toHaveLength(1);
+  });
+
+  it('case-pagina vertelt Google dat de case werk van Ongoing Media is (CreativeWork)', () => {
+    const html = page(pages.mosjCase);
+    const data = JSON.parse(html.match(/<script type="application\/ld\+json">(.*?)<\/script>/)![1]);
+    const work = data['@graph'].find((item: { '@type': unknown }) => item['@type'] === 'CreativeWork');
+    expect(work.name).toBe('MOSJ Atelier: scarves & mittens');
+    expect(work.url).toBe('https://ongoingmedia.nl/our-work/mosj-atelier/');
+    expect(work.image).toMatch(/^https:\/\/ongoingmedia\.nl\/_astro\/.+\.jpg$/);
   });
 
   it('case-pagina heeft bovenaan een los blok met achtergrondfoto en geen video', () => {
