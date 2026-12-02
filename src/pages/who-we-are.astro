@@ -51,11 +51,12 @@ import flutedGlassHeader from '../assets/images/fluted-glass-header.jpg';
   </section>
 
   <!-- Waar we zitten: een uitnodiging om langs te komen, met een foto van het pand (rechten geregeld). Bewust een laag blok: het is bijzaak. -->
-  <Section tone="cream" compact class="visit-block" labelledby="visit-heading">
+  <Section tone="cream" compact class="low-block" labelledby="visit-heading">
     <div class="container visit">
       <div class="visit-text">
-        <!-- Het adres precies onder "based at" (niet ingesprongen); "Herengracht 501" nooit uit elkaar (harde spatie). -->
-        <SplitHeading id="visit-heading" size="xl" bold="based at" italic={`${site.address.street.replace(' ', '\u00a0')}, ${site.address.city}`} stacked indent={false} />
+        <!-- Het adres in kleine letters, precies onder "based at" (niet ingesprongen) en midden tussen "based at" en de
+             tekst; "herengracht 501" nooit uit elkaar (harde spatie). -->
+        <SplitHeading id="visit-heading" size="xl" bold="based at" italic={`${site.address.street.replace(' ', '\u00a0')}, ${site.address.city}`.toLowerCase()} stacked indent={false} />
         <div class="prose" data-motion="reveal">
           <p>
             You’ll find us in a canal house on the Herengracht, right in the heart of Amsterdam. Feel free to drop by for a
@@ -75,24 +76,26 @@ import flutedGlassHeader from '../assets/images/fluted-glass-header.jpg';
   </Section>
 
   <!-- Het verhaal van de oprichters: plum, in het midden, met de belofte als groene kop (tussen aanhalingstekens). -->
-  <Section tone="plum" compact labelledby="story-heading">
-    <div class="container story">
-      <h2 id="story-heading" class="story-heading" data-motion="reveal">“we bridge the media of today with the media of tomorrow”</h2>
-      <div class="prose story-text" data-motion="stagger">
-        <p>
-          Ongoing Media was founded by <strong>Michelle de Vroed</strong>, with the knowledge and help of{' '}
-          <strong>Chantal Janzen</strong> and <strong>Marco Geeratz</strong>.
-        </p>
-        <p>
-          Chantal &amp; Marco bring years of experience in traditional media: they know how stories are told, how attention
-          is earned, and how an audience is built when there’s no algorithm to hide behind.
-        </p>
-        <p>
-          <strong>Michelle</strong> represents the new generation. Three years in traditional media at &amp;C,
-          Chantal Janzen’s media brand, were followed by three years of agency experience, with an expertise in creative and
-          strategic influencer marketing campaigns. Native to the feed, and fluent in what moves people even before it
-          becomes a trend report.
-        </p>
+  <Section tone="plum" compact class="low-block" labelledby="story-heading">
+    <div class="container">
+      <div class="story">
+        <h2 id="story-heading" class="story-heading" data-motion="reveal">“we bridge the media of today with the media of tomorrow”</h2>
+        <div class="prose story-text" data-motion="stagger">
+          <p>
+            Ongoing Media was founded by <strong>Michelle de Vroed</strong>, with the knowledge and help of{' '}
+            <strong>Chantal Janzen</strong> and <strong>Marco Geeratz</strong>.
+          </p>
+          <p>
+            Chantal &amp; Marco bring years of experience in traditional media: they know how stories are told, how attention
+            is earned, and how an audience is built when there’s no algorithm to hide behind.
+          </p>
+          <p>
+            <strong>Michelle</strong> represents the new generation. Three years in traditional media at &amp;C,
+            Chantal Janzen’s media brand, were followed by three years of agency experience, with an expertise in creative and
+            strategic influencer marketing campaigns. Native to the feed, and fluent in what moves people even before it
+            becomes a trend report.
+          </p>
+        </div>
       </div>
     </div>
   </Section>
@@ -144,8 +147,8 @@ import flutedGlassHeader from '../assets/images/fluted-glass-header.jpg';
     letter-spacing: -0.03em;
   }
 
-  /* Minder ruimte boven en onder dan een gewoon compact blok. */
-  :global(.section.compact.visit-block) {
+  /* Minder ruimte boven en onder dan een gewoon compact blok (based at en het oprichtersverhaal). */
+  :global(.section.compact.low-block) {
     padding-block: clamp(2rem, 4.5vw, 3.5rem);
   }
 
@@ -157,7 +160,7 @@ import flutedGlassHeader from '../assets/images/fluted-glass-header.jpg';
 
   .visit-text {
     display: grid;
-    gap: clamp(1rem, 3vw, 1.75rem);
+    gap: 1rem;
   }
 
   /* "based at" in de gewone kopmaat; het adres (dunne, brede schuine letters) iets kleiner, zodat beide
@@ -167,6 +170,7 @@ import flutedGlassHeader from '../assets/images/fluted-glass-header.jpg';
   }
 
   .visit-text :global(h2 .italic) {
+    margin-top: 0.4em;
     font-size: 0.8em;
   }
 
@@ -195,15 +199,17 @@ import flutedGlassHeader from '../assets/images/fluted-glass-header.jpg';
     gap: 1.5rem;
   }
 
-  /* Alles in het midden: groene kop in gewone Helvetica bold, daaronder het verhaal. */
+  /* Alles in het midden: groene kop in gewone Helvetica bold, daaronder het verhaal, precies even breed als de kop. */
   .story {
     display: grid;
-    justify-items: center;
-    gap: clamp(1.5rem, 4vw, 2.5rem);
+    gap: clamp(1.25rem, 3vw, 2rem);
+    width: fit-content;
+    margin-inline: auto;
     text-align: center;
   }
 
   .story-heading {
+    justify-self: center;
     max-width: 20ch;
     font-size: var(--text-2xl);
     text-wrap: balance;
@@ -212,14 +218,17 @@ import flutedGlassHeader from '../assets/images/fluted-glass-header.jpg';
     color: var(--accent);
   }
 
-  /* De kleine lettertjes: kleiner, en regels even lang verdeeld, zodat er links en rechts geen lege gaten vallen. */
+  /* De kleine lettertjes: kleiner, zodat de tekst even breed is als de kop zonder lege gaten links en rechts. */
   .story-text {
-    max-width: 62ch;
+    /* Telt niet mee voor de breedte: de kop bepaalt hoe breed het blok tekst wordt. */
+    contain: inline-size;
+    max-width: none;
     font-size: 0.95rem;
   }
 
+  /* Regels lopen over de volle breedte; alleen geen los woord op de laatste regel. */
   .story-text p {
-    text-wrap: balance;
+    text-wrap: pretty;
   }
 
   .story-text strong {
