@@ -79,22 +79,18 @@ import flutedGlassHeader from '../assets/images/fluted-glass-header.jpg';
     <div class="container">
       <div class="story">
         <h2 id="story-heading" class="story-heading" data-motion="reveal">
-          <span>“we bridge the media</span> <span>of today with the</span> <span>media of tomorrow”</span>
+          <span>“we bridge the media of today</span> <span>with the media of tomorrow”</span>
         </h2>
-        <div class="prose story-text" data-motion="stagger">
+        <!-- Eén doorlopend blok tekst, zodat alleen de allerlaatste regel korter is. -->
+        <div class="prose story-text" data-motion="reveal">
           <p>
             Ongoing Media was founded by <strong>Michelle de Vroed</strong>, with the knowledge and help of{' '}
-            <strong>Chantal Janzen</strong> and <strong>Marco Geeratz</strong>.
-          </p>
-          <p>
-            Chantal &amp; Marco bring years of experience in traditional media: they know how stories are told, how attention
-            is earned, and how an audience is built when there’s no algorithm to hide behind.
-          </p>
-          <p>
-            <strong>Michelle</strong> represents the new generation. Three years in traditional media at &amp;C,
-            Chantal Janzen’s media brand, were followed by three years of agency experience, with an expertise in creative and
-            strategic influencer marketing campaigns. Native to the feed, and fluent in what moves people even before it
-            becomes a trend report.
+            <strong>Chantal Janzen</strong> and <strong>Marco Geeratz</strong>. Chantal &amp; Marco bring years of experience
+            in traditional media: they know how stories are told, how attention is earned, and how an audience is built when
+            there’s no algorithm to hide behind. <strong>Michelle</strong> represents the new generation. Three years in
+            traditional media at &amp;C, Chantal Janzen’s media brand, were followed by three years of agency experience, with
+            an expertise in creative and strategic influencer marketing campaigns. Native to the feed, and fluent in what moves
+            people even before it becomes a trend report.
           </p>
         </div>
       </div>
@@ -208,7 +204,7 @@ import flutedGlassHeader from '../assets/images/fluted-glass-header.jpg';
     text-align: center;
   }
 
-  /* Drie vaste regels; het blok is zo breed als de langste regel, van aanhalingsteken tot aanhalingsteken. */
+  /* Twee vaste regels; het blok is zo breed als de langste regel, van aanhalingsteken tot aanhalingsteken. */
   .story-heading {
     justify-self: center;
     font-size: var(--text-2xl);
@@ -225,7 +221,8 @@ import flutedGlassHeader from '../assets/images/fluted-glass-header.jpg';
     font-size: 0.95rem;
   }
 
-  /* Uitgevuld zoals in een tijdschrift: elke regel precies even breed, de laatste regel in het midden. */
+  /* Uitgevuld zoals in een tijdschrift: elke regel precies even breed; alleen de laatste regel staat in het midden
+     (die ook uitvullen trekt de woorden ver uit elkaar). */
   .story-text p {
     text-align: justify;
     text-align-last: center;
@@ -236,8 +233,8 @@ import flutedGlassHeader from '../assets/images/fluted-glass-header.jpg';
     font-weight: 700;
   }
 
-  /* Vanaf een tablet blijft elke regel van de quote heel; op een telefoon mag hij afbreken. */
-  @media (min-width: 30rem) {
+  /* Op een breed scherm blijft elke regel van de quote heel; kleiner mag hij afbreken. */
+  @media (min-width: 60rem) {
     .story-heading span {
       display: block;
       white-space: nowrap;
