@@ -55,6 +55,11 @@
   --muted: rgb(255 255 255 / 0.75);
 }
 
+/* Groene kop in een plum (rustig) blok, voor een vleugje kleur. Alleen op donker gebruiken. */
+.green-heading {
+  color: var(--color-lime);
+}
+
 /* Rustig blok: het accent in de tekstkleur (geen oranje of groen), bijv. de plum blokken op de case-pagina's. */
 .quiet-accent {
   --accent: var(--fg);
@@ -145,7 +150,7 @@ a {
 }
 
 /* Lichte plum waas over een PhotoBackdrop (de foto is zelf al donker): links onder iets sterker, zodat de
-   tekst goed leesbaar blijft. Gebruikt door de home-kop en de TikTok-teller op who we are. */
+   tekst goed leesbaar blijft. Gebruikt door de home-kop, de TikTok-teller op who we are en de kop van de case-pagina's. */
 .plum-haze {
   --backdrop-overlay: linear-gradient(
     to top right,

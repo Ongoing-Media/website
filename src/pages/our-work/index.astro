@@ -13,6 +13,7 @@ import { cases } from '../../data/cases';
   <PageHero
     tone="plum"
     bold="our work"
+    wideIntro
     intro="Don’t just take our word for it. These are the brands we’ve worked with, and the stories we told together: campaigns built with creators who genuinely love the product, made for the feed and designed to be talked about long after the last post. Have a look at how we did it, and what it brought them."
   />
 
@@ -25,11 +26,6 @@ import { cases } from '../../data/cases';
 </BaseLayout>
 
 <style>
-  /* De introductie onder "our work" mag breder (een kort verhaaltje, geen losse zin). */
-  :global(.hero .lead) {
-    max-width: 62ch;
-  }
-
   .cases {
     display: grid;
     gap: var(--panel-gap);

@@ -25,7 +25,7 @@ export interface CaseStat {
   label: string;
 }
 
-// Elke case volgt hetzelfde verhaal: het merk, de uitdaging, onze aanpak, de resultaten en wat daarna komt.
+// Elke case volgt hetzelfde verhaal: het merk, de uitdaging, de resultaten, de content (aanpak + video's) en wat daarna komt.
 export interface CaseStudy {
   slug: string;
   client: string;

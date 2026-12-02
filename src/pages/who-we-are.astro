@@ -23,7 +23,7 @@ import flutedGlassHeader from '../assets/images/fluted-glass-header.jpg';
   <!-- Twee losse blokken: links een groene teller op de foto van de home-kop (geribbeld glas), rechts de vraag en het verhaal in plum. -->
   <section class="element-row" aria-labelledby="stand-out-heading">
     <div class="element tiktok-stat plum-haze" data-tone="plum">
-      <PhotoBackdrop src={flutedGlassHeader} />
+      <PhotoBackdrop src={flutedGlassHeader} sizes="(min-width: 60rem) 50vw, 100vw" />
       <p class="stat" data-motion="reveal">
         <CountUp values={[23, 35]} suffix="M+" class="stat-number" />
         <span class="stat-label">videos are posted on TikTok, every single day.</span>
@@ -67,7 +67,7 @@ import flutedGlassHeader from '../assets/images/fluted-glass-header.jpg';
       <Photo
         src={herengracht501}
         alt="Canal houses on the Herengracht in Amsterdam, with bare trees along the water"
-        sizes="(min-width: 60rem) 45vw, 90vw"
+        sizes="(min-width: 60rem) 22rem, 90vw"
         widths={[360, 540, 678]}
         class="visit-photo"
       />
@@ -154,12 +154,7 @@ import flutedGlassHeader from '../assets/images/fluted-glass-header.jpg';
     gap: 1rem;
   }
 
-  /* "based at" in de gewone kopmaat; het adres (dunne, brede schuine letters) iets kleiner, zodat beide
-     even groot ogen. */
-  .visit-text :global(h2) {
-    font-size: var(--text-xl);
-  }
-
+  /* Het adres (dunne, brede schuine letters) iets kleiner dan "based at", zodat beide even groot ogen. */
   .visit-text :global(h2 .italic) {
     margin-top: 0.4em;
     font-size: 0.8em;

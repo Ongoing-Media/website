@@ -8,14 +8,16 @@ import Photo from './Photo.astro';
 interface Props {
   src: ImageMetadata;
   widths?: number[];
+  /** Hoe breed het blok op het scherm is (standaard de hele breedte), zodat de browser niet te groot downloadt. */
+  sizes?: string;
   priority?: boolean;
 }
 
-const { src, widths = [640, 960, 1280], priority = false } = Astro.props;
+const { src, widths = [640, 960, 1280], sizes = '100vw', priority = false } = Astro.props;
 ---
 
 <div class="photo-backdrop" aria-hidden="true">
-  <Photo src={src} alt="" sizes="100vw" widths={widths} priority={priority} motion="zoom" fit="cover" />
+  <Photo src={src} alt="" sizes={sizes} widths={widths} priority={priority} motion="zoom" fit="cover" />
 </div>
 
 <style>
