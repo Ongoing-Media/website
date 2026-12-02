@@ -16,6 +16,8 @@ export const site = {
     city: 'Amsterdam',
     country: 'The Netherlands',
     countryCode: 'NL',
+    /** Routebeschrijving (Google Maps). */
+    mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Herengracht+501+Amsterdam',
   },
   socials: [
     { id: 'instagram', label: 'Instagram', handle: '@ongoing.nl', url: 'https://www.instagram.com/ongoing.nl/' },
