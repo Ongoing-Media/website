@@ -37,7 +37,7 @@ describe('alle pagina’s', () => {
 
   it.each(Object.entries(pages))('%s heeft social share-gegevens en favicons', (_, path) => {
     const html = page(path);
-    expect(html).toContain('<meta property="og:image" content="https://ongoingmedia.nl/share-image.jpg">');
+    expect(html).toContain('<meta property="og:image" content="https://ongoingmedia.nl/share-image-2.jpg">');
     expect(html).toContain('<meta name="twitter:card" content="summary_large_image">');
     expect(html).toContain('href="/favicon.svg"');
     expect(html).toContain('href="/apple-touch-icon.png"');
@@ -81,28 +81,61 @@ describe('homepage', () => {
     expect(html).toContain('<link rel="canonical" href="https://ongoingmedia.nl/">');
   });
 
-  it('toont de slogan en de drie pijlers', () => {
-    expect(html).toContain('we turn behavior into strategy,');
+  it('footer: groen logo en de tekst over merken, influencers en content', () => {
+    const footer = html.slice(html.indexOf('<footer'), html.indexOf('</footer>'));
+    expect(footer).toContain('src="/brand/logo-green.svg"');
+    expect(footer).toContain('We connect brands, influencers and social content through strategy and culture.');
+    expect(footer).not.toContain('we turn behavior into strategy');
+  });
+
+  it('beschrijft Ongoing Media als social media & creator marketing agency (zoekmachines en deelplaatje)', () => {
+    expect(html).toContain('content="Ongoing Media is an Amsterdam-based social media &amp; creator marketing agency.');
+    expect(html).toContain('<meta property="og:image:alt" content="Ongoing Media: social media &amp; creator marketing agency">');
+    expect(html).not.toContain('We turn behavior into strategy');
+  });
+
+  it('toont "social & creator agency" en de drie pijlers', () => {
+    // Twee regels: "social &" en daaronder "creator agency".
+    expect(html).toMatch(/<h1[^>]*>\s*<span[^>]*>social &amp;<\/span>\s*<span[^>]*>creator agency<\/span>\s*<\/h1>/);
     for (const word of ['strategy', 'campaigns', 'data']) expect(html).toContain(`>${word}`);
   });
 
   it('gebruikt de officiële logo’s met webveilige namen', () => {
     expect(html).toContain('src="/brand/logo-green.svg"');
-    expect(html).toContain('src="/brand/logo-white.svg"');
-    expect(page(pages.whatWeDo)).toContain('src="/brand/logo-black.svg"');
+    expect(html).not.toContain('src="/brand/logo-white.svg"');
+    // De menubalk is op elke pagina plum met het groene logo.
+    for (const path of Object.values(pages)) expect(page(path), path).toMatch(/<header class="site-header element" data-tone="plum"/);
+    expect(page(pages.whatWeDo)).not.toContain('src="/brand/logo-black.svg"');
   });
 
   it('toont foto’s als responsive WebP', () => {
     expect(html).toMatch(/<source[^>]+type="image\/webp"/);
-    expect(html).toMatch(/srcset="[^"]+ 360w/);
+    expect(html).toMatch(/srcset="[^"]+ 640w/);
     expect(html).toContain('loading="lazy"');
   });
 
-  it('toont bij "hi! we are" het logo met knipperend streepje', () => {
-    const h2 = html.match(/<h2 id="about-heading"[\s\S]*?<\/h2>/)![0];
-    expect(h2).toContain('hi! we are');
-    expect(h2).toMatch(/<svg[^>]+aria-label="Ongoing Media"/);
-    expect(h2).toContain('<rect class="cursor"');
+  it('heeft onder de kop de tekst over content in de feed', () => {
+    const top = html.slice(html.indexOf('<h1'), html.indexOf('id="intro-heading"'));
+    // Twee regels: afbreken na de komma.
+    expect(top).toMatch(/We deliver content that earns its place in the feed,<br[^>]*>and its way into the conversation offline\./);
+  });
+
+  it('toont "hi, we are" + logo met knipperend streepje in een beige blok, zonder foto’s', () => {
+    const start = html.indexOf('id="intro-heading"');
+    const intro = html.slice(html.lastIndexOf('<section', start), html.indexOf('</section>', start));
+    expect(intro).toContain('data-tone="cream"');
+    expect(intro).toContain('hi, we are');
+    expect(intro).toMatch(/<svg[^>]+aria-label="Ongoing Media"/);
+    expect(intro).toContain('<rect class="cursor cursor-blink"');
+    expect(intro).toContain('We connect brands, influencers and social content through strategy and culture.');
+    expect(intro).not.toContain('<picture');
+  });
+
+  it('band "partner in" met kleine woorden (PR als uitzondering) en een "read more"-knop', () => {
+    for (const word of ['strategy', 'creators', 'PR', 'events', 'social content', 'data']) {
+      expect(html).toMatch(new RegExp(`class="word"[^>]*>${word}<`));
+    }
+    expect(html).toMatch(/>read more</);
   });
 
   it('heeft geen "influencer marketing agency · amsterdam" boven de kop', () => {
@@ -211,21 +244,21 @@ describe('our work', () => {
     expect(approach).toMatch(/<iframe[^>]+loading="lazy"/);
   });
 
-  it('case-pagina gebruikt buiten het kopblok alleen beige en bruin', () => {
+  it('case-pagina is rustig: buiten het kopblok alleen beige en bruin, en bruin zonder oranje accent', () => {
     const html = page(pages.mosjCase);
     const main = html.slice(html.indexOf('<main'), html.indexOf('</main>'));
     const tones = [...main.matchAll(/data-tone="([\w-]+)"/g)].map((match) => match[1]);
     // Het kopblok mag de groene accenten van plum houden; de rest is beige of bruin.
     expect(tones.filter((tone) => tone === 'plum')).toHaveLength(1);
-    expect(tones.filter((tone) => tone !== 'plum').every((tone) => tone === 'brown-plain' || tone === 'cream-plain')).toBe(true);
-    expect(html).toMatch(/<header class="site-header" data-tone="brown-plain"/);
+    expect(tones.filter((tone) => tone !== 'plum').every((tone) => tone === 'brown' || tone === 'cream')).toBe(true);
+    for (const brown of main.match(/<[^>]+data-tone="brown"[^>]*>/g)!) expect(brown).toContain('quiet-accent');
   });
 
   it('case-pagina heeft bovenaan een los blok met achtergrondfoto en geen video', () => {
     const html = page(pages.mosjCase);
     const hero = html.slice(html.indexOf('<main'), html.indexOf('id="about-heading"'));
-    expect(hero).toMatch(/class="hero card tall[^"]*" data-tone="plum"/);
-    expect(hero).toContain('class="background"');
+    expect(hero).toMatch(/class="element case-hero plum-haze[^"]*" data-tone="plum"/);
+    expect(hero).toContain('class="photo-backdrop"');
     expect(hero).not.toContain('<iframe');
   });
 
@@ -239,10 +272,25 @@ describe('our work', () => {
 describe('what we do', () => {
   const html = page(pages.whatWeDo);
 
-  it('heeft geen "what we do" boven de kop, wel een foto ernaast', () => {
-    const top = html.slice(html.indexOf('<main'), html.indexOf('</h1>'));
-    expect(top).not.toContain('class="eyebrow"');
-    expect(html.slice(html.indexOf('</h1>'), html.indexOf('class="on-repeat"'))).toContain('<picture');
+  it('toont strategy, campaigns en data als draaiende cirkel, met alle teksten en diensten', () => {
+    const circle = html.slice(html.indexOf('data-pillar-circle'), html.indexOf('id="channels-heading"'));
+    for (const title of ['strategy', 'campaigns', 'data']) expect(circle).toMatch(new RegExp(`<button[^>]+class="label[^"]*"[^>]*>\\s*${title}\\s*<`));
+    for (const text of ['consumer &amp; platform insights', 'people can’t scroll past', 'measure to learn', 'Live dashboards']) {
+      expect(circle).toContain(text);
+    }
+    // Alleen het eerste punt staat vooraan; de woorden op de cirkel zijn knoppen om te wisselen.
+    expect(circle.match(/class="text is-active"/g)).toHaveLength(1);
+    expect(circle.match(/aria-pressed="true"/g)).toHaveLength(1);
+  });
+
+  it('begint met "we are your partner in" en de cirkel in één blok, zonder foto of band', () => {
+    const first = html.slice(html.indexOf('<main'), html.indexOf('id="channels-heading"'));
+    expect(first).not.toContain('class="eyebrow"');
+    expect(first).toMatch(/<h1[^>]*>[\s\S]*we are your[\s\S]*partner in/);
+    expect(first).toContain('A seamless collaboration under one roof');
+    expect(first).toContain('data-pillar-circle');
+    expect(first).not.toContain('<picture');
+    expect(first).not.toContain('class="on-repeat"');
   });
 
   it('heeft geen witte achtergrond maar crème', () => {
@@ -259,34 +307,74 @@ describe('what we do', () => {
 describe('who we are-pagina', () => {
   const html = page(pages.whoWeAre);
 
-  it('toont "hi! we are" met het logo, waarvan het streepje knippert', () => {
+  it('begint met hetzelfde "hi, we are ongoing"-blok als home (beige, logo met knipperend streepje)', () => {
     const h1 = html.match(/<h1[\s\S]*?<\/h1>/)![0];
-    expect(h1).toMatch(/hi! we<\/span> <span[^>]*>are<\/span>/);
+    expect(h1).toContain('hi, we are');
     expect(h1).toMatch(/<svg[^>]+role="img"[^>]+aria-label="Ongoing Media"/);
-    expect(h1).toContain('<rect class="cursor"');
+    expect(h1).toContain('<rect class="cursor cursor-blink"');
+    const first = html.slice(html.lastIndexOf('<section', html.indexOf('<h1')), html.indexOf('</section>', html.indexOf('<h1')));
+    expect(first).toContain('data-tone="cream"');
+    expect(first).toContain('We connect brands, influencers and social content through strategy and culture.');
+  });
+
+  it('toont links de TikTok-teller (23-35M+) op de kopfoto en rechts in plum de vraag met het verhaal', () => {
+    const row = html.slice(html.indexOf('class="element-row"'), html.indexOf('id="story-heading"'));
+    expect(row).toMatch(/data-to="23"[^>]*>\s*23\s*<[\s\S]*class="range-dash"[^>]*>-<[\s\S]*data-to="35"[^>]*>\s*35\s*<\/span>\s*M\+/);
+    expect(row).toContain('videos are posted on TikTok, every single day.');
+    expect(row).toContain('data-tone="plum"');
+    expect(row).toContain('how do you make your content the one that stands out?');
+    expect(row).toContain('photo-backdrop');
+    expect(row).toContain('strategies that drive results.');
+    expect(row).not.toContain('Our name reflects');
   });
 
   it('heeft als titel "Who we are"', () => {
     expect(html).toContain('<title>Who we are — Ongoing Media</title>');
   });
 
-  it('noemt "Ongoing Media" (in groen, vet) in het oprichtersverhaal', () => {
-    expect(html).toMatch(/what <strong[^>]*>Ongoing Media<\/strong> is built on/);
+  it('het oprichtersverhaal is plum met de groene kop "we bridge the media…", zonder "two worlds" of de slotalinea', () => {
+    const story = html.slice(html.lastIndexOf('<section', html.indexOf('id="story-heading"')), html.indexOf('</main>'));
+    expect(html).not.toContain('id="cta-heading"');
+    expect(story).toContain('data-tone="plum"');
+    expect(story).toMatch(/<h2[^>]*id="story-heading"[^>]*>\s*<span[^>]*>“we bridge the media of today<\/span> <span[^>]*>with the media of tomorrow”<\/span>\s*<\/h2>/);
+    expect(story).toMatch(/fluent in what moves\s+people even before it becomes a trend report\./);
+    expect(html).not.toContain('two worlds');
+    expect(html).not.toContain('That combination is what');
   });
 
   it('vertelt het verhaal van de oprichters', () => {
     for (const name of ['Chantal Janzen', 'Marco Geeratz', 'Michelle de Vroed', '&amp;C']) expect(html).toContain(name);
     expect(html).not.toContain('Geerats');
   });
+
+  it('nodigt uit om langs te komen op Herengracht 501, vóór "built out of two worlds"', () => {
+    const visit = html.slice(html.indexOf('id="visit-heading"'), html.indexOf('id="story-heading"'));
+    expect(html.indexOf('id="visit-heading"')).toBeLessThan(html.indexOf('id="story-heading"'));
+    expect(visit).toMatch(/herengracht(&nbsp;|\u00a0)501, amsterdam/);
+    expect(visit).toContain('Feel free to drop by for a');
+    expect(visit).toMatch(/<img[^>]+alt="Canal houses on the Herengracht/);
+    expect(visit).toContain('href="https://www.google.com/maps/search/?api=1&amp;query=Herengracht+501+Amsterdam"');
+  });
+
+  it('heeft (voorlopig) geen blok "we move beyond the feed"', () => {
+    expect(html).not.toContain('beyond the feed');
+  });
 });
 
 describe("let's talk", () => {
-  it.each(Object.entries(pages).filter(([name]) => ['home', 'whatWeDo', 'whoWeAre'].includes(name)))(
+  it.each(Object.entries(pages).filter(([name]) => ['home'].includes(name)))(
     '%s: "We’d love to hear about it." begint op een nieuwe regel',
     (_, path) => {
       expect(page(path)).toMatch(/just an idea\?<br[^>]*>We’d love to hear about it\./);
     },
   );
+
+  it('what we do: in plaats van let’s talk een smalle groene balk naar our work', () => {
+    const html = page(pages.whatWeDo);
+    expect(html).not.toContain('id="cta-heading"');
+    expect(html).toMatch(/<a class="element link-bar"[^>]*href="\/our-work\/"|<a href="\/our-work\/" class="element link-bar"/);
+    expect(html).toContain('see our work');
+  });
 
   it('contact: "Send us a message" begint op een nieuwe regel', () => {
     expect(page(pages.contact)).toMatch(/just an idea\?<br[^>]*>Send us a message/);
@@ -376,7 +464,7 @@ describe('bestanden', () => {
   });
 
   it('heeft alle favicon-formaten', () => {
-    for (const file of ['favicon.ico', 'favicon.svg', 'apple-touch-icon.png', 'icon-192.png', 'icon-512.png', 'share-image.jpg']) {
+    for (const file of ['favicon.ico', 'favicon.svg', 'apple-touch-icon.png', 'icon-192.png', 'icon-512.png', 'share-image-2.jpg']) {
       expect(existsSync(join(dist, file)), file).toBe(true);
     }
   });
@@ -397,9 +485,9 @@ describe('animaties', () => {
 
   it('gebruikt animaties op de pagina’s', () => {
     const home = page(pages.home);
-    for (const motion of ['intro', 'reveal', 'sequence', 'drift', 'zoom']) expect(home).toContain(`data-motion="${motion}"`);
+    for (const motion of ['intro', 'reveal', 'sequence', 'zoom']) expect(home).toContain(`data-motion="${motion}"`);
     expect(page(pages.whatWeDo)).toContain('data-motion="stagger"');
-    expect(page(pages.whoWeAre)).toMatch(/<picture[^>]*data-motion="image"/);
+    expect(page(pages.whoWeAre)).toContain('data-motion="reveal"');
   });
 
   it('respecteert "minder beweging" en browsers zonder scroll-animaties', () => {
@@ -409,7 +497,6 @@ describe('animaties', () => {
 
   it('zet de scroll-tijdlijn nooit in de "animation"-verkorting (die browsers niet begrijpen)', () => {
     expect(css).toMatch(/animation-timeline:\s*view\(\)\s*[;}]/);
-    expect(css).toMatch(/animation-timeline:\s*scroll\(root\)\s*[;}]/);
     // De pijlers swipen op een breed scherm na elkaar omhoog, gekoppeld aan de hele rij.
     expect(css).toMatch(/view-timeline-name:\s*--sequence/);
     expect(css).toMatch(/animation-timeline:\s*--sequence\s*[;}]/);

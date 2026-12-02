@@ -44,6 +44,9 @@ export const pillars: readonly Pillar[] = [
   },
 ];
 
+/** Woorden in de doorlopende band "we are your partner in … on repeat" (klein geschreven, behalve PR). */
+export const partnerWords: readonly string[] = ['strategy', 'creators', 'PR', 'events', 'social content', 'data'];
+
 export interface Channel {
   title: string;
   text: string;

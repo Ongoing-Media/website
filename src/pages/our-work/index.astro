@@ -1,7 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PageHero from '../../components/PageHero.astro';
-import Section from '../../components/Section.astro';
 import CaseCard from '../../components/CaseCard.astro';
 import CallToAction from '../../components/CallToAction.astro';
 import { cases } from '../../data/cases';
@@ -10,22 +9,13 @@ import { cases } from '../../data/cases';
 <BaseLayout
   title="Our work"
   description="Campaigns people can’t scroll past, and can’t stop talking about. A selection of work by Ongoing Media."
-  headerTone="plum"
 >
-  <PageHero
-    tone="plum"
-    bold="our"
-    italic="work"
-    intro="Campaigns people can’t scroll past, and can’t stop talking about."
-  />
+  <PageHero tone="plum" bold="our" italic="work" intro="Campaigns people can’t scroll past, and can’t stop talking about." />
 
-  <Section tone="plum" top="none">
-    <div class="container">
-      <div class="cases" data-motion="stagger">
-        {cases.map((item) => <CaseCard item={item} />)}
-      </div>
-    </div>
-  </Section>
+  <!-- Elke case is een los bruin blok op de witte pagina. -->
+  <section class="cases" aria-label="Cases" data-motion="stagger">
+    {cases.map((item) => <CaseCard item={item} />)}
+  </section>
 
   <CallToAction />
 </BaseLayout>
@@ -33,7 +23,8 @@ import { cases } from '../../data/cases';
 <style>
   .cases {
     display: grid;
-    gap: 3rem 2.5rem;
+    gap: var(--panel-gap);
+    margin: 0 var(--panel-gap) var(--panel-gap);
   }
 
   @media (min-width: 40rem) {

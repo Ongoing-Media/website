@@ -45,6 +45,8 @@ Deze afspraken gelden bij elke sessie, voor iedereen die aan dit project werkt:
 ### Website-afspraken
 
 - De site is **Engelstalig**. Lettertype: Helvetica LT Pro via Adobe Fonts (kit in `site.ts`).
+- **Kleurparen (zoals het deck):** plum met groen accent, beige met (bijna) zwart accent, bruin met oranje accent; groen en oranje nooit samen. Menubalk en footer zijn plum met het groene logo.
+- **Losse elementen op wit:** de pagina is wit; elk onderdeel (menubalk, elk blok, footer) is een los vlak met licht ronde hoeken (gedeelde klasse `.element` in `global.css`; `Section`, menubalk en footer gebruiken die; foto als achtergrond via `PhotoBackdrop`). Lime nooit als achtergrond van een blok, alleen als accent; enige uitzondering is de smalle klikbare balk `LinkBar` (bijv. naar our work).
 - Lime (`#9FFF3E`) alleen op donkere achtergronden; op licht is het onleesbaar.
 - **Nooit wit als achtergrond** (ook niet de menubalk): achtergronden zijn beige (cream) of plum.
 - Lime en oranje **nooit samen** in één blok (ook niet in lijnen, onderstrepingen of cijfers). Per kleurvlak in `global.css` is `--accent` gelijk aan `--line` waar een van beide lime of oranje is.

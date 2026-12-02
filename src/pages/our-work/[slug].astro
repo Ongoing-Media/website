@@ -1,6 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import PageHero from '../../components/PageHero.astro';
+import PhotoBackdrop from '../../components/PhotoBackdrop.astro';
 import Section from '../../components/Section.astro';
 import SplitHeading from '../../components/SplitHeading.astro';
 import Photo from '../../components/Photo.astro';
@@ -27,47 +27,46 @@ const cardWidths = [360, 540, 720];
 ---
 
 <!--
-  Opbouw: sterke kop met foto, gecentreerde tekst, foto + tekstblok naast elkaar,
-  drie blokken, een groot videoblok en een groot blok met vier resultaten.
+  Opbouw (losse blokken op wit, rustig: beige en bruin, groen alleen in de kop):
+  kop met foto (plum waas) → about (beige) → foto + challenge (bruin) → approach (beige, drie blokjes)
+  → the content (bruin, video's) → the results (beige, vier bruine tegels) → beyond (bruin, streetstyle) → let's talk.
 -->
-<BaseLayout title={`${item.client}: ${item.title}`} description={item.summary} headerTone="brown-plain">
-  <PageHero
-    tone="plum"
-    eyebrow="our work"
-    bold={item.client}
-    italic={item.title}
-    background={item.heroBackground}
-    pageTone="brown-plain"
-    tall
-    keepTogether
-  />
+<BaseLayout title={`${item.client}: ${item.title}`} description={item.summary}>
+  <section class="element case-hero plum-haze" data-tone="plum" aria-labelledby="case-title">
+    <PhotoBackdrop src={item.heroBackground} widths={[640, 960, 1280, 1600]} priority />
+    <div class="container hero-text">
+      <p class="eyebrow" data-motion="intro">our work</p>
+      <h1 id="case-title" class="hero-heading" data-motion="intro">
+        <span>{item.client}</span>
+        <span class="hero-title">{item.title}</span>
+      </h1>
+    </div>
+  </section>
 
-  <Section tone="brown-plain" top="none" compact labelledby="about-heading">
+  <Section tone="cream" compact labelledby="about-heading">
     <div class="container centered" data-motion="reveal">
-      <SplitHeading id="about-heading" size="xl" bold="about the" italic="brand" allBold />
+      <SplitHeading id="about-heading" size="xl" bold="about the" italic="brand" />
       {item.about.map((paragraph) => <p>{paragraph}</p>)}
     </div>
   </Section>
 
-  <Section tone="brown-plain" top="none" compact labelledby="challenge-heading">
-    <div class="container duo">
-      <div class="card photo-card">
-        <Photo src={item.challengePhoto.src} alt={item.challengePhoto.alt} sizes="(min-width: 60rem) 45vw, 90vw" motion="zoom-in" fit="cover" />
-      </div>
-      <div class="card text-card" data-tone="cream-plain" data-motion="reveal">
-        <SplitHeading id="challenge-heading" size="xl" bold="the" italic="challenge" allBold />
-        {item.challenge.map((paragraph) => <p>{paragraph}</p>)}
-      </div>
+  <section class="element-row" aria-labelledby="challenge-heading">
+    <div class="element photo-card">
+      <Photo src={item.challengePhoto.src} alt={item.challengePhoto.alt} sizes="(min-width: 60rem) 45vw, 90vw" motion="zoom-in" fit="cover" />
     </div>
-  </Section>
+    <div class="element text-card quiet-accent" data-tone="brown" data-motion="reveal">
+      <SplitHeading id="challenge-heading" size="xl" bold="the" italic="challenge" />
+      {item.challenge.map((paragraph) => <p>{paragraph}</p>)}
+    </div>
+  </section>
 
-  <Section tone="brown-plain" top="none" compact labelledby="approach-heading">
+  <Section tone="cream" compact labelledby="approach-heading">
     <div class="container stack">
-      <SplitHeading id="approach-heading" size="xl" bold="our" italic="approach" allBold />
+      <SplitHeading id="approach-heading" size="xl" bold="our" italic="approach" />
       <div class="trio" data-motion="stagger">
         {
           item.approach.map((step) => (
-            <article class="card step" data-tone="cream-plain">
+            <article class="step">
               <Photo src={step.photo.src} alt={step.photo.alt} sizes="(min-width: 60rem) 30vw, 90vw" widths={cardWidths} motion="none" class="step-photo" />
               <div class="step-text">
                 <h3>{step.title}</h3>
@@ -82,48 +81,44 @@ const cardWidths = [360, 540, 720];
 
   {
     videos.length > 0 && (
-      <Section tone="brown-plain" top="none" compact labelledby="content-heading">
-        <div class="container">
-          <div class="card big content" data-tone="cream-plain">
-            <div class="big-intro" data-motion="reveal">
-              <SplitHeading id="content-heading" size="xl" bold="the" italic="content" allBold />
-              <p>{item.contentIntro}</p>
-            </div>
-            <div class="videos">
-              {videos.map((video, index) => (
-                <div class="video" data-motion="reveal">
-                  <VimeoLoop video={video} title={`${item.client} campaign video ${index + 1}`} />
-                </div>
-              ))}
-            </div>
+      <Section tone="brown" compact class="quiet-accent" labelledby="content-heading">
+        <div class="container content">
+          <div class="content-intro" data-motion="reveal">
+            <SplitHeading id="content-heading" size="xl" bold="the" italic="content" />
+            <p>{item.contentIntro}</p>
+          </div>
+          <div class="videos">
+            {videos.map((video, index) => (
+              <div class="video" data-motion="reveal">
+                <VimeoLoop video={video} title={`${item.client} campaign video ${index + 1}`} />
+              </div>
+            ))}
           </div>
         </div>
       </Section>
     )
   }
 
-  <Section tone="brown-plain" top="none" compact labelledby="results-heading">
-    <div class="container">
-      <div class="card big" data-tone="cream-plain">
-        <SplitHeading id="results-heading" size="2xl" bold="the" italic="results" allBold />
-        <dl class="results">
-          {
-            item.results.map((stat) => (
-              <div>
-                <dt data-motion="zoom-in">{stat.label}</dt>
-                <dd data-motion="zoom-in">{stat.value}</dd>
-              </div>
-            ))
-          }
-        </dl>
-      </div>
+  <Section tone="cream" compact labelledby="results-heading">
+    <div class="container stack">
+      <SplitHeading id="results-heading" size="xl" bold="the" italic="results" />
+      <dl class="results">
+        {
+          item.results.map((stat) => (
+            <div>
+              <dt data-motion="zoom-in">{stat.label}</dt>
+              <dd data-motion="zoom-in">{stat.value}</dd>
+            </div>
+          ))
+        }
+      </dl>
     </div>
   </Section>
 
-  <Section tone="brown-plain" top="none" labelledby="beyond-heading">
-    <div class="container stack beyond">
+  <Section tone="brown" compact class="quiet-accent" labelledby="beyond-heading">
+    <div class="container stack">
       <div class="centered" data-motion="reveal">
-        <SplitHeading id="beyond-heading" size="xl" bold="beyond" italic="the campaign" allBold />
+        <SplitHeading id="beyond-heading" size="xl" bold="beyond" italic="the campaign" />
         {item.beyond.map((paragraph) => <p>{paragraph}</p>)}
       </div>
 
@@ -144,19 +139,47 @@ const cardWidths = [360, 540, 720];
     </div>
   </Section>
 
-  <CallToAction tone="cream-plain" />
+  <CallToAction />
 </BaseLayout>
 
 <style>
-  .stack {
-    --stack-gap: clamp(2rem, 5vw, 3rem);
+  /* Kop: grote foto met de plum waas (zoals home), de naam van het merk groot linksonder. */
+  .case-hero {
     display: grid;
-    gap: var(--stack-gap);
+    min-height: min(80vh, 44rem);
   }
 
-  /* Evenveel ruimte boven de tekst als tussen de tekst en de foto's. */
-  .beyond {
-    padding-top: var(--stack-gap);
+  .hero-text {
+    position: relative;
+    align-self: end;
+    display: grid;
+    gap: 1rem;
+    padding-block: clamp(2.5rem, 6vw, 4.5rem);
+  }
+
+  .hero-text .eyebrow {
+    color: var(--fg);
+  }
+
+  .hero-heading {
+    font-size: clamp(2.6rem, 1rem + 5.6vw, 6.25rem);
+    line-height: 0.95;
+  }
+
+  .hero-heading > span {
+    display: block;
+  }
+
+  .hero-title {
+    font-style: italic;
+    font-weight: 300;
+    letter-spacing: -0.035em;
+    color: var(--accent);
+  }
+
+  .stack {
+    display: grid;
+    gap: clamp(2rem, 5vw, 3rem);
   }
 
   /* Gecentreerde tekst, zoals een intro midden op de pagina. */
@@ -169,20 +192,13 @@ const cardWidths = [360, 540, 720];
     text-align: center;
   }
 
-  /* Alle blokken en foto's met ronde hoeken. */
-  .card {
-    border-radius: var(--radius-card);
-    overflow: hidden;
-  }
-
-  /* Foto links, tekstblok rechts. */
-  .duo {
-    display: grid;
-    gap: clamp(1rem, 2vw, 1.5rem);
-  }
-
+  /* Foto links, bruin tekstblok rechts. */
   .photo-card {
     aspect-ratio: 4 / 5;
+  }
+
+  .photo-card :global(img) {
+    --zoom-to: 1.1;
   }
 
   .text-card {
@@ -192,15 +208,18 @@ const cardWidths = [360, 540, 720];
     padding: clamp(1.75rem, 5vw, 4rem);
   }
 
-  /* Drie blokken naast elkaar. */
+  /* Drie blokjes naast elkaar, met een dun donker randje (zoals "our way of working"). */
   .trio {
     display: grid;
-    gap: clamp(1rem, 2vw, 1.5rem);
+    gap: clamp(0.75rem, 1.5vw, 1.25rem);
   }
 
   .step {
     display: grid;
     grid-template-rows: auto 1fr;
+    overflow: hidden;
+    border: 1.5px solid var(--line);
+    border-radius: var(--radius-card);
   }
 
   .step :global(.step-photo img) {
@@ -220,16 +239,12 @@ const cardWidths = [360, 540, 720];
     letter-spacing: -0.02em;
   }
 
-  /* Grote blokken. */
-  .big {
+  .content {
     display: grid;
     gap: clamp(2rem, 5vw, 3.5rem);
-    padding: clamp(1.75rem, 5vw, 4rem);
   }
 
-
-
-  .big-intro {
+  .content-intro {
     display: grid;
     gap: 1rem;
     max-width: 40rem;
@@ -251,16 +266,12 @@ const cardWidths = [360, 540, 720];
     border-radius: var(--radius-card);
   }
 
-  .photo-card :global(img) {
-    --zoom-to: 1.1;
-  }
-
-  /* Vier kleinere blokken in het grote resultatenblok. */
+  /* Vier bruine tegels met de cijfers. */
   .results {
     margin: 0;
     display: grid;
     grid-template-columns: repeat(2, 1fr);
-    gap: clamp(0.75rem, 2vw, 1.5rem);
+    gap: clamp(0.75rem, 1.5vw, 1.25rem);
   }
 
   .results div {
@@ -272,7 +283,7 @@ const cardWidths = [360, 540, 720];
     padding: clamp(1rem, 2.5vw, 1.75rem);
     border-radius: var(--radius-card);
     background: var(--color-brown);
-    color: var(--color-cream);
+    color: var(--color-white);
   }
 
   /* Cijfers en tekst zoomen in terwijl je erlangs scrolt. */
@@ -295,7 +306,6 @@ const cardWidths = [360, 540, 720];
     font-weight: 700;
     line-height: 0.95;
     letter-spacing: -0.05em;
-    color: var(--color-cream);
   }
 
   .street {
@@ -322,10 +332,6 @@ const cardWidths = [360, 540, 720];
   }
 
   @media (min-width: 60rem) {
-    .duo {
-      grid-template-columns: 1fr 1fr;
-    }
-
     .photo-card {
       aspect-ratio: auto;
       min-height: 100%;

@@ -27,6 +27,14 @@ describe('repo', () => {
     expect(toml).toMatch(/from = "\/about"\s+to = "\/who-we-are\/"\s+status = 301/);
   });
 
+  it('gebruikt lime nooit als achtergrond van een blok (alleen als accent)', () => {
+    const css = readFileSync('src/styles/global.css', 'utf8');
+    expect(css).not.toMatch(/\[data-tone='lime'\]/);
+    expect(css).not.toMatch(/background:\s*var\(--color-lime\)/);
+    const pages = files.filter((file) => /^src\/.*\.astro$/.test(file)).map((file) => readFileSync(file, 'utf8')).join('\n');
+    expect(pages).not.toMatch(/tone="lime"/);
+  });
+
   it('gebruikt lime en oranje nooit samen in één kleurvlak', () => {
     const css = readFileSync('src/styles/global.css', 'utf8');
     const tones = [...css.matchAll(/\[data-tone='(\w+)'\]\s*\{([^}]*)\}/g)];
