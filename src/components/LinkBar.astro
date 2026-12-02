@@ -15,14 +15,14 @@ const { href, text, linkLabel, linkHref } = Astro.props;
 
 {
   linkHref ? (
-    <nav class="element link-bar" aria-label="More">
+    <div class="element link-bar">
       <a class="text" href={href}>
         {text} <span aria-hidden="true">→</span>
       </a>
       <a class="link-label" href={linkHref}>
         {linkLabel} <span aria-hidden="true">→</span>
       </a>
-    </nav>
+    </div>
   ) : (
     <a class="element link-bar" href={href}>
       <span class="text">{text}</span>
