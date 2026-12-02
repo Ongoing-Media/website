@@ -21,8 +21,8 @@ interface Props {
 
 const { item } = Astro.props;
 const next = nextCase(item.slug);
-// Grote videoblok: eerst de casevideo, dan de creator-video's.
-const videos = [...(item.caseVideo ? [item.caseVideo] : []), ...item.creatorVideos];
+// Video's: de eerste (de casevideo) als eigen groot blok, de rest klein in het bruine tekstblok ernaast.
+const [mainVideo, ...moreVideos] = [...(item.caseVideo ? [item.caseVideo] : []), ...item.creatorVideos];
 // Foto's in blokken en rasters staan klein in beeld; grotere bestanden zijn niet nodig.
 const cardWidths = [360, 540, 720];
 ---
@@ -44,10 +44,13 @@ const cardWidths = [360, 540, 720];
     </div>
   </section>
 
-  <Section tone="cream" compact labelledby="about-heading">
-    <div class="container centered" data-motion="reveal">
+  <!-- Bijzaak: een laag blok met de kleine lettertjes als één doorlopende, uitgevulde alinea. -->
+  <Section tone="cream" compact="tight" labelledby="about-heading">
+    <div class="container about" data-motion="reveal">
       <SplitHeading id="about-heading" size="xl" bold="about the brand" />
-      {item.about.map((paragraph) => <p>{paragraph}</p>)}
+      <div class="prose fine-print about-text">
+        <p>{item.about.join(' ')}</p>
+      </div>
     </div>
   </Section>
 
@@ -81,22 +84,23 @@ const cardWidths = [360, 540, 720];
   </Section>
 
   {
-    videos.length > 0 && (
-      <Section tone="brown" compact class="quiet-accent" labelledby="content-heading">
-        <div class="container content">
-          <div class="content-intro" data-motion="reveal">
-            <SplitHeading id="content-heading" size="xl" bold="the content" />
-            <p>{item.contentIntro}</p>
-          </div>
-          <div class="videos">
-            {videos.map((video, index) => (
-              <div class="video" data-motion="reveal">
-                <VimeoLoop video={video} title={`${item.client} campaign video ${index + 1}`} />
+    mainVideo && (
+      <section class="element-row content-row" aria-labelledby="content-heading">
+        <div class="element content-text quiet-accent" data-tone="brown" data-motion="reveal">
+          <SplitHeading id="content-heading" size="xl" bold="the content" />
+          <p>{item.contentIntro}</p>
+          {
+            moreVideos.length > 0 && (
+              <div class="more-videos">
+                {moreVideos.map((video, index) => (
+                  <VimeoLoop video={video} title={`${item.client} creator video ${index + 1}`} class="small-video" />
+                ))}
               </div>
-            ))}
-          </div>
+            )
+          }
         </div>
-      </Section>
+        <VimeoLoop video={mainVideo} title={`${item.client} campaign video`} class="element main-video" />
+      </section>
     )
   }
 
@@ -172,6 +176,18 @@ const cardWidths = [360, 540, 720];
   /* Portretfoto in een brede kop: het gezicht in beeld houden (niet het midden van de foto). */
   .case-hero :global(.photo-backdrop img) {
     object-position: 50% 12%;
+  }
+
+  /* Op een breed scherm staat de foto rechts (het gezicht dus ook) en loopt hij links zacht over in plum,
+     zodat de naam linksonder niet over het gezicht valt. */
+  @media (min-width: 60rem) {
+    .case-hero :global(.photo-backdrop) {
+      left: 42%;
+    }
+
+    .case-hero :global(.photo-backdrop img) {
+      mask-image: linear-gradient(to right, transparent, black 30%);
+    }
   }
 
   .hero-heading {
@@ -252,31 +268,35 @@ const cardWidths = [360, 540, 720];
     letter-spacing: -0.02em;
   }
 
-  .content {
+  /* "about the brand": kop in het midden, tekst breed en laag. */
+  .about {
     display: grid;
-    gap: clamp(2rem, 5vw, 3.5rem);
+    justify-items: center;
+    gap: clamp(1rem, 3vw, 1.75rem);
+    text-align: center;
   }
 
-  .content-intro {
-    display: grid;
-    gap: 1rem;
-    max-width: 40rem;
+  .about-text {
+    max-width: 62rem;
   }
 
-  /* Video's recht naast de tekst. */
-  .videos {
+  /* The content: bruin tekstblok en de video als eigen blok ernaast. */
+  .content-text {
+    display: grid;
+    align-content: center;
+    gap: 1.1em;
+    padding: clamp(1.75rem, 5vw, 4rem);
+  }
+
+  .more-videos {
     display: flex;
     flex-wrap: wrap;
-    gap: clamp(1rem, 2vw, 1.5rem);
+    gap: 1rem;
   }
 
-  .video {
-    width: 15rem;
-    max-width: 100%;
-  }
-
-  .video :global(.vimeo-loop) {
-    border-radius: var(--radius-card);
+  .more-videos :global(.small-video) {
+    width: 9rem;
+    border-radius: calc(var(--radius-card) * 0.6);
   }
 
   /* Vier bruine tegels met de cijfers. */
@@ -346,9 +366,9 @@ const cardWidths = [360, 540, 720];
       grid-template-columns: repeat(3, 1fr);
     }
 
-    .content {
-      grid-template-columns: 1fr auto;
-      align-items: center;
+    /* Video zo groot als past: staand (9:16), even hoog als het tekstblok of hoger. */
+    .content-row {
+      grid-template-columns: 1fr minmax(0, 28rem);
     }
 
     .results {

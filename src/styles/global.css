@@ -201,6 +201,18 @@ a {
   max-width: 38ch;
 }
 
+/* De kleine lettertjes: iets kleiner, uitgevuld zoals in een tijdschrift (elke regel even breed),
+   alleen de laatste regel in het midden. Bijv. het oprichtersverhaal en "about the brand". */
+.fine-print {
+  font-size: 0.95rem;
+}
+
+.fine-print p {
+  text-align: justify;
+  text-align-last: center;
+  hyphens: auto;
+}
+
 .prose {
   display: grid;
   gap: 1.1em;

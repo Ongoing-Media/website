@@ -89,12 +89,12 @@ export const cases: readonly CaseStudy[] = [
       {
         title: 'community',
         text: 'We chose true fans of the brand: creators who had already posted about MOSJ Atelier organically, without a fee.',
-        photo: { src: faceGreenSunglasses, alt: 'Close-up of a model in orange sunglasses holding green striped mittens to her face' },
+        photo: { src: faceRedScarf, alt: 'Portrait of a model wearing a red and mint striped scarf' },
       },
       {
         title: 'boosting',
         text: 'We amplified the creator content with a small budget. Never overkill, but just enough to make sure every content piece got the attention it deserved.',
-        photo: { src: faceRedScarf, alt: 'Portrait of a model wearing a red and mint striped scarf' },
+        photo: { src: faceGreenSunglasses, alt: 'Close-up of a model in orange sunglasses holding green striped mittens to her face' },
       },
       {
         title: 'learning',

@@ -50,7 +50,7 @@ import flutedGlassHeader from '../assets/images/fluted-glass-header.jpg';
   </section>
 
   <!-- Waar we zitten: een uitnodiging om langs te komen, met een foto van het pand (rechten geregeld). Bewust een laag blok: het is bijzaak. -->
-  <Section tone="cream" compact class="low-block" labelledby="visit-heading">
+  <Section tone="cream" compact="tight" labelledby="visit-heading">
     <div class="container visit">
       <div class="visit-text">
         <!-- Het adres in kleine letters, precies onder "based at" (niet ingesprongen) en midden tussen "based at" en de
@@ -75,14 +75,14 @@ import flutedGlassHeader from '../assets/images/fluted-glass-header.jpg';
   </Section>
 
   <!-- Het verhaal van de oprichters: plum, in het midden, met de belofte als groene kop (tussen aanhalingstekens). -->
-  <Section tone="plum" compact class="low-block" labelledby="story-heading">
+  <Section tone="plum" compact="tight" labelledby="story-heading">
     <div class="container">
       <div class="story">
         <h2 id="story-heading" class="story-heading" data-motion="reveal">
           <span>“we bridge the media of today</span> <span>with the media of tomorrow”</span>
         </h2>
         <!-- Eén doorlopend blok tekst, zodat alleen de allerlaatste regel korter is. -->
-        <div class="prose story-text" data-motion="reveal">
+        <div class="prose story-text fine-print" data-motion="reveal">
           <p>
             Ongoing Media was founded by <strong>Michelle de Vroed</strong>, with the knowledge and help of{' '}
             <strong>Chantal Janzen</strong> and <strong>Marco Geeratz</strong>. Chantal &amp; Marco bring years of experience
@@ -141,11 +141,6 @@ import flutedGlassHeader from '../assets/images/fluted-glass-header.jpg';
     font-size: var(--text-xl);
     line-height: 1.05;
     letter-spacing: -0.03em;
-  }
-
-  /* Minder ruimte boven en onder dan een gewoon compact blok (based at en het oprichtersverhaal). */
-  :global(.section.compact.low-block) {
-    padding-block: clamp(2rem, 4.5vw, 3.5rem);
   }
 
   .visit {
@@ -213,20 +208,11 @@ import flutedGlassHeader from '../assets/images/fluted-glass-header.jpg';
     color: var(--accent);
   }
 
-  /* De kleine lettertjes: kleiner, zodat de tekst even breed is als de kop zonder lege gaten links en rechts. */
+  /* De kleine lettertjes (.fine-print), precies even breed als de kop. */
   .story-text {
     /* Telt niet mee voor de breedte: de kop bepaalt hoe breed het blok tekst wordt. */
     contain: inline-size;
     max-width: none;
-    font-size: 0.95rem;
-  }
-
-  /* Uitgevuld zoals in een tijdschrift: elke regel precies even breed; alleen de laatste regel staat in het midden
-     (die ook uitvullen trekt de woorden ver uit elkaar). */
-  .story-text p {
-    text-align: justify;
-    text-align-last: center;
-    hyphens: auto;
   }
 
   .story-text strong {
