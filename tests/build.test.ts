@@ -295,7 +295,7 @@ describe('who we are-pagina', () => {
   it('nodigt uit om langs te komen op Herengracht 501, vóór "built out of two worlds"', () => {
     const visit = html.slice(html.indexOf('id="visit-heading"'), html.indexOf('id="story-heading"'));
     expect(html.indexOf('id="visit-heading"')).toBeLessThan(html.indexOf('id="story-heading"'));
-    expect(visit).toMatch(/Herengracht(&nbsp;|\u00a0)501, Amsterdam/);
+    expect(visit).toMatch(/herengracht(&nbsp;|\u00a0)501, amsterdam/);
     expect(visit).toContain('Feel free to drop by for a');
     expect(visit).toMatch(/<img[^>]+alt="Canal houses on the Herengracht/);
     expect(visit).toContain('href="https://www.google.com/maps/search/?api=1&amp;query=Herengracht+501+Amsterdam"');
