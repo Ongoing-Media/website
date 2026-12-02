@@ -7,7 +7,6 @@ import PhotoBackdrop from '../components/PhotoBackdrop.astro';
 import Photo from '../components/Photo.astro';
 import Button from '../components/Button.astro';
 import CountUp from '../components/CountUp.astro';
-import CallToAction from '../components/CallToAction.astro';
 import { site } from '../config/site';
 
 import herengracht501 from '../assets/images/herengracht-501.jpg';
@@ -18,7 +17,7 @@ import flutedGlassHeader from '../assets/images/fluted-glass-header.jpg';
   title="Who we are"
   description="Ongoing Media was founded by Michelle de Vroed, with the knowledge and help of Chantal Janzen and Marco Geeratz: the bridge between the media that shaped a generation and the media shaping the next one."
 >
-  <!-- Beige, twee blokken naast elkaar (kopfoto en plum), beige (based at), plum (oprichters), beige (let's talk). -->
+  <!-- Beige, twee blokken naast elkaar (kopfoto en plum), beige (based at), plum (oprichters). -->
   <HiWeAreOngoing id="about-title" level={1} first />
 
   <!-- Twee losse blokken: links een groene teller op de foto van de home-kop (geribbeld glas), rechts de vraag en het verhaal in plum. -->
@@ -79,7 +78,9 @@ import flutedGlassHeader from '../assets/images/fluted-glass-header.jpg';
   <Section tone="plum" compact class="low-block" labelledby="story-heading">
     <div class="container">
       <div class="story">
-        <h2 id="story-heading" class="story-heading" data-motion="reveal">“we bridge the media of today with the media of tomorrow”</h2>
+        <h2 id="story-heading" class="story-heading" data-motion="reveal">
+          <span>“we bridge the media</span> <span>of today with the</span> <span>media of tomorrow”</span>
+        </h2>
         <div class="prose story-text" data-motion="stagger">
           <p>
             Ongoing Media was founded by <strong>Michelle de Vroed</strong>, with the knowledge and help of{' '}
@@ -100,7 +101,6 @@ import flutedGlassHeader from '../assets/images/fluted-glass-header.jpg';
     </div>
   </Section>
 
-  <CallToAction />
 </BaseLayout>
 
 <style>
@@ -208,11 +208,10 @@ import flutedGlassHeader from '../assets/images/fluted-glass-header.jpg';
     text-align: center;
   }
 
+  /* Drie vaste regels; het blok is zo breed als de langste regel, van aanhalingsteken tot aanhalingsteken. */
   .story-heading {
     justify-self: center;
-    max-width: 20ch;
     font-size: var(--text-2xl);
-    text-wrap: balance;
     line-height: 1.05;
     letter-spacing: -0.03em;
     color: var(--accent);
@@ -226,13 +225,23 @@ import flutedGlassHeader from '../assets/images/fluted-glass-header.jpg';
     font-size: 0.95rem;
   }
 
-  /* Regels lopen over de volle breedte; alleen geen los woord op de laatste regel. */
+  /* Uitgevuld zoals in een tijdschrift: elke regel precies even breed, de laatste regel in het midden. */
   .story-text p {
-    text-wrap: pretty;
+    text-align: justify;
+    text-align-last: center;
+    hyphens: auto;
   }
 
   .story-text strong {
     font-weight: 700;
+  }
+
+  /* Vanaf een tablet blijft elke regel van de quote heel; op een telefoon mag hij afbreken. */
+  @media (min-width: 30rem) {
+    .story-heading span {
+      display: block;
+      white-space: nowrap;
+    }
   }
 
   @media (min-width: 60rem) {
