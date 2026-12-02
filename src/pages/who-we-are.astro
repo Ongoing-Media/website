@@ -1,5 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import Section from '../components/Section.astro';
+import SplitHeading from '../components/SplitHeading.astro';
 import HiWeAreOngoing from '../components/HiWeAreOngoing.astro';
 import PhotoBackdrop from '../components/PhotoBackdrop.astro';
 import CountUp from '../components/CountUp.astro';
@@ -13,7 +15,7 @@ import flutedGlassHeader from '../assets/images/fluted-glass-header.jpg';
   title="Who we are"
   description="Ongoing Media was founded by Michelle de Vroed, with the knowledge and help of Chantal Janzen and Marco Geeratz: the bridge between the media that shaped a generation and the media shaping the next one."
 >
-  <!-- Beige, dan twee blokken naast elkaar (kopfoto en bruin), dan beige (let's talk). -->
+  <!-- Beige, dan twee blokken naast elkaar (kopfoto en bruin), dan beige (two worlds en let's talk). -->
   <HiWeAreOngoing id="about-title" level={1} first />
 
   <!-- Twee losse blokken: links een groene teller op de foto van de home-kop (geribbeld glas), rechts de vraag en het verhaal in bruin. -->
@@ -44,6 +46,33 @@ import flutedGlassHeader from '../assets/images/fluted-glass-header.jpg';
       </div>
     </div>
   </section>
+
+  <Section tone="cream" labelledby="story-heading">
+    <div class="container story">
+      <SplitHeading id="story-heading" bold="built out of" italic="two worlds" stacked />
+      <div class="prose story-text" data-motion="stagger">
+        <p>
+          Ongoing Media was founded by <strong>Michelle de Vroed</strong>, with the knowledge and help of{' '}
+          <strong>Chantal Janzen</strong> and <strong>Marco Geeratz</strong>.
+        </p>
+        <p>
+          Chantal &amp; Marco bring years of experience in traditional media: they know how stories are told, how attention
+          is earned, and how an audience is built when there’s no algorithm to hide behind.
+        </p>
+        <p>
+          <strong>Michelle</strong> represents the new generation. Three years in traditional media at &amp;C,
+          Chantal Janzen’s media brand, were followed by three years of agency experience, with an expertise in creative and
+          strategic influencer marketing campaigns. Native to the feed, and fluent in what moves people before it becomes a
+          trend report.
+        </p>
+        <p>
+          That combination is what <strong>{site.name}</strong> is built on: the craft of the media that shaped a generation, and the instinct
+          for the media that’s shaping the next one.
+        </p>
+      </div>
+      <p class="bridge" data-motion="reveal">we bridge the media of today with the media of tomorrow.</p>
+    </div>
+  </Section>
 
   <CallToAction />
 </BaseLayout>
@@ -91,5 +120,38 @@ import flutedGlassHeader from '../assets/images/fluted-glass-header.jpg';
     font-size: var(--text-xl);
     line-height: 1.05;
     letter-spacing: -0.03em;
+  }
+
+  .story {
+    display: grid;
+    gap: clamp(2rem, 5vw, 3rem);
+  }
+
+  .story-text strong {
+    font-weight: 700;
+    color: var(--accent);
+  }
+
+  .bridge {
+    max-width: 24ch;
+    padding-top: 1.25rem;
+    border-top: 1.5px solid var(--line);
+    font-style: italic;
+    font-weight: 300;
+    /* Iets kleiner dan de koppen (text-xl). */
+    font-size: calc(var(--text-xl) * 0.8);
+    line-height: 1.1;
+    letter-spacing: -0.03em;
+  }
+
+  @media (min-width: 60rem) {
+    .story {
+      grid-template-columns: 1fr 1.4fr;
+      align-items: start;
+    }
+
+    .bridge {
+      grid-column: 2;
+    }
   }
 </style>
