@@ -25,8 +25,13 @@ export interface CaseStep {
   photo: CasePhoto;
 }
 
+/** Resultaat dat optelt als je ernaartoe scrolt, bijv. 3.4 + "M" = "3.4M". */
 export interface CaseStat {
-  value: string;
+  value: number;
+  /** Cijfers achter de punt (bijv. 1 voor 3.4). */
+  decimals?: number;
+  /** Achter het getal, bijv. "M" of "+". */
+  suffix?: string;
   label: string;
 }
 
@@ -99,10 +104,10 @@ export const cases: readonly CaseStudy[] = [
     ],
     contentIntro: 'After the campaign, we held a recap session to look at the results, KPIs and learnings. Each campaign sets the ground rules for the next one.',
     results: [
-      { value: '10', label: 'creators' },
-      { value: '10', label: 'videos' },
-      { value: '3.4M', label: 'views' },
-      { value: '€0.58', label: 'CPM' },
+      { value: 10, label: 'creators' },
+      { value: 10, label: 'videos' },
+      { value: 3.4, decimals: 1, suffix: 'M', label: 'views' },
+      { value: 8000, suffix: '+', label: 'engagement' },
     ],
     beyond: [
       'At Ongoing Media, we believe the best partnerships don’t end when a campaign does.',

@@ -75,10 +75,10 @@ describe('cases', () => {
 
   it('MOSJ Atelier heeft de juiste resultaten', () => {
     expect(findCase('mosj-atelier')?.results).toEqual([
-      { value: '10', label: 'creators' },
-      { value: '10', label: 'videos' },
-      { value: '3.4M', label: 'views' },
-      { value: '€0.58', label: 'CPM' },
+      { value: 10, label: 'creators' },
+      { value: 10, label: 'videos' },
+      { value: 3.4, decimals: 1, suffix: 'M', label: 'views' },
+      { value: 8000, suffix: '+', label: 'engagement' },
     ]);
   });
 

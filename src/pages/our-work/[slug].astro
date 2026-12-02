@@ -5,6 +5,7 @@ import Section from '../../components/Section.astro';
 import SplitHeading from '../../components/SplitHeading.astro';
 import Photo from '../../components/Photo.astro';
 import VimeoLoop from '../../components/VimeoLoop.astro';
+import CountUp from '../../components/CountUp.astro';
 import Button from '../../components/Button.astro';
 import CallToAction from '../../components/CallToAction.astro';
 import { cases, nextCase, type CaseStudy } from '../../data/cases';
@@ -27,15 +28,15 @@ const cardWidths = [360, 540, 720];
 ---
 
 <!--
-  Opbouw (losse blokken op wit, rustig: beige en bruin, groen alleen in de kop):
+  Opbouw (losse blokken op wit, rustig: beige en bruin, groen alleen in de kop; alle koppen in Helvetica bold):
   kop met foto (plum waas) → about (beige) → foto + challenge (bruin) → approach (beige, drie blokjes)
   → the content (bruin, video's) → the results (beige, vier bruine tegels) → beyond (bruin, streetstyle) → let's talk.
 -->
 <BaseLayout title={`${item.client}: ${item.title}`} description={item.summary}>
   <section class="element case-hero plum-haze" data-tone="plum" aria-labelledby="case-title">
     <PhotoBackdrop src={item.heroBackground} widths={[640, 960, 1280, 1600]} priority />
+    <p class="eyebrow corner" data-motion="intro">our work</p>
     <div class="container hero-text">
-      <p class="eyebrow" data-motion="intro">our work</p>
       <h1 id="case-title" class="hero-heading" data-motion="intro">
         <span>{item.client}</span>
         <span class="hero-title">{item.title}</span>
@@ -45,7 +46,7 @@ const cardWidths = [360, 540, 720];
 
   <Section tone="cream" compact labelledby="about-heading">
     <div class="container centered" data-motion="reveal">
-      <SplitHeading id="about-heading" size="xl" bold="about the" italic="brand" />
+      <SplitHeading id="about-heading" size="xl" bold="about the brand" />
       {item.about.map((paragraph) => <p>{paragraph}</p>)}
     </div>
   </Section>
@@ -55,14 +56,14 @@ const cardWidths = [360, 540, 720];
       <Photo src={item.challengePhoto.src} alt={item.challengePhoto.alt} sizes="(min-width: 60rem) 45vw, 90vw" motion="zoom-in" fit="cover" />
     </div>
     <div class="element text-card quiet-accent" data-tone="brown" data-motion="reveal">
-      <SplitHeading id="challenge-heading" size="xl" bold="the" italic="challenge" />
+      <SplitHeading id="challenge-heading" size="xl" bold="the challenge" />
       {item.challenge.map((paragraph) => <p>{paragraph}</p>)}
     </div>
   </section>
 
   <Section tone="cream" compact labelledby="approach-heading">
     <div class="container stack">
-      <SplitHeading id="approach-heading" size="xl" bold="our" italic="approach" />
+      <SplitHeading id="approach-heading" size="xl" bold="our approach" />
       <div class="trio" data-motion="stagger">
         {
           item.approach.map((step) => (
@@ -84,7 +85,7 @@ const cardWidths = [360, 540, 720];
       <Section tone="brown" compact class="quiet-accent" labelledby="content-heading">
         <div class="container content">
           <div class="content-intro" data-motion="reveal">
-            <SplitHeading id="content-heading" size="xl" bold="the" italic="content" />
+            <SplitHeading id="content-heading" size="xl" bold="the content" />
             <p>{item.contentIntro}</p>
           </div>
           <div class="videos">
@@ -101,13 +102,15 @@ const cardWidths = [360, 540, 720];
 
   <Section tone="cream" compact labelledby="results-heading">
     <div class="container stack">
-      <SplitHeading id="results-heading" size="xl" bold="the" italic="results" />
+      <SplitHeading id="results-heading" size="xl" bold="the results" />
       <dl class="results">
         {
           item.results.map((stat) => (
             <div>
-              <dt data-motion="zoom-in">{stat.label}</dt>
-              <dd data-motion="zoom-in">{stat.value}</dd>
+              <dt>{stat.label}</dt>
+              <dd>
+                <CountUp values={[stat.value]} decimals={stat.decimals} suffix={stat.suffix} />
+              </dd>
             </div>
           ))
         }
@@ -118,7 +121,7 @@ const cardWidths = [360, 540, 720];
   <Section tone="brown" compact class="quiet-accent" labelledby="beyond-heading">
     <div class="container stack">
       <div class="centered" data-motion="reveal">
-        <SplitHeading id="beyond-heading" size="xl" bold="beyond" italic="the campaign" />
+        <SplitHeading id="beyond-heading" size="xl" bold="beyond the campaign" />
         {item.beyond.map((paragraph) => <p>{paragraph}</p>)}
       </div>
 
@@ -157,8 +160,18 @@ const cardWidths = [360, 540, 720];
     padding-block: clamp(2.5rem, 6vw, 4.5rem);
   }
 
-  .hero-text .eyebrow {
+  /* "our work" rechtsboven in de kop. */
+  .corner {
+    position: absolute;
+    top: clamp(1.25rem, 3vw, 2rem);
+    right: clamp(1.25rem, 3vw, 2rem);
+    z-index: 1;
     color: var(--fg);
+  }
+
+  /* Portretfoto in een brede kop: het gezicht in beeld houden (niet het midden van de foto). */
+  .case-hero :global(.photo-backdrop img) {
+    object-position: 50% 12%;
   }
 
   .hero-heading {
@@ -286,15 +299,7 @@ const cardWidths = [360, 540, 720];
     color: var(--color-white);
   }
 
-  /* Cijfers en tekst zoomen in terwijl je erlangs scrolt. */
-  .results dt,
-  .results dd {
-    --zoom-from: 0.7;
-    --zoom-to: 1;
-    transform-origin: left bottom;
-    animation-range: entry 0% cover 45%;
-  }
-
+  /* De cijfers tellen op als je ernaartoe scrolt (CountUp). */
   .results dt {
     font-style: italic;
   }

@@ -228,8 +228,10 @@ describe('our work', () => {
     for (const heading of ['about-heading', 'challenge-heading', 'approach-heading', 'content-heading', 'results-heading', 'beyond-heading']) {
       expect(html).toContain(`id="${heading}"`);
     }
-    expect(html).toContain('3.4M');
-    expect(html).toContain('€0.58');
+    expect(html).toMatch(/data-to="3.4"[^>]*>\s*3.4\s*<\/span>M/);
+    expect(html).toMatch(/data-to="8000"[^>]*>\s*8000\s*<\/span>\+/);
+    expect(html).toContain('engagement');
+    expect(html).not.toContain('CPM');
     expect(html).toContain('href="/our-work/"');
   });
 
@@ -252,6 +254,15 @@ describe('our work', () => {
     expect(tones.filter((tone) => tone === 'plum')).toHaveLength(1);
     expect(tones.filter((tone) => tone !== 'plum').every((tone) => tone === 'brown' || tone === 'cream')).toBe(true);
     for (const brown of main.match(/<[^>]+data-tone="brown"[^>]*>/g)!) expect(brown).toContain('quiet-accent');
+  });
+
+  it('case-pagina: alle koppen helemaal in Helvetica bold (geen schuin tweede deel), "our work" rechtsboven in de kop', () => {
+    const html = page(pages.mosjCase);
+    for (const heading of ['about-heading', 'challenge-heading', 'approach-heading', 'content-heading', 'results-heading', 'beyond-heading']) {
+      const h2 = html.match(new RegExp(`<h2 id="${heading}"[\\s\\S]*?</h2>`))![0];
+      expect(h2, heading).not.toContain('class="italic');
+    }
+    expect(html).toContain('class="eyebrow corner"');
   });
 
   it('case-pagina heeft bovenaan een los blok met achtergrondfoto en geen video', () => {

@@ -5,19 +5,21 @@ interface Props {
   /** Eén of twee getallen; twee worden getoond als bereik (bijv. 23-35). */
   values: readonly number[];
   suffix?: string;
+  /** Aantal cijfers achter de punt, bijv. 1 voor "3.4M". */
+  decimals?: number;
   class?: string;
 }
 
-const { values, suffix = '', class: className } = Astro.props;
+const { values, suffix = '', decimals = 0, class: className } = Astro.props;
 ---
 
-<span class:list={['count-up', className]} data-count-up>
+<span class:list={['count-up', className]} data-count-up data-decimals={decimals}>
   {
     values.map((value, index) => (
       <>
         {index > 0 && <span class="range-dash">-</span>}
         <span class="value" data-to={value}>
-          {value}
+          {value.toFixed(decimals)}
         </span>
       </>
     ))
@@ -31,8 +33,9 @@ const { values, suffix = '', class: className } = Astro.props;
   for (const root of document.querySelectorAll<HTMLElement>('[data-count-up]')) {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) continue;
     const numbers = [...root.querySelectorAll<HTMLElement>('.value')];
+    const decimals = Number(root.dataset.decimals ?? 0);
     const show = (fraction: number) =>
-      numbers.forEach((n) => (n.textContent = String(Math.round(Number(n.dataset.to) * fraction))));
+      numbers.forEach((n) => (n.textContent = (Number(n.dataset.to) * fraction).toFixed(decimals)));
     let frame = 0;
 
     const countUp = () => {
