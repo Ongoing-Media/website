@@ -4,6 +4,7 @@ import Section from '../components/Section.astro';
 import SplitHeading from '../components/SplitHeading.astro';
 import HiWeAreOngoing from '../components/HiWeAreOngoing.astro';
 import PhotoBackdrop from '../components/PhotoBackdrop.astro';
+import Button from '../components/Button.astro';
 import CountUp from '../components/CountUp.astro';
 import CallToAction from '../components/CallToAction.astro';
 import { site } from '../config/site';
@@ -15,7 +16,7 @@ import flutedGlassHeader from '../assets/images/fluted-glass-header.jpg';
   title="Who we are"
   description="Ongoing Media was founded by Michelle de Vroed, with the knowledge and help of Chantal Janzen and Marco Geeratz: the bridge between the media that shaped a generation and the media shaping the next one."
 >
-  <!-- Beige, dan twee blokken naast elkaar (kopfoto en bruin), dan beige (two worlds en let's talk). -->
+  <!-- Beige, dan twee blokken naast elkaar (kopfoto en bruin), dan beige (based at, two worlds en let's talk). -->
   <HiWeAreOngoing id="about-title" level={1} first />
 
   <!-- Twee losse blokken: links een groene teller op de foto van de home-kop (geribbeld glas), rechts de vraag en het verhaal in bruin. -->
@@ -46,6 +47,21 @@ import flutedGlassHeader from '../assets/images/fluted-glass-header.jpg';
       </div>
     </div>
   </section>
+
+  <!-- Waar we zitten: een uitnodiging om langs te komen. -->
+  <Section tone="cream" compact labelledby="visit-heading">
+    <div class="container visit">
+      <!-- "Herengracht 501" nooit uit elkaar (harde spatie); de plaats mag op een nieuwe regel. -->
+      <SplitHeading id="visit-heading" size="xl" bold="based at" italic={`${site.address.street.replace(' ', '\u00a0')}, ${site.address.city}`} stacked />
+      <div class="prose" data-motion="reveal">
+        <p>
+          You’ll find us in a canal house on the Herengracht, right in the heart of Amsterdam. Feel free to drop by for a
+          chat or a coffee. The best ideas usually start with a good conversation.
+        </p>
+        <Button href={site.address.mapsUrl} variant="outline">get directions</Button>
+      </div>
+    </div>
+  </Section>
 
   <Section tone="cream" labelledby="story-heading">
     <div class="container story">
@@ -122,6 +138,18 @@ import flutedGlassHeader from '../assets/images/fluted-glass-header.jpg';
     letter-spacing: -0.03em;
   }
 
+  .visit {
+    display: grid;
+    gap: clamp(2rem, 5vw, 3rem);
+    align-items: end;
+  }
+
+  .visit .prose {
+    display: grid;
+    justify-items: start;
+    gap: 1.5rem;
+  }
+
   .story {
     display: grid;
     gap: clamp(2rem, 5vw, 3rem);
@@ -145,6 +173,10 @@ import flutedGlassHeader from '../assets/images/fluted-glass-header.jpg';
   }
 
   @media (min-width: 60rem) {
+    .visit {
+      grid-template-columns: 1fr 1.4fr;
+    }
+
     .story {
       grid-template-columns: 1fr 1.4fr;
       align-items: start;

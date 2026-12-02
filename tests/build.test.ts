@@ -287,6 +287,13 @@ describe('who we are-pagina', () => {
     expect(html).not.toContain('Geerats');
   });
 
+  it('nodigt uit om langs te komen op Herengracht 501, vóór "built out of two worlds"', () => {
+    const visit = html.slice(html.indexOf('id="visit-heading"'), html.indexOf('id="story-heading"'));
+    expect(visit).toMatch(/Herengracht(&nbsp;|\u00a0)501, Amsterdam/);
+    expect(visit).toContain('Feel free to drop by for a');
+    expect(visit).toContain('href="https://www.google.com/maps/search/?api=1&amp;query=Herengracht+501+Amsterdam"');
+  });
+
   it('heeft (voorlopig) geen blok "we move beyond the feed"', () => {
     expect(html).not.toContain('beyond the feed');
   });
