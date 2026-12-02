@@ -169,6 +169,11 @@ import flutedGlassHeader from '../assets/images/fluted-glass-header.jpg';
     font-size: calc(var(--text-xl) * 0.8);
   }
 
+  /* Het adres een slag kleiner, zodat het niet groter oogt dan "based at". */
+  .visit-text :global(h2 .italic) {
+    font-size: 0.8em;
+  }
+
   .visit .prose p {
     font-size: 1rem;
   }
@@ -176,6 +181,8 @@ import flutedGlassHeader from '../assets/images/fluted-glass-header.jpg';
   /* Foto lager en smaller: links en rechts bijgesneden, met ons (witte) pand in het midden. */
   .visit :global(.visit-photo) {
     overflow: hidden;
+    justify-self: end;
+    width: min(100%, 22rem);
     height: clamp(12rem, 18vw, 15rem);
     border-radius: var(--radius-card);
   }
