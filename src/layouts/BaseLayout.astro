@@ -3,7 +3,6 @@ import '../styles/global.css';
 import '../styles/motion.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
-import type { Tone } from '../components/Section.astro';
 import { site } from '../config/site';
 import { buildPageTitle } from '../lib/pageTitle';
 import { absoluteUrl } from '../lib/url';
@@ -11,13 +10,11 @@ import { absoluteUrl } from '../lib/url';
 interface Props {
   title?: string;
   description?: string;
-  /** Kleur van de eerste sectie; de bovenbalk neemt die over. */
-  headerTone?: Tone;
   /** Niet tonen in zoekmachines (bijv. de bedankpagina). */
   noindex?: boolean;
 }
 
-const { title, description = site.description, headerTone = 'white', noindex = false } = Astro.props;
+const { title, description = site.description, noindex = false } = Astro.props;
 const pageTitle = buildPageTitle(site.name, title);
 // Pagina's die niet in zoekmachines horen (zoals de 404) krijgen geen eigen officieel adres.
 const canonicalUrl = noindex ? undefined : absoluteUrl(Astro.url.pathname, Astro.site!);
@@ -81,7 +78,7 @@ const structuredData = { '@context': 'https://schema.org', '@graph': [website, o
   </head>
   <body>
     <a class="skip-link" href="#main">skip to content</a>
-    <Header tone={headerTone} />
+    <Header />
     <main id="main">
       <slot />
     </main>

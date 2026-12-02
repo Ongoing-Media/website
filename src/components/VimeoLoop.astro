@@ -1,0 +1,52 @@
+---
+import { buildVimeoLoopUrl, parseVimeo } from '../lib/vimeo';
+
+// Video van Vimeo die vanzelf, zonder geluid en steeds opnieuw speelt, als bewegend beeld.
+// De speler laadt pas als hij bijna in beeld komt, zodat de pagina snel blijft.
+interface Props {
+  /** Vimeo-link of -ID. */
+  video: string;
+  title: string;
+  class?: string;
+}
+
+const { video, title, class: className } = Astro.props;
+const parsed = parseVimeo(video);
+if (!parsed) {
+  throw new Error(`Ongeldige Vimeo-link: "${video}"`);
+}
+---
+
+<div class:list={['vimeo-loop', className]}>
+  <iframe src={buildVimeoLoopUrl(parsed)} title={title} loading="lazy" allow="autoplay; fullscreen; picture-in-picture" tabindex="-1"
+  ></iframe>
+</div>
+
+<script>
+  // Wie "minder beweging" heeft aangezet, krijgt geen vanzelf spelende video maar de gewone speler met knoppen.
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    for (const frame of document.querySelectorAll<HTMLIFrameElement>('.vimeo-loop iframe')) {
+      const url = new URL(frame.src);
+      for (const key of ['autoplay', 'background', 'loop']) url.searchParams.set(key, '0');
+      frame.src = url.href;
+      frame.removeAttribute('tabindex');
+    }
+  }
+</script>
+
+<style>
+  .vimeo-loop {
+    position: relative;
+    aspect-ratio: 9 / 16;
+    overflow: hidden;
+    background: var(--color-plum);
+  }
+
+  iframe {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+  }
+</style>

@@ -1,30 +1,15 @@
 ---
+import PillarText from './PillarText.astro';
 import { pillars } from '../data/services';
 
-// De drie pijlers. `detailed` toont ook de losse diensten (voor de pagina "what we do").
-interface Props {
-  detailed?: boolean;
-}
-
-const { detailed = false } = Astro.props;
+// De drie pijlers naast elkaar (home).
 ---
 
-<ol class:list={['pillars', 'list-reset', { detailed }]} data-motion="sequence">
+<ol class="pillars list-reset" data-motion="sequence">
   {
     pillars.map((pillar, index) => (
       <li class="pillar">
-        <span class="number">0{index + 1}</span>
-        <h3 class="title">
-          {pillar.title} <span class="aside">{pillar.aside}</span>
-        </h3>
-        <p class="summary">{pillar.summary}</p>
-        {detailed && (
-          <ul class="services list-reset">
-            {pillar.services.map((service) => (
-              <li>{service}</li>
-            ))}
-          </ul>
-        )}
+        <PillarText pillar={pillar} index={index} />
       </li>
     ))
   }
@@ -42,52 +27,6 @@ const { detailed = false } = Astro.props;
     gap: 1rem;
     padding-top: 1.25rem;
     border-top: 1.5px solid var(--line);
-  }
-
-  .number {
-    font-size: var(--text-sm);
-    color: var(--muted);
-  }
-
-  .title {
-    font-size: var(--text-xl);
-  }
-
-  .aside {
-    display: block;
-    margin-top: 0.15em;
-    font-size: 0.55em;
-    font-style: italic;
-    font-weight: 300;
-    letter-spacing: -0.02em;
-    color: var(--accent);
-  }
-
-  .summary {
-    color: var(--muted);
-    max-width: 42ch;
-  }
-
-  .services {
-    margin-top: 0.5rem;
-    display: grid;
-    gap: 0.4rem;
-  }
-
-  .services li {
-    display: flex;
-    gap: 0.7em;
-    align-items: baseline;
-  }
-
-  .services li::before {
-    content: '';
-    flex: none;
-    width: 0.5em;
-    height: 0.5em;
-    border-radius: 50%;
-    background: var(--line);
-    transform: translateY(-0.05em);
   }
 
   @media (min-width: 60rem) {

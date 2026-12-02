@@ -1,0 +1,36 @@
+---
+import type { ImageMetadata } from 'astro';
+import Photo from './Photo.astro';
+
+// Foto als achtergrond van een blok, met een waas eroverheen zodat tekst leesbaar blijft.
+// De waas stel je in met de CSS-variabele --backdrop-overlay (een kleur of verloop) op het blok zelf.
+// Het blok moet `position: relative` hebben (zoals .element); de inhoud erna komt er vanzelf overheen.
+interface Props {
+  src: ImageMetadata;
+  widths?: number[];
+  /** Hoe breed het blok op het scherm is (standaard de hele breedte), zodat de browser niet te groot downloadt. */
+  sizes?: string;
+  priority?: boolean;
+}
+
+const { src, widths = [640, 960, 1280], sizes = '100vw', priority = false } = Astro.props;
+---
+
+<div class="photo-backdrop" aria-hidden="true">
+  <Photo src={src} alt="" sizes={sizes} widths={widths} priority={priority} motion="zoom" fit="cover" />
+</div>
+
+<style>
+  .photo-backdrop,
+  .photo-backdrop :global(.photo-frame) {
+    position: absolute;
+    inset: 0;
+  }
+
+  .photo-backdrop::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: var(--backdrop-overlay, transparent);
+  }
+</style>

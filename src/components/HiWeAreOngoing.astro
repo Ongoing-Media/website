@@ -1,0 +1,47 @@
+---
+import Section from './Section.astro';
+import SplitHeading from './SplitHeading.astro';
+import TypewriterLogo from './TypewriterLogo.astro';
+import { site } from '../config/site';
+
+// Het blok "hi, we are ongoing_": gecentreerd in beige, "ongoing" is het logo met knipperend streepje.
+// Gedeeld door home en who we are. `level` 1 als het de eerste kop van de pagina is.
+interface Props {
+  id: string;
+  level?: 1 | 2;
+  /** Iets minder ruimte bovenin, als eerste blok direct onder de menubalk. */
+  first?: boolean;
+}
+
+const { id, level = 2, first = false } = Astro.props;
+---
+
+<Section tone="cream" compact top={first ? 'small' : 'default'} labelledby={id}>
+  <div class="container intro" data-motion="reveal">
+    <SplitHeading id={id} level={level} size="xl" bold="hi, we are" stacked align="center">
+      <TypewriterLogo slot="aside" class="inline-logo" />
+    </SplitHeading>
+    <p class="lead">{site.footerText}</p>
+  </div>
+</Section>
+
+<style>
+  /* Gecentreerd, donkerbruin op beige. */
+  .intro {
+    display: grid;
+    justify-items: center;
+    gap: 1.5rem;
+    /* Iets meer hoogte dan een compact blok, maar niet zo hoog als een gewoon blok. */
+    padding-block: clamp(1rem, 3vw, 2.5rem);
+    max-width: 44rem;
+    text-align: center;
+  }
+
+  /* "hi, we are" iets kleiner, het logo blijft groot (breedte in verhouding tot de kleinere tekst). */
+  .intro :global(.inline-logo) {
+    display: inline-block;
+    width: 7.2em;
+    margin-top: 0.15em;
+    color: var(--fg);
+  }
+</style>

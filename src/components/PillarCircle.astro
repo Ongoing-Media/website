@@ -1,0 +1,230 @@
+---
+import PillarText from './PillarText.astro';
+import { pillars } from '../data/services';
+
+// De drie pijlers met een draaiende cirkel (zoals in het introductiedeck). Links staan de kop (slot) en de
+// teksten van strategy, campaigns en data onder elkaar; rechts scrolt de cirkel mee en draait als een wiel:
+// de woorden staan op de lijn van de cirkel en schuiven tijdens het scrollen langzaam rond, tot de pijler van de
+// tekst die je leest groot links op de cirkel staat. Klik op een woord om naar die tekst te gaan.
+// Op mobiel (en zonder JavaScript) staan de teksten gewoon onder elkaar, zonder cirkel.
+---
+
+<div class="pillar-circle" data-pillar-circle>
+  <div class="side">
+    <slot />
+    <div class="texts">
+      {
+        pillars.map((pillar, index) => (
+          <article class:list={['text', { 'is-active': index === 0 }]} id={`pillar-${pillar.title}`}>
+            <PillarText pillar={pillar} index={index} showServices />
+          </article>
+        ))
+      }
+    </div>
+  </div>
+
+  <div class="circle">
+    <svg class="ring" viewBox="0 0 100 100" aria-hidden="true" focusable="false">
+      <circle cx="50" cy="50" r="49.5"></circle>
+    </svg>
+    {
+      pillars.map((pillar, index) => (
+        <button
+          type="button"
+          class="label"
+          data-index={index}
+          aria-controls={`pillar-${pillar.title}`}
+          aria-pressed={index === 0 ? 'true' : 'false'}
+        >
+          {pillar.title}
+        </button>
+      ))
+    }
+  </div>
+</div>
+
+<script>
+  // Plek van de actieve pijler op de cirkel: links, iets onder het midden (zoals in het deck).
+  const ACTIVE_ANGLE = 160;
+
+  for (const root of document.querySelectorAll<HTMLElement>('[data-pillar-circle]')) {
+    const texts = [...root.querySelectorAll<HTMLElement>('.text')];
+    const labels = [...root.querySelectorAll<HTMLButtonElement>('.label')];
+    const count = texts.length;
+    const spacing = 360 / count;
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    // De cirkel staat alleen op een breed scherm; op mobiel hoeft het script niets te doen.
+    const wide = window.matchMedia('(min-width: 60rem)');
+    let shownActive = -1;
+
+    // Hoe ver het wiel gedraaid is, in een vast tempo: 0 bovenaan de pagina en de laatste pijler (count - 1)
+    // als de bovenkant van de laatste tekst op een kwart van het scherm staat. Draait vanaf de eerste scroll
+    // en staat onderweg nooit stil.
+    const progress = () => {
+      const scroll = window.scrollY;
+      const last = texts[count - 1];
+      const end = Math.max(1, scroll + last.getBoundingClientRect().top - window.innerHeight * 0.25);
+      return Math.min(1, scroll / end) * (count - 1);
+    };
+
+    const update = () => {
+      if (!wide.matches) return;
+      const exact = progress();
+      const t = reduceMotion ? Math.round(exact) : exact;
+      const active = Math.round(exact);
+      labels.forEach((label, i) => {
+        // Elk woord staat op de lijn; het wiel draait mee met het scrollen.
+        const angle = ACTIVE_ANGLE + (i - t) * spacing;
+        const radians = (angle * Math.PI) / 180;
+        const cos = Math.cos(radians);
+        // Hoe dichter bij de actieve plek, hoe groter het woord.
+        const distance = Math.abs(((angle - ACTIVE_ANGLE + 540) % 360) - 180);
+        const scale = 0.4 + 0.6 * Math.max(0, 1 - distance / spacing);
+        label.style.left = `${50 + 50 * cos}%`;
+        label.style.top = `${50 + 50 * Math.sin(radians)}%`;
+        // Het woord ligt op de lijn en steekt vooral naar binnen de cirkel uit.
+        label.style.transform = `translate(${-50 - 35 * cos}%, -50%) scale(${scale})`;
+        label.style.transformOrigin = `${50 + 35 * cos}% 50%`;
+      });
+      // Actieve pijler alleen bijwerken als die verandert (niet bij elke scroll).
+      if (active === shownActive) return;
+      shownActive = active;
+      labels.forEach((label, i) => label.setAttribute('aria-pressed', String(i === active)));
+      texts.forEach((text, i) => text.classList.toggle('is-active', i === active));
+    };
+
+    let queued = false;
+    const onScroll = () => {
+      if (queued) return;
+      queued = true;
+      requestAnimationFrame(() => {
+        queued = false;
+        update();
+      });
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll);
+
+    // Klik op een woord: scroll naar de bijbehorende tekst.
+    labels.forEach((label, index) =>
+      label.addEventListener('click', () =>
+        texts[index].scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'center' }),
+      ),
+    );
+
+    root.classList.add('is-ready');
+    update();
+  }
+</script>
+
+<style>
+  /* Basis (mobiel, zonder JavaScript): kop en de drie pijlers onder elkaar, zonder cirkel. */
+  .side {
+    display: grid;
+    gap: clamp(2rem, 5vw, 3rem);
+  }
+
+  .circle {
+    display: none;
+  }
+
+  .texts {
+    display: grid;
+    gap: clamp(2.5rem, 6vw, 3.5rem);
+  }
+
+  .text {
+    display: grid;
+    align-content: start;
+    gap: 1rem;
+    padding-top: 1.25rem;
+    border-top: 1.5px solid var(--line);
+  }
+
+  /* Breed scherm met JavaScript: teksten links onder elkaar, cirkel rechts die meescrolt. */
+  @media (min-width: 60rem) {
+    .is-ready {
+      display: grid;
+      grid-template-columns: 1.1fr 1fr;
+      align-items: start;
+      gap: clamp(2rem, 5vw, 5rem);
+    }
+
+    /* Ruimte tussen de teksten: compact, zodat je doorleest en het wiel vloeiend meedraait. */
+    .is-ready .texts {
+      gap: clamp(3rem, 8vh, 5rem);
+      padding-bottom: clamp(2rem, 10vh, 6rem);
+    }
+
+    /* De tekst die je leest is vol, de andere iets lichter. */
+    .is-ready .text {
+      opacity: 0.35;
+      transition: opacity 0.5s var(--ease);
+    }
+
+    .is-ready .text.is-active {
+      opacity: 1;
+    }
+
+    .is-ready .text :global(.services) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      column-gap: 1.5rem;
+    }
+
+    /* De cirkel blijft in het midden van het scherm staan terwijl de teksten langs scrollen. */
+    .is-ready .circle {
+      position: sticky;
+      top: calc(50vh - min(14rem, 19vw));
+      display: block;
+      width: min(100%, 28rem);
+      aspect-ratio: 1;
+      justify-self: center;
+    }
+
+    .ring {
+      position: absolute;
+      inset: 0;
+      overflow: visible;
+    }
+
+    .ring circle {
+      fill: none;
+      stroke: var(--fg);
+      stroke-width: 0.25;
+      opacity: 0.6;
+    }
+
+    /* Woorden op de cirkel (plek en grootte zet het script). Een achtergrond in de kleur van het vlak
+       "knipt" de lijn achter de tekst weg. */
+    .label {
+      position: absolute;
+      padding: 0.1em 0.3em;
+      border: 0;
+      background: var(--bg);
+      color: inherit;
+      font: inherit;
+      font-size: var(--text-2xl);
+      font-weight: 700;
+      letter-spacing: -0.04em;
+      line-height: 1;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+
+    .label[aria-pressed='true'] {
+      cursor: default;
+    }
+
+    .label:hover:not([aria-pressed='true']) {
+      text-decoration: underline;
+      text-decoration-thickness: 0.06em;
+      text-underline-offset: 0.15em;
+    }
+  }
+
+  @media (min-width: 60rem) and (prefers-reduced-motion: reduce) {
+    .is-ready .text {
+      transition: none;
+    }
+  }
+</style>

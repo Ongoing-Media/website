@@ -27,6 +27,29 @@ describe('repo', () => {
     expect(toml).toMatch(/from = "\/about"\s+to = "\/who-we-are\/"\s+status = 301/);
   });
 
+  it('gebruikt lime nooit als achtergrond van een blok (alleen als accent)', () => {
+    const css = readFileSync('src/styles/global.css', 'utf8');
+    expect(css).not.toMatch(/\[data-tone='lime'\]/);
+    expect(css).not.toMatch(/background:\s*var\(--color-lime\)/);
+    const pages = files.filter((file) => /^src\/.*\.astro$/.test(file)).map((file) => readFileSync(file, 'utf8')).join('\n');
+    expect(pages).not.toMatch(/tone="lime"/);
+  });
+
+  it('gebruikt lime en oranje nooit samen in één kleurvlak', () => {
+    const css = readFileSync('src/styles/global.css', 'utf8');
+    const tones = [...css.matchAll(/\[data-tone='(\w+)'\]\s*\{([^}]*)\}/g)];
+    expect(tones.length).toBeGreaterThan(0);
+    for (const [, tone, body] of tones) {
+      const colors = [...body.matchAll(/--(?:accent|line|fg|bg):\s*var\(--color-(\w+)\)/g)].map((match) => match[1]);
+      expect(colors.includes('lime') && colors.includes('orange'), tone).toBe(false);
+    }
+  });
+
+  it('laat alleen de Vimeo-speler toe als ingesloten video (CSP)', () => {
+    const toml = readFileSync('netlify.toml', 'utf8');
+    expect(toml).toContain('frame-src https://player.vimeo.com;');
+  });
+
   // Alleen foto's waar we de rechten van hebben: wat niet meer op de site staat, hoort ook niet in de repo.
   it('bevat alleen foto’s die op een pagina gebruikt worden', () => {
     const photos = files.filter((file) => file.startsWith('src/assets/images/'));
@@ -35,7 +58,7 @@ describe('repo', () => {
       .map((file) => readFileSync(file, 'utf8'))
       .join('\n');
     expect(photos.length).toBeGreaterThan(0);
-    for (const photo of photos) expect(code, photo).toContain(`assets/images/${photo.split('/').pop()}`);
+    for (const photo of photos) expect(code, photo).toContain(photo.replace(/^src\//, ''));
   });
 
   it('bevat geen sleutels of wachtwoorden', () => {

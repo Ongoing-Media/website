@@ -1,0 +1,353 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PhotoBackdrop from '../../components/PhotoBackdrop.astro';
+import Section from '../../components/Section.astro';
+import SplitHeading from '../../components/SplitHeading.astro';
+import Photo from '../../components/Photo.astro';
+import VimeoLoop from '../../components/VimeoLoop.astro';
+import CountUp from '../../components/CountUp.astro';
+import Brandmark from '../../components/Brandmark.astro';
+import Button from '../../components/Button.astro';
+import LinkBar from '../../components/LinkBar.astro';
+import { cases, nextCase, type CaseStudy } from '../../data/cases';
+import { caseRoute, routes } from '../../config/routes';
+
+export function getStaticPaths() {
+  return cases.map((item) => ({ params: { slug: item.slug }, props: { item } }));
+}
+
+interface Props {
+  item: CaseStudy;
+}
+
+const { item } = Astro.props;
+const next = nextCase(item.slug);
+// Video's: de eerste (de casevideo) als eigen groot blok; de creator-video's (komen nog) klein in het plum tekstblok ernaast.
+const [mainVideo, ...moreVideos] = [...(item.caseVideo ? [item.caseVideo] : []), ...item.creatorVideos];
+// Foto's in blokken en rasters staan klein in beeld; grotere bestanden zijn niet nodig.
+const cardWidths = [360, 540, 720];
+---
+
+<!--
+  Opbouw (losse blokken op wit, rustig: beige en plum (past bij de casevideo); groen alleen in de kop en in de koppen
+  van de plum blokken; alle koppen in Helvetica bold):
+  kop met foto (plum waas) → about (beige) → foto + challenge (plum) → the results (beige, vier plum tegels)
+  → the content (plum, de aanpak + video's) → beyond (beige, streetstyle) → groene balk (other cases / get in touch).
+-->
+<BaseLayout title={`${item.client}: ${item.title}`} description={item.summary}>
+  <section class="element case-hero plum-haze" data-tone="plum" aria-labelledby="case-title">
+    <PhotoBackdrop src={item.heroBackground} widths={[640, 960, 1280, 1600]} sizes="(min-width: 60rem) 75vw, 100vw" priority />
+    <p class="eyebrow corner" data-motion="intro">our work</p>
+    <div class="container hero-text">
+      <h1 id="case-title" class="hero-heading" data-motion="intro">
+        <span>{item.client}</span>
+        <span class="hero-title">{item.title}</span>
+      </h1>
+    </div>
+  </section>
+
+  <!-- Bijzaak: een laag blok met de kleine lettertjes als één doorlopende, uitgevulde alinea. -->
+  <Section tone="cream" compact="tight" labelledby="about-heading">
+    <div class="container about" data-motion="reveal">
+      <SplitHeading id="about-heading" size="xl" bold="about the brand" />
+      <div class="prose fine-print about-text">
+        <p>{item.about.join(' ')}</p>
+      </div>
+    </div>
+  </Section>
+
+  <section class="element-row" aria-labelledby="challenge-heading">
+    <div class="element photo-card">
+      <Photo src={item.challengePhoto.src} alt={item.challengePhoto.alt} sizes="(min-width: 60rem) 45vw, 90vw" motion="zoom-in" fit="cover" />
+    </div>
+    <div class="element text-card quiet-accent" data-tone="plum" data-motion="reveal">
+      <SplitHeading id="challenge-heading" size="xl" bold="the challenge" class="green-heading" />
+      {item.challenge.map((paragraph) => <p>{paragraph}</p>)}
+    </div>
+  </section>
+
+  <Section tone="cream" compact labelledby="results-heading">
+    <div class="container stack">
+      <SplitHeading id="results-heading" size="xl" bold="the results" />
+      <dl class="results">
+        {
+          item.results.map((stat) => (
+            <div class="quiet-accent" data-tone="plum">
+              <dt>{stat.label}</dt>
+              <dd>
+                <CountUp values={[stat.value]} decimals={stat.decimals} suffix={stat.suffix} />
+              </dd>
+            </div>
+          ))
+        }
+      </dl>
+    </div>
+  </Section>
+
+  {
+    mainVideo && (
+      <section class="element-row content-row" aria-labelledby="content-heading">
+        <div class="element content-text quiet-accent" data-tone="plum" data-motion="reveal">
+          <SplitHeading id="content-heading" size="xl" bold="the content" class="green-heading" />
+          {item.content.map((paragraph) => <p>{paragraph}</p>)}
+          {
+            moreVideos.length > 0 && (
+              <div class="more-videos">
+                {moreVideos.map((video, index) => (
+                  <VimeoLoop video={video} title={`${item.client} creator video ${index + 1}`} class="small-video" />
+                ))}
+              </div>
+            )
+          }
+          <Brandmark class="content-mark" />
+        </div>
+        <VimeoLoop video={mainVideo} title={`${item.client} campaign video`} class="element main-video" />
+      </section>
+    )
+  }
+
+
+  <Section tone="cream" compact labelledby="beyond-heading">
+    <div class="container stack">
+      <div class="centered" data-motion="reveal">
+        <SplitHeading id="beyond-heading" size="xl" bold="beyond the campaign" />
+        {item.beyond.map((paragraph) => <p>{paragraph}</p>)}
+      </div>
+
+      {
+        item.streetPhotos.length > 0 && (
+          <div class="street" role="group" aria-label="Creators wearing the collection" data-motion="stagger">
+            {item.streetPhotos.map((photo) => (
+              <Photo src={photo.src} alt={photo.alt} sizes="(min-width: 60rem) 30vw, 45vw" widths={cardWidths} class="street-photo" />
+            ))}
+          </div>
+        )
+      }
+
+      {
+        next && (
+          <div class="more">
+            <Button href={caseRoute(next.slug)}>next: {next.client}</Button>
+          </div>
+        )
+      }
+    </div>
+  </Section>
+
+  <LinkBar href={routes.ourWork} text="watch all of our other cases" linkLabel="or get in touch" linkHref={routes.contact} />
+</BaseLayout>
+
+<style>
+  /* Kop: grote foto met de plum waas (zoals home), de naam van het merk groot linksonder. */
+  .case-hero {
+    display: grid;
+    min-height: min(64vh, 36rem);
+  }
+
+  .hero-text {
+    position: relative;
+    align-self: end;
+    display: grid;
+    gap: 1rem;
+    padding-block: clamp(2.5rem, 6vw, 4.5rem);
+  }
+
+  /* "our work" rechtsboven in de kop. */
+  .corner {
+    position: absolute;
+    top: clamp(1.25rem, 3vw, 2rem);
+    right: clamp(1.25rem, 3vw, 2rem);
+    z-index: 1;
+    font-size: var(--text-base);
+    font-weight: 700;
+    color: var(--fg);
+  }
+
+  /* Portretfoto in een brede kop: het gezicht in beeld houden (niet het midden van de foto). */
+  .case-hero :global(.photo-backdrop img) {
+    object-position: 50% 24%;
+  }
+
+  /* Op een breed scherm staat de foto rechts (het gezicht dus ook) en loopt hij links zacht over in plum,
+     zodat de naam linksonder niet over het gezicht valt. */
+  @media (min-width: 60rem) {
+    .case-hero :global(.photo-backdrop) {
+      left: 25%;
+    }
+
+    .case-hero :global(.photo-backdrop img) {
+      mask-image: linear-gradient(to right, transparent, black 35%);
+    }
+  }
+
+  .hero-heading {
+    font-size: clamp(2.2rem, 0.9rem + 4.4vw, 5rem);
+    line-height: 0.95;
+  }
+
+  .hero-heading > span {
+    display: block;
+  }
+
+  .hero-title {
+    font-style: italic;
+    font-weight: 300;
+    letter-spacing: -0.035em;
+    color: var(--accent);
+  }
+
+  .stack {
+    display: grid;
+    gap: clamp(2rem, 5vw, 3rem);
+  }
+
+  /* Gecentreerde tekst, zoals een intro midden op de pagina. */
+  .centered {
+    display: grid;
+    justify-items: center;
+    gap: 1.1em;
+    max-width: 46rem;
+    margin-inline: auto;
+    text-align: center;
+  }
+
+  /* Foto links, plum tekstblok rechts. */
+  .photo-card {
+    aspect-ratio: 4 / 5;
+  }
+
+  .photo-card :global(img) {
+    --zoom-to: 1.1;
+  }
+
+  /* Iets kleinere tekst, zodat dit blok (en de foto ernaast) niet te lang wordt. */
+  .text-card {
+    display: grid;
+    align-content: center;
+    gap: 1em;
+    padding: clamp(1.75rem, 4vw, 3.5rem);
+    font-size: 0.95rem;
+  }
+
+  /* "about the brand": kop in het midden, tekst breed en laag. */
+  .about {
+    display: grid;
+    justify-items: center;
+    gap: clamp(1rem, 3vw, 1.75rem);
+    text-align: center;
+  }
+
+  .about-text {
+    max-width: 62rem;
+  }
+
+  /* The content: plum tekstblok en de video als eigen blok ernaast. */
+  .content-text {
+    display: grid;
+    align-content: center;
+    gap: 1.1em;
+    padding: clamp(1.75rem, 5vw, 4rem);
+    /* Ruimte onderin voor het beeldmerk, zodat het nooit over de tekst valt. */
+    padding-bottom: clamp(4.5rem, 10vw, 8rem);
+  }
+
+  /* Ons beeldmerk rechtsonder in het blok, in groen. */
+  .content-text :global(.content-mark) {
+    position: absolute;
+    right: clamp(1.25rem, 3vw, 2.5rem);
+    bottom: clamp(1.25rem, 3vw, 2.5rem);
+    width: clamp(3.5rem, 7vw, 6rem);
+    color: var(--color-lime);
+  }
+
+  .more-videos {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+
+  .more-videos :global(.small-video) {
+    width: 9rem;
+    border-radius: calc(var(--radius-card) * 0.6);
+  }
+
+  /* Vier plum tegels met de cijfers. */
+  .results {
+    margin: 0;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: clamp(0.75rem, 1.5vw, 1.25rem);
+  }
+
+  .results div {
+    aspect-ratio: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    gap: 0.4rem;
+    padding: clamp(1rem, 2.5vw, 1.75rem);
+    border-radius: var(--radius-card);
+  }
+
+  /* De cijfers tellen op als je ernaartoe scrolt (CountUp). */
+  .results dt {
+    font-style: italic;
+  }
+
+  .results dd {
+    order: -1;
+    margin: 0;
+    font-size: clamp(2.5rem, 1rem + 4.5vw, 5.5rem);
+    font-weight: 700;
+    line-height: 0.95;
+    letter-spacing: -0.05em;
+  }
+
+  .street {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: clamp(0.75rem, 2vw, 1.5rem);
+  }
+
+  .street :global(.street-photo) {
+    border-radius: var(--radius-card);
+    overflow: hidden;
+  }
+
+  .street :global(.street-photo img) {
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+  }
+
+  .more {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    justify-content: space-between;
+  }
+
+  @media (min-width: 60rem) {
+    /* Het tekstblok bepaalt de hoogte; de foto vult die hoogte (en duwt het blok niet langer). */
+    .photo-card {
+      aspect-ratio: auto;
+    }
+
+    .photo-card :global(.photo-frame) {
+      position: absolute;
+      inset: 0;
+    }
+
+    /* Video zo groot als past: staand (9:16), even hoog als het tekstblok of hoger. */
+    .content-row {
+      grid-template-columns: 1fr minmax(0, 28rem);
+    }
+
+    .results {
+      grid-template-columns: repeat(4, 1fr);
+    }
+
+    .street {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+</style>

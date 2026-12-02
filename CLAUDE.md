@@ -32,7 +32,7 @@ Deze afspraken gelden bij elke sessie, voor iedereen die aan dit project werkt:
 
 - `src/config/site.ts` — gedeelde sitegegevens (naam, taal, e-mail, adres, lettertype-kit). Gebruik dit in plaats van de naam los over te typen.
 - `src/config/routes.ts` — alle adressen binnen de site en het menu
-- `src/data/` — inhoud: diensten (`services.ts`)
+- `src/data/` — inhoud: diensten (`services.ts`), cases (`cases.ts`)
 - `src/lib/` — gedeelde hulpfuncties (met tests), o.a. sitemap
 - `src/components/` — herbruikbare bouwstenen (Section, SplitHeading, Photo, Button, ContactForm, ContactDetails, …)
 - `src/styles/global.css` — huisstijl: kleuren, lettertype, basisopmaak; `motion.css` — animaties (via `data-motion`)
@@ -45,6 +45,9 @@ Deze afspraken gelden bij elke sessie, voor iedereen die aan dit project werkt:
 ### Website-afspraken
 
 - De site is **Engelstalig**. Lettertype: Helvetica LT Pro via Adobe Fonts (kit in `site.ts`).
+- **Kleurparen (zoals het deck):** plum met groen accent, beige met (bijna) zwart accent, bruin met oranje accent; groen en oranje nooit samen. Menubalk en footer zijn plum met het groene logo.
+- **Losse elementen op wit:** de pagina is wit; elk onderdeel (menubalk, elk blok, footer) is een los vlak met licht ronde hoeken (gedeelde klasse `.element` in `global.css`; `Section`, menubalk en footer gebruiken die; foto als achtergrond via `PhotoBackdrop`). Lime nooit als achtergrond van een blok, alleen als accent; enige uitzondering is de smalle klikbare balk `LinkBar` (bijv. naar our work).
 - Lime (`#9FFF3E`) alleen op donkere achtergronden; op licht is het onleesbaar.
-- De pagina **Work** (cases met Vimeo-video's) is tijdelijk weggehaald tot er echte cases zijn. Terughalen: de code staat in commit `e5d2ddf` (`src/pages/work/`, `src/data/cases.ts`, `src/lib/vimeo.ts`, `CaseCard`, `VimeoPlayer`); zet dan ook `frame-src https://player.vimeo.com` terug in `netlify.toml`.
+- Lime en oranje **nooit samen** in één blok (ook niet in lijnen, onderstrepingen of cijfers). Per kleurvlak in `global.css` is `--accent` gelijk aan `--line` waar een van beide lime of oranje is.
+- **Our work** (`/our-work/`): overzicht van cases; elke case heeft een eigen pagina (`/our-work/<slug>/`). Een nieuwe case = één blok in `src/data/cases.ts` plus foto's in `src/assets/images/cases/<slug>/`. Elke case volgt hetzelfde verhaal: about the brand, the challenge, the results, the content (aanpak + video's), beyond the campaign. Case-pagina's zijn rustig: beige en plum, alle koppen helemaal Helvetica bold. Video's alleen als Vimeo-link (`caseVideo`, `creatorVideos`); ze spelen vanzelf, stil en in een lus (pas als ze bijna in beeld zijn); met "minder beweging" de gewone speler. Vimeo staat in de privacyverklaring.
 - Geen inline scripts of stijlen: de beveiligingsregels (CSP) in `netlify.toml` blokkeren die.
