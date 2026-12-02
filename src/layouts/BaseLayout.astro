@@ -6,15 +6,18 @@ import Footer from '../components/Footer.astro';
 import { site } from '../config/site';
 import { buildPageTitle } from '../lib/pageTitle';
 import { absoluteUrl } from '../lib/url';
+import { organizationId } from '../lib/structuredData';
 
 interface Props {
   title?: string;
   description?: string;
   /** Niet tonen in zoekmachines (bijv. de bedankpagina). */
   noindex?: boolean;
+  /** Extra gegevens voor Google over deze pagina (schema.org), bijv. een case als "CreativeWork". */
+  structuredData?: Record<string, unknown>[];
 }
 
-const { title, description = site.description, noindex = false } = Astro.props;
+const { title, description = site.description, noindex = false, structuredData: pageData = [] } = Astro.props;
 const pageTitle = buildPageTitle(site.name, title);
 // Pagina's die niet in zoekmachines horen (zoals de 404) krijgen geen eigen officieel adres.
 const canonicalUrl = noindex ? undefined : absoluteUrl(Astro.url.pathname, Astro.site!);
@@ -22,13 +25,19 @@ const shareImageUrl = absoluteUrl(site.shareImage.path, Astro.site!);
 // Het adres van de homepage precies zoals de site het zelf noemt (met slash), zoals Google dat verwacht.
 const homeUrl = absoluteUrl('/', Astro.site!);
 
+// Een marketingbureau met een adres in Amsterdam: "ProfessionalService" (een lokaal bedrijf) én "Organization".
 const organization = {
-  '@type': 'Organization',
+  '@type': ['Organization', 'ProfessionalService'],
+  '@id': organizationId(Astro.site!),
   name: site.name,
+  description: site.description,
   url: homeUrl,
+  image: shareImageUrl,
   logo: absoluteUrl('/icon-512.png', Astro.site!),
   email: site.email,
   sameAs: site.socials.map((social) => social.url),
+  knowsAbout: site.expertise,
+  areaServed: { '@type': 'Country', name: site.address.country },
   address: {
     '@type': 'PostalAddress',
     streetAddress: site.address.street,
@@ -39,7 +48,7 @@ const organization = {
 };
 // "WebSite" vertelt Google welke sitenaam naast het favicon in de zoekresultaten hoort.
 const website = { '@type': 'WebSite', name: site.name, url: homeUrl };
-const structuredData = { '@context': 'https://schema.org', '@graph': [website, organization] };
+const structuredData = { '@context': 'https://schema.org', '@graph': [website, organization, ...pageData] };
 ---
 
 <!doctype html>

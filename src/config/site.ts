@@ -10,6 +10,17 @@ export const site = {
   description:
     'Ongoing Media is an Amsterdam-based social media & creator marketing agency. We connect brands, influencers and social content through strategy and culture.',
   email: 'info@ongoingmedia.nl',
+  /** Waar we goed in zijn (voor Google: "knowsAbout"). */
+  expertise: [
+    'Influencer marketing',
+    'Creator marketing',
+    'Social media strategy',
+    'Social media campaigns',
+    'Content creation',
+    'PR',
+    'Events',
+    'Data & reporting',
+  ],
   address: {
     street: 'Herengracht 501',
     postalCode: '1017 BV',
