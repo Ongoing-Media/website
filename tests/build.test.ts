@@ -264,7 +264,7 @@ describe('who we are-pagina', () => {
   });
 
   it('toont links de TikTok-teller (23-35M+) op de kopfoto en rechts in bruin de vraag met het verhaal', () => {
-    const row = html.slice(html.indexOf('class="element-row"'), html.indexOf('id="cta-heading"'));
+    const row = html.slice(html.indexOf('class="element-row"'), html.indexOf('id="story-heading"'));
     expect(row).toMatch(/data-to="23"[^>]*>\s*23\s*<[\s\S]*class="range-dash"[^>]*>-<[\s\S]*data-to="35"[^>]*>\s*35\s*<\/span>\s*M\+/);
     expect(row).toContain('videos are posted on TikTok, every single day.');
     expect(row).toContain('data-tone="brown"');
@@ -278,8 +278,16 @@ describe('who we are-pagina', () => {
     expect(html).toContain('<title>Who we are — Ongoing Media</title>');
   });
 
-  it('heeft (voorlopig) geen blokken "built out of two worlds" en "we move beyond the feed"', () => {
-    expect(html).not.toContain('two worlds');
+  it('noemt "Ongoing Media" (in groen, vet) in het oprichtersverhaal', () => {
+    expect(html).toMatch(/what <strong[^>]*>Ongoing Media<\/strong> is built on/);
+  });
+
+  it('vertelt het verhaal van de oprichters', () => {
+    for (const name of ['Chantal Janzen', 'Marco Geeratz', 'Michelle de Vroed', '&amp;C']) expect(html).toContain(name);
+    expect(html).not.toContain('Geerats');
+  });
+
+  it('heeft (voorlopig) geen blok "we move beyond the feed"', () => {
     expect(html).not.toContain('beyond the feed');
   });
 });
