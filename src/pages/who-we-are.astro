@@ -4,11 +4,13 @@ import Section from '../components/Section.astro';
 import SplitHeading from '../components/SplitHeading.astro';
 import HiWeAreOngoing from '../components/HiWeAreOngoing.astro';
 import Photo from '../components/Photo.astro';
+import PhotoBackdrop from '../components/PhotoBackdrop.astro';
 import CountUp from '../components/CountUp.astro';
 import CallToAction from '../components/CallToAction.astro';
 import { site } from '../config/site';
 
 import crosswalkCreamCoat from '../assets/images/crosswalk-cream-coat.jpg';
+import flutedGlassHeader from '../assets/images/fluted-glass-header.jpg';
 ---
 
 <BaseLayout
@@ -18,10 +20,11 @@ import crosswalkCreamCoat from '../assets/images/crosswalk-cream-coat.jpg';
   <!-- Blokken wisselen af: beige, plum, beige, plum, beige (let's talk). -->
   <HiWeAreOngoing id="about-title" level={1} first />
 
-  <!-- Twee losse blokken: links een teller op wit, rechts de vraag en het verhaal in plum. -->
+  <!-- Twee losse blokken: links een groene teller op de foto van de home-kop (geribbeld glas), rechts de vraag en het verhaal in plum. -->
   <section class="element-row" aria-labelledby="stand-out-heading">
-    <div class="element tiktok-stat" data-motion="reveal">
-      <p class="stat">
+    <div class="element tiktok-stat plum-haze" data-tone="plum">
+      <PhotoBackdrop src={flutedGlassHeader} />
+      <p class="stat" data-motion="reveal">
         <CountUp values={[23, 35]} suffix="M" class="stat-number" />
         <span class="stat-label">videos are posted on TikTok, every single day.</span>
       </p>
@@ -41,11 +44,6 @@ import crosswalkCreamCoat from '../assets/images/crosswalk-cream-coat.jpg';
           With a consumer-driven strategy and a creator-centric approach, we develop and execute full-scale social media
           campaigns that capture attention and evolve alongside the platforms. We connect brands, creators and content to
           create meaningful interactions that resonate with audiences, both online and offline.
-        </p>
-        <p>
-          Our name reflects the ever-changing media landscape and our ambition to create one cohesive story rather than a
-          series of disconnected activations. Because the strongest campaigns don’t just capture attention. They build
-          connections that last.
         </p>
       </div>
     </div>
@@ -100,14 +98,16 @@ import crosswalkCreamCoat from '../assets/images/crosswalk-cream-coat.jpg';
 </BaseLayout>
 
 <style>
-  /* Links: grote groene teller op wit (geen zichtbaar vlak). */
+  /* Links: grote groene teller op de foto van de home-kop, met dezelfde lichte plum waas (.plum-haze). */
   .tiktok-stat {
     display: grid;
-    align-content: center;
-    padding: clamp(2rem, 5vw, 4rem) clamp(1rem, 3vw, 2.5rem);
+    align-content: end;
+    min-height: clamp(20rem, 40vw, 32rem);
+    padding: clamp(2rem, 5vw, 4rem);
   }
 
   .stat {
+    position: relative;
     display: grid;
     gap: 1rem;
     max-width: 22ch;
@@ -118,7 +118,7 @@ import crosswalkCreamCoat from '../assets/images/crosswalk-cream-coat.jpg';
     font-weight: 700;
     line-height: 0.9;
     letter-spacing: -0.05em;
-    color: var(--color-lime);
+    color: var(--accent);
   }
 
   .stat-label {
@@ -135,6 +135,7 @@ import crosswalkCreamCoat from '../assets/images/crosswalk-cream-coat.jpg';
 
   .stand-out h2 {
     margin-top: 0;
+    color: var(--accent);
     font-size: var(--text-xl);
     line-height: 1.05;
     letter-spacing: -0.03em;

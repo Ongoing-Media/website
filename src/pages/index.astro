@@ -18,7 +18,7 @@ import crosswalkSunlight from '../assets/images/crosswalk-sunlight.jpg';
 
 <BaseLayout>
   <!-- Kop: één grote foto (geribbeld glas, zoals de cover van het deck) met een lichte waas en het groene beeldmerk rechtsonder. -->
-  <Section tone="plum" top="small" class="home-hero" labelledby="hero-heading">
+  <Section tone="plum" top="small" class="plum-haze" labelledby="hero-heading">
     <PhotoBackdrop src={flutedGlassHeader} widths={[640, 960, 1280, 1600]} priority />
     <div class="container hero-grid">
       <div class="hero-text">
@@ -62,15 +62,6 @@ import crosswalkSunlight from '../assets/images/crosswalk-sunlight.jpg';
 </BaseLayout>
 
 <style>
-  /* Lichte plum waas (de foto is zelf al donker): links onder iets sterker, zodat de tekst goed leesbaar blijft. */
-  :global(.home-hero) {
-    --backdrop-overlay: linear-gradient(
-      to top right,
-      color-mix(in srgb, var(--color-plum) 70%, transparent),
-      color-mix(in srgb, var(--color-plum) 15%, transparent) 70%
-    );
-  }
-
   /* Het groene beeldmerk rechtsonder, zoals op de cover van het deck. */
   .hero-grid :global(.hero-mark) {
     justify-self: end;
