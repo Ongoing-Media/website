@@ -1,5 +1,5 @@
 import type { ImageMetadata } from 'astro';
-import type { PhotoFocus } from '../components/Photo.astro';
+import type { PhotoFocus } from '../lib/photoFocus';
 
 import blueScarfBag from '../assets/images/cases/mosj-atelier/blue-scarf-bag.jpg';
 import blueMittensCloseup from '../assets/images/cases/mosj-atelier/blue-mittens-closeup.jpg';
