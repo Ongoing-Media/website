@@ -1,4 +1,5 @@
 import type { ImageMetadata } from 'astro';
+import type { PhotoFocus } from '../components/Photo.astro';
 
 import blueScarfBag from '../assets/images/cases/mosj-atelier/blue-scarf-bag.jpg';
 import blueMittensCloseup from '../assets/images/cases/mosj-atelier/blue-mittens-closeup.jpg';
@@ -13,6 +14,8 @@ import pinkScarfSuedeJacket from '../assets/images/cases/mosj-atelier/pink-scarf
 export interface CasePhoto {
   src: ImageMetadata;
   alt: string;
+  /** Welk deel in beeld blijft als de foto wordt bijgesneden (standaard het midden). Nooit hoofden afsnijden. */
+  focus?: PhotoFocus;
 }
 
 /** Resultaat dat optelt als je ernaartoe scrolt, bijv. 3.4 + "M" = "3.4M". */
@@ -90,14 +93,14 @@ export const cases: readonly CaseStudy[] = [
     ],
     caseVideo: 'https://vimeo.com/1251379724',
     creatorVideos: [],
-    challengePhoto: { src: blueScarfStanding, alt: 'A model in an oversized pinstripe shirt with a blue and brown striped scarf and mittens' },
+    challengePhoto: { src: blueScarfStanding, focus: 'top', alt: 'A model in an oversized pinstripe shirt with a blue and brown striped scarf and mittens' },
     streetPhotos: [
-      { src: pinkScarfLamppost, alt: 'A creator in a pink coat and pink striped scarf leaning against an Amsterdam lamppost' },
-      { src: redScarfDoorway, alt: 'A creator in a brown jacket with a red striped scarf in front of an Amsterdam canal house' },
+      { src: pinkScarfLamppost, focus: 'low', alt: 'A creator in a pink coat and pink striped scarf leaning against an Amsterdam lamppost' },
+      { src: redScarfDoorway, focus: 'low', alt: 'A creator in a brown jacket with a red striped scarf in front of an Amsterdam canal house' },
       { src: blueScarfCrossing, alt: 'A creator in New York with a blue scarf and MOSJ bag on a crosswalk' },
-      { src: pinkScarfSoho, alt: 'A creator in New York with a pink scarf and a striped MOSJ bag' },
-      { src: brownMittensStreet, alt: 'A creator in a leather jacket pulling on brown and blue striped mittens in New York' },
-      { src: pinkScarfSuedeJacket, alt: 'A creator in a suede jacket with a pink and navy striped scarf and mittens' },
+      { src: pinkScarfSoho, focus: 'low', alt: 'A creator in New York with a pink scarf and a striped MOSJ bag' },
+      { src: brownMittensStreet, focus: 'low', alt: 'A creator in a leather jacket pulling on brown and blue striped mittens in New York' },
+      { src: pinkScarfSuedeJacket, focus: 'top', alt: 'A creator in a suede jacket with a pink and navy striped scarf and mittens' },
     ],
   },
 ];

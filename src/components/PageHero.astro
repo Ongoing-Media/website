@@ -31,7 +31,9 @@ const { tone, bold, italic, eyebrow, intro, wideIntro = false } = Astro.props;
     gap: clamp(1.5rem, 4vw, 2.5rem);
   }
 
+  /* Een kort verhaaltje: breder en in gewone tekstgrootte (niet zo groot als een losse intro-zin). */
   .wide {
     max-width: 62ch;
+    font-size: var(--text-base);
   }
 </style>

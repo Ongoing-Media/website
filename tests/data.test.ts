@@ -65,6 +65,14 @@ describe('cases', () => {
     expect(challenge).not.toContain('–');
   });
 
+  it('foto’s met een focuspunt gebruiken alleen bekende waarden (top, middle, low)', () => {
+    for (const item of cases) {
+      for (const photo of [item.cover, item.challengePhoto, ...item.streetPhotos]) {
+        if (photo.focus) expect(['top', 'middle', 'low']).toContain(photo.focus);
+      }
+    }
+  });
+
   it('bevatten geen Lorem ipsum-opvultekst', () => {
     expect(JSON.stringify(cases).toLowerCase()).not.toMatch(/lorem|ipsum|dolor sit/);
   });
