@@ -1,15 +1,11 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import Section from '../components/Section.astro';
-import SplitHeading from '../components/SplitHeading.astro';
 import HiWeAreOngoing from '../components/HiWeAreOngoing.astro';
-import Photo from '../components/Photo.astro';
 import PhotoBackdrop from '../components/PhotoBackdrop.astro';
 import CountUp from '../components/CountUp.astro';
 import CallToAction from '../components/CallToAction.astro';
 import { site } from '../config/site';
 
-import crosswalkCreamCoat from '../assets/images/crosswalk-cream-coat.jpg';
 import flutedGlassHeader from '../assets/images/fluted-glass-header.jpg';
 ---
 
@@ -17,19 +13,19 @@ import flutedGlassHeader from '../assets/images/fluted-glass-header.jpg';
   title="Who we are"
   description="Ongoing Media was founded by Michelle de Vroed, with the knowledge and help of Chantal Janzen and Marco Geeratz: the bridge between the media that shaped a generation and the media shaping the next one."
 >
-  <!-- Blokken wisselen af: beige, plum, beige, plum, beige (let's talk). -->
+  <!-- Beige, dan twee blokken naast elkaar (kopfoto en bruin), dan beige (let's talk). -->
   <HiWeAreOngoing id="about-title" level={1} first />
 
-  <!-- Twee losse blokken: links een groene teller op de foto van de home-kop (geribbeld glas), rechts de vraag en het verhaal in plum. -->
+  <!-- Twee losse blokken: links een groene teller op de foto van de home-kop (geribbeld glas), rechts de vraag en het verhaal in bruin. -->
   <section class="element-row" aria-labelledby="stand-out-heading">
     <div class="element tiktok-stat plum-haze" data-tone="plum">
       <PhotoBackdrop src={flutedGlassHeader} />
       <p class="stat" data-motion="reveal">
-        <CountUp values={[23, 35]} suffix="M" class="stat-number" />
+        <CountUp values={[23, 35]} suffix="M+" class="stat-number" />
         <span class="stat-label">videos are posted on TikTok, every single day.</span>
       </p>
     </div>
-    <div class="element stand-out" data-tone="plum">
+    <div class="element stand-out" data-tone="brown">
       <div class="prose" data-motion="reveal">
         <h2 id="stand-out-heading">how do you make your content the one that stands out?</h2>
         <p>
@@ -48,51 +44,6 @@ import flutedGlassHeader from '../assets/images/fluted-glass-header.jpg';
       </div>
     </div>
   </section>
-
-  <Section tone="cream" labelledby="story-heading">
-    <div class="container story">
-      <SplitHeading id="story-heading" bold="built out of" italic="two worlds" stacked />
-      <div class="prose story-text" data-motion="stagger">
-        <p>
-          Ongoing Media was founded by <strong>Michelle de Vroed</strong>, with the knowledge and help of{' '}
-          <strong>Chantal Janzen</strong> and <strong>Marco Geeratz</strong>.
-        </p>
-        <p>
-          Chantal &amp; Marco bring years of experience in traditional media: they know how stories are told, how attention
-          is earned, and how an audience is built when there’s no algorithm to hide behind.
-        </p>
-        <p>
-          <strong>Michelle</strong> represents the new generation. Three years in traditional media at &amp;C,
-          Chantal Janzen’s media brand, were followed by three years of agency experience, with an expertise in creative and
-          strategic influencer marketing campaigns. Native to the feed, and fluent in what moves people before it becomes a
-          trend report.
-        </p>
-        <p>
-          That combination is what <strong>{site.name}</strong> is built on: the craft of the media that shaped a generation, and the instinct
-          for the media that’s shaping the next one.
-        </p>
-      </div>
-      <p class="bridge" data-motion="reveal">we bridge the media of today with the media of tomorrow.</p>
-    </div>
-  </Section>
-
-  <Section tone="plum" compact labelledby="beyond-heading">
-    <div class="container beyond">
-      <div class="prose" data-motion="reveal">
-        <SplitHeading id="beyond-heading" size="xl" bold="we move" italic="beyond the feed" />
-        <p>
-          We don’t just execute influencer collaborations. We develop and run full-scale social media strategies and
-          campaigns, where the right people, at the right moment, move culture forward.
-        </p>
-        <p>
-          For content creation and event management we work with trusted partners and hand-picked professionals, so
-          everything comes together under one roof.
-        </p>
-        <p class="based">Based at {site.address.street}, {site.address.city}.</p>
-      </div>
-      <Photo src={crosswalkCreamCoat} alt="A woman in a cream coat crossing a busy street, the crowd blurring past her" sizes="(min-width: 60rem) 18rem, 70vw" class="photo beyond-photo" />
-    </div>
-  </Section>
 
   <CallToAction />
 </BaseLayout>
@@ -128,70 +79,17 @@ import flutedGlassHeader from '../assets/images/fluted-glass-header.jpg';
     letter-spacing: -0.03em;
   }
 
-  /* Rechts: de vraag en het verhaal in plum. */
+  /* Rechts: de vraag en het verhaal in bruin (past bij het geribbelde glas). De kop in groen, net als de teller;
+     daarom staat er in dit blok verder geen oranje. */
   .stand-out {
     padding: clamp(2rem, 5vw, 4rem);
   }
 
   .stand-out h2 {
     margin-top: 0;
-    color: var(--accent);
+    color: var(--color-lime);
     font-size: var(--text-xl);
     line-height: 1.05;
     letter-spacing: -0.03em;
-  }
-
-  .beyond {
-    display: grid;
-    gap: 3rem;
-    align-items: center;
-  }
-
-  .story {
-    display: grid;
-    gap: clamp(2rem, 5vw, 3rem);
-  }
-
-  .story-text strong {
-    font-weight: 700;
-    color: var(--accent);
-  }
-
-  .bridge {
-    max-width: 24ch;
-    padding-top: 1.25rem;
-    border-top: 1.5px solid var(--line);
-    font-style: italic;
-    font-weight: 300;
-    /* Iets kleiner dan de koppen (text-xl). */
-    font-size: calc(var(--text-xl) * 0.8);
-    line-height: 1.1;
-    letter-spacing: -0.03em;
-  }
-
-  .based {
-    color: var(--muted);
-    font-style: italic;
-  }
-
-  .beyond :global(.beyond-photo) {
-    width: min(70%, 18rem);
-    justify-self: end;
-  }
-
-  @media (min-width: 60rem) {
-    .beyond {
-      grid-template-columns: 1.3fr 1fr;
-    }
-
-
-    .story {
-      grid-template-columns: 1fr 1.4fr;
-      align-items: start;
-    }
-
-    .bridge {
-      grid-column: 2;
-    }
   }
 </style>
