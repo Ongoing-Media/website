@@ -25,10 +25,9 @@ const { compact = false } = Astro.props;
 </Section>
 
 <style>
-  /* "get in touch" wordt groen bij aanwijzen (met plum tekst, zodat het leesbaar blijft op het lichte vlak). */
+  /* "get in touch": bij aanwijzen worden de letters groen (de knop zelf blijft donker). */
   .actions :global(.button:hover) {
-    background: var(--color-lime);
-    color: var(--color-plum);
+    color: var(--color-lime);
   }
 
   .cta {

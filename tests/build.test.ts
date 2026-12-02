@@ -283,6 +283,16 @@ describe('our work', () => {
     expect(approach.indexOf('orange sunglasses')).toBeLessThan(approach.indexOf('>boosting<'));
   });
 
+  it('case-pagina: groene koppen in de plum blokken, beeldmerk bij the content, approach-blokjes zoomen in', () => {
+    const html = page(pages.mosjCase);
+    for (const heading of ['challenge-heading', 'content-heading', 'beyond-heading']) {
+      expect(html).toMatch(new RegExp(`<h2 id="${heading}"[^>]*class="[^"]*green-heading`));
+    }
+    const content = html.slice(html.indexOf('id="content-heading"'), html.indexOf('id="results-heading"'));
+    expect(content).toMatch(/<svg class="brandmark content-mark/);
+    expect(html.match(/class="step hover-zoom/g)).toHaveLength(3);
+  });
+
   it('case-pagina heeft bovenaan een los blok met achtergrondfoto en geen video', () => {
     const html = page(pages.mosjCase);
     const hero = html.slice(html.indexOf('<main'), html.indexOf('id="about-heading"'));
