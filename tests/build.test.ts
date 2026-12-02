@@ -253,11 +253,14 @@ describe('what we do', () => {
 describe('who we are-pagina', () => {
   const html = page(pages.whoWeAre);
 
-  it('toont "hi! we are" met het logo, waarvan het streepje knippert', () => {
+  it('begint met hetzelfde "hi, we are ongoing"-blok als home (beige, logo met knipperend streepje)', () => {
     const h1 = html.match(/<h1[\s\S]*?<\/h1>/)![0];
-    expect(h1).toMatch(/hi! we<\/span> <span[^>]*>are<\/span>/);
+    expect(h1).toContain('hi, we are');
     expect(h1).toMatch(/<svg[^>]+role="img"[^>]+aria-label="Ongoing Media"/);
     expect(h1).toContain('<rect class="cursor cursor-blink"');
+    const first = html.slice(html.lastIndexOf('<section', html.indexOf('<h1')), html.indexOf('</section>', html.indexOf('<h1')));
+    expect(first).toContain('data-tone="cream"');
+    expect(first).toContain('We connect brands, influencers and social content through strategy and culture.');
   });
 
   it('heeft als titel "Who we are"', () => {
