@@ -3,7 +3,7 @@ import Photo from './Photo.astro';
 import type { CaseStudy } from '../data/cases';
 import { caseRoute } from '../config/routes';
 
-// Eén case in het overzicht: een los bruin blok met foto; het hele blok is klikbaar en opent de case.
+// Eén case in het overzicht: een los plum blok met foto; het hele blok is klikbaar en opent de case.
 interface Props {
   item: CaseStudy;
 }
@@ -11,7 +11,7 @@ interface Props {
 const { item } = Astro.props;
 ---
 
-<a href={caseRoute(item.slug)} class="element case-card quiet-accent" data-tone="brown">
+<a href={caseRoute(item.slug)} class="element case-card quiet-accent" data-tone="plum">
   <Photo src={item.cover.src} alt={item.cover.alt} sizes="(min-width: 60rem) 30vw, (min-width: 40rem) 45vw, 90vw" widths={[360, 540, 720]} class="cover" />
   <div class="text">
     <p class="client">{item.client}</p>

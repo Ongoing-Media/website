@@ -246,14 +246,14 @@ describe('our work', () => {
     expect(approach).toMatch(/<iframe[^>]+loading="lazy"/);
   });
 
-  it('case-pagina is rustig: buiten het kopblok alleen beige en bruin, en bruin zonder oranje accent', () => {
+  it('case-pagina is rustig: alleen beige en plum, en plum-blokken (behalve de kop) zonder groen accent', () => {
     const html = page(pages.mosjCase);
     const main = html.slice(html.indexOf('<main'), html.indexOf('</main>'));
     const tones = [...main.matchAll(/data-tone="([\w-]+)"/g)].map((match) => match[1]);
-    // Het kopblok mag de groene accenten van plum houden; de rest is beige of bruin.
-    expect(tones.filter((tone) => tone === 'plum')).toHaveLength(1);
-    expect(tones.filter((tone) => tone !== 'plum').every((tone) => tone === 'brown' || tone === 'cream')).toBe(true);
-    for (const brown of main.match(/<[^>]+data-tone="brown"[^>]*>/g)!) expect(brown).toContain('quiet-accent');
+    expect(tones.every((tone) => tone === 'plum' || tone === 'cream')).toBe(true);
+    const plum = main.match(/<[^>]+data-tone="plum"[^>]*>/g)!.filter((tag) => !tag.includes('case-hero'));
+    expect(plum.length).toBeGreaterThan(0);
+    for (const tag of plum) expect(tag).toContain('quiet-accent');
   });
 
   it('case-pagina: alle koppen helemaal in Helvetica bold (geen schuin tweede deel), "our work" rechtsboven in de kop', () => {

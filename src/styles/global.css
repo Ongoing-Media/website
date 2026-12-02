@@ -55,7 +55,7 @@
   --muted: rgb(255 255 255 / 0.75);
 }
 
-/* Rustig blok: het accent in de tekstkleur (geen oranje of groen), bijv. de bruine blokken op de case-pagina's. */
+/* Rustig blok: het accent in de tekstkleur (geen oranje of groen), bijv. de plum blokken op de case-pagina's. */
 .quiet-accent {
   --accent: var(--fg);
   --line: var(--fg);

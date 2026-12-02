@@ -21,16 +21,16 @@ interface Props {
 
 const { item } = Astro.props;
 const next = nextCase(item.slug);
-// Video's: de eerste (de casevideo) als eigen groot blok, de rest klein in het bruine tekstblok ernaast.
+// Video's: de eerste (de casevideo) als eigen groot blok, de rest klein in het plum tekstblok ernaast.
 const [mainVideo, ...moreVideos] = [...(item.caseVideo ? [item.caseVideo] : []), ...item.creatorVideos];
 // Foto's in blokken en rasters staan klein in beeld; grotere bestanden zijn niet nodig.
 const cardWidths = [360, 540, 720];
 ---
 
 <!--
-  Opbouw (losse blokken op wit, rustig: beige en bruin, groen alleen in de kop; alle koppen in Helvetica bold):
-  kop met foto (plum waas) → about (beige) → foto + challenge (bruin) → approach (beige, drie blokjes)
-  → the content (bruin, video's) → the results (beige, vier bruine tegels) → beyond (bruin, streetstyle) → let's talk.
+  Opbouw (losse blokken op wit, rustig: beige en plum (past bij de casevideo), groen alleen in de kop en bij beyond; alle koppen in Helvetica bold):
+  kop met foto (plum waas) → about (beige) → foto + challenge (plum) → approach (beige, drie blokjes)
+  → the content (plum, video's) → the results (beige, vier plum tegels) → beyond (plum, streetstyle) → let's talk.
 -->
 <BaseLayout title={`${item.client}: ${item.title}`} description={item.summary}>
   <section class="element case-hero plum-haze" data-tone="plum" aria-labelledby="case-title">
@@ -58,7 +58,7 @@ const cardWidths = [360, 540, 720];
     <div class="element photo-card">
       <Photo src={item.challengePhoto.src} alt={item.challengePhoto.alt} sizes="(min-width: 60rem) 45vw, 90vw" motion="zoom-in" fit="cover" />
     </div>
-    <div class="element text-card quiet-accent" data-tone="brown" data-motion="reveal">
+    <div class="element text-card quiet-accent" data-tone="plum" data-motion="reveal">
       <SplitHeading id="challenge-heading" size="xl" bold="the challenge" />
       {item.challenge.map((paragraph) => <p>{paragraph}</p>)}
     </div>
@@ -86,7 +86,7 @@ const cardWidths = [360, 540, 720];
   {
     mainVideo && (
       <section class="element-row content-row" aria-labelledby="content-heading">
-        <div class="element content-text quiet-accent" data-tone="brown" data-motion="reveal">
+        <div class="element content-text quiet-accent" data-tone="plum" data-motion="reveal">
           <SplitHeading id="content-heading" size="xl" bold="the content" />
           <p>{item.contentIntro}</p>
           {
@@ -122,7 +122,7 @@ const cardWidths = [360, 540, 720];
     </div>
   </Section>
 
-  <Section tone="brown" compact class="quiet-accent" labelledby="beyond-heading">
+  <Section tone="plum" compact class="quiet-accent" labelledby="beyond-heading">
     <div class="container stack">
       <div class="centered" data-motion="reveal">
         <SplitHeading id="beyond-heading" size="xl" bold="beyond the campaign" class="beyond-heading" />
@@ -146,7 +146,7 @@ const cardWidths = [360, 540, 720];
     </div>
   </Section>
 
-  <CallToAction />
+  <CallToAction compact />
 </BaseLayout>
 
 <style>
@@ -170,6 +170,8 @@ const cardWidths = [360, 540, 720];
     top: clamp(1.25rem, 3vw, 2rem);
     right: clamp(1.25rem, 3vw, 2rem);
     z-index: 1;
+    font-size: var(--text-base);
+    font-weight: 700;
     color: var(--fg);
   }
 
@@ -206,7 +208,7 @@ const cardWidths = [360, 540, 720];
     color: var(--accent);
   }
 
-  /* Een vleugje groen: de kop van "beyond the campaign" (in een bruin blok zonder oranje). */
+  /* Een vleugje groen: de kop van "beyond the campaign" (groen past bij plum). */
   .stack :global(.beyond-heading) {
     color: var(--color-lime);
   }
@@ -226,7 +228,7 @@ const cardWidths = [360, 540, 720];
     text-align: center;
   }
 
-  /* Foto links, bruin tekstblok rechts. */
+  /* Foto links, plum tekstblok rechts. */
   .photo-card {
     aspect-ratio: 4 / 5;
   }
@@ -285,7 +287,7 @@ const cardWidths = [360, 540, 720];
     max-width: 62rem;
   }
 
-  /* The content: bruin tekstblok en de video als eigen blok ernaast. */
+  /* The content: plum tekstblok en de video als eigen blok ernaast. */
   .content-text {
     display: grid;
     align-content: center;
@@ -304,7 +306,7 @@ const cardWidths = [360, 540, 720];
     border-radius: calc(var(--radius-card) * 0.6);
   }
 
-  /* Vier bruine tegels met de cijfers. */
+  /* Vier plum tegels met de cijfers. */
   .results {
     margin: 0;
     display: grid;
@@ -320,8 +322,8 @@ const cardWidths = [360, 540, 720];
     gap: 0.4rem;
     padding: clamp(1rem, 2.5vw, 1.75rem);
     border-radius: var(--radius-card);
-    background: var(--color-brown);
-    color: var(--color-white);
+    background: var(--color-plum);
+    color: var(--color-cream);
   }
 
   /* De cijfers tellen op als je ernaartoe scrolt (CountUp). */
