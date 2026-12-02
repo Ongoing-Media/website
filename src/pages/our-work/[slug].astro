@@ -58,7 +58,7 @@ const cardWidths = [360, 540, 720];
 
   <section class="element-row" aria-labelledby="challenge-heading">
     <div class="element photo-card">
-      <Photo src={item.challengePhoto.src} alt={item.challengePhoto.alt} sizes="(min-width: 60rem) 45vw, 90vw" motion="zoom-in" fit="cover" />
+      <Photo src={item.challengePhoto.src} alt={item.challengePhoto.alt} focus={item.challengePhoto.focus} sizes="(min-width: 60rem) 45vw, 90vw" motion="zoom-in" fit="cover" />
     </div>
     <div class="element text-card quiet-accent" data-tone="plum" data-motion="reveal">
       <SplitHeading id="challenge-heading" size="xl" bold="the challenge" class="green-heading" />
@@ -118,7 +118,7 @@ const cardWidths = [360, 540, 720];
         item.streetPhotos.length > 0 && (
           <div class="street" role="group" aria-label="Creators wearing the collection" data-motion="stagger">
             {item.streetPhotos.map((photo) => (
-              <Photo src={photo.src} alt={photo.alt} sizes="(min-width: 60rem) 30vw, 45vw" widths={cardWidths} class="street-photo" />
+              <Photo src={photo.src} alt={photo.alt} focus={photo.focus} sizes="(min-width: 60rem) 30vw, 45vw" widths={cardWidths} class="street-photo" />
             ))}
           </div>
         )
@@ -314,8 +314,9 @@ const cardWidths = [360, 540, 720];
     overflow: hidden;
   }
 
+  /* Vierkante foto's, zodat het blok niet te lang wordt; per foto blijft het hoofd in beeld (focus in de data). */
   .street :global(.street-photo img) {
-    aspect-ratio: 4 / 5;
+    aspect-ratio: 1;
     object-fit: cover;
   }
 

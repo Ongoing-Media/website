@@ -321,6 +321,15 @@ describe('our work', () => {
     expect(page('privacy/index.html')).toContain('Vimeo');
   });
 
+  it('case-pagina: hoofden nooit afgesneden (challenge-foto van boven; streetstyle-foto’s met eigen focuspunt)', () => {
+    const html = page(pages.mosjCase);
+    const challenge = html.slice(html.indexOf('class="element photo-card'), html.indexOf('id="challenge-heading"'));
+    expect(challenge).toMatch(/<picture[^>]*class="photo-frame fit-cover focus-top/);
+    const street = html.slice(html.indexOf('class="street"'), html.indexOf('class="element link-bar"'));
+    expect(street.match(/focus-low/g)).toHaveLength(4);
+    expect(street.match(/focus-top/g)).toHaveLength(1);
+  });
+
   it('case-pagina heeft bovenaan een los blok met achtergrondfoto en geen video', () => {
     const html = page(pages.mosjCase);
     const hero = html.slice(html.indexOf('<main'), html.indexOf('id="about-heading"'));
@@ -338,6 +347,15 @@ describe('our work', () => {
 
 describe('what we do', () => {
   const html = page(pages.whatWeDo);
+
+  it('our way of working: de vier blokjes vullen samen het hele beige vlak (even hoge rijen, geen lege ruimte)', () => {
+    const css = allFiles(join(dist, '_astro'))
+      .filter((file) => file.endsWith('.css'))
+      .map((file) => readFileSync(file, 'utf8'))
+      .join('\n');
+    expect(css).toMatch(/\.steps\[[^\]]+\]\{[^}]*grid-auto-rows:1fr/);
+    expect(css).not.toMatch(/\.way-steps\[[^\]]+\]\{[^}]*align-content:center/);
+  });
 
   it('toont strategy, campaigns en data als draaiende cirkel, met alle teksten en diensten', () => {
     const circle = html.slice(html.indexOf('data-pillar-circle'), html.indexOf('id="channels-heading"'));
