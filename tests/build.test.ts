@@ -282,8 +282,8 @@ describe('who we are-pagina', () => {
     const story = html.slice(html.lastIndexOf('<section', html.indexOf('id="story-heading"')), html.indexOf('</main>'));
     expect(html).not.toContain('id="cta-heading"');
     expect(story).toContain('data-tone="plum"');
-    expect(story).toMatch(/<h2[^>]*id="story-heading"[^>]*>\s*<span[^>]*>“we bridge the media<\/span> <span[^>]*>of today with the<\/span> <span[^>]*>media of tomorrow”<\/span>\s*<\/h2>/);
-    expect(story).toMatch(/fluent in what moves people even before it\s+becomes a trend report\./);
+    expect(story).toMatch(/<h2[^>]*id="story-heading"[^>]*>\s*<span[^>]*>“we bridge the media of today<\/span> <span[^>]*>with the media of tomorrow”<\/span>\s*<\/h2>/);
+    expect(story).toMatch(/fluent in what moves\s+people even before it becomes a trend report\./);
     expect(html).not.toContain('two worlds');
     expect(html).not.toContain('That combination is what');
   });
