@@ -30,8 +30,8 @@ const cardWidths = [360, 540, 720];
 
 <!--
   Opbouw (losse blokken op wit, rustig: beige en plum (past bij de casevideo), groen alleen in de kop en bij beyond; alle koppen in Helvetica bold):
-  kop met foto (plum waas) → about (beige) → foto + challenge (plum) → approach (beige, drie blokjes)
-  → the content (plum, video's) → the results (beige, vier plum tegels) → beyond (plum, streetstyle) → let's talk.
+  kop met foto (plum waas) → about (beige) → foto + challenge (plum) → the results (beige, vier plum tegels)
+  → the content (plum, de aanpak + video's) → beyond (plum, streetstyle) → let's talk.
 -->
 <BaseLayout title={`${item.client}: ${item.title}`} description={item.summary}>
   <section class="element case-hero plum-haze" data-tone="plum" aria-labelledby="case-title">
@@ -65,47 +65,6 @@ const cardWidths = [360, 540, 720];
     </div>
   </section>
 
-  <Section tone="cream" compact labelledby="approach-heading">
-    <div class="container stack">
-      <SplitHeading id="approach-heading" size="xl" bold="our approach" />
-      <div class="trio" data-motion="stagger">
-        {
-          item.approach.map((step) => (
-            <article class="step hover-zoom">
-              <Photo src={step.photo.src} alt={step.photo.alt} sizes="(min-width: 60rem) 30vw, 90vw" widths={cardWidths} motion="none" class="step-photo" />
-              <div class="step-text">
-                <h3>{step.title}</h3>
-                <p>{step.text}</p>
-              </div>
-            </article>
-          ))
-        }
-      </div>
-    </div>
-  </Section>
-
-  {
-    mainVideo && (
-      <section class="element-row content-row" aria-labelledby="content-heading">
-        <div class="element content-text quiet-accent" data-tone="plum" data-motion="reveal">
-          <SplitHeading id="content-heading" size="xl" bold="the content" class="green-heading" />
-          <p>{item.contentIntro}</p>
-          {
-            moreVideos.length > 0 && (
-              <div class="more-videos">
-                {moreVideos.map((video, index) => (
-                  <VimeoLoop video={video} title={`${item.client} creator video ${index + 1}`} class="small-video" />
-                ))}
-              </div>
-            )
-          }
-          <Brandmark class="content-mark" />
-        </div>
-        <VimeoLoop video={mainVideo} title={`${item.client} campaign video`} class="element main-video" />
-      </section>
-    )
-  }
-
   <Section tone="cream" compact labelledby="results-heading">
     <div class="container stack">
       <SplitHeading id="results-heading" size="xl" bold="the results" />
@@ -123,6 +82,29 @@ const cardWidths = [360, 540, 720];
       </dl>
     </div>
   </Section>
+
+  {
+    mainVideo && (
+      <section class="element-row content-row" aria-labelledby="content-heading">
+        <div class="element content-text quiet-accent" data-tone="plum" data-motion="reveal">
+          <SplitHeading id="content-heading" size="xl" bold="the content" class="green-heading" />
+          {item.content.map((paragraph) => <p>{paragraph}</p>)}
+          {
+            moreVideos.length > 0 && (
+              <div class="more-videos">
+                {moreVideos.map((video, index) => (
+                  <VimeoLoop video={video} title={`${item.client} creator video ${index + 1}`} class="small-video" />
+                ))}
+              </div>
+            )
+          }
+          <Brandmark class="content-mark" />
+        </div>
+        <VimeoLoop video={mainVideo} title={`${item.client} campaign video`} class="element main-video" />
+      </section>
+    )
+  }
+
 
   <Section tone="plum" compact class="quiet-accent" labelledby="beyond-heading">
     <div class="container stack">
@@ -155,7 +137,7 @@ const cardWidths = [360, 540, 720];
   /* Kop: grote foto met de plum waas (zoals home), de naam van het merk groot linksonder. */
   .case-hero {
     display: grid;
-    min-height: min(80vh, 44rem);
+    min-height: min(64vh, 36rem);
   }
 
   .hero-text {
@@ -179,18 +161,18 @@ const cardWidths = [360, 540, 720];
 
   /* Portretfoto in een brede kop: het gezicht in beeld houden (niet het midden van de foto). */
   .case-hero :global(.photo-backdrop img) {
-    object-position: 50% 12%;
+    object-position: 50% 24%;
   }
 
   /* Op een breed scherm staat de foto rechts (het gezicht dus ook) en loopt hij links zacht over in plum,
      zodat de naam linksonder niet over het gezicht valt. */
   @media (min-width: 60rem) {
     .case-hero :global(.photo-backdrop) {
-      left: 36%;
+      left: 25%;
     }
 
     .case-hero :global(.photo-backdrop img) {
-      mask-image: linear-gradient(to right, transparent, black 30%);
+      mask-image: linear-gradient(to right, transparent, black 35%);
     }
   }
 
@@ -244,37 +226,6 @@ const cardWidths = [360, 540, 720];
     align-content: center;
     gap: 1.1em;
     padding: clamp(1.75rem, 5vw, 4rem);
-  }
-
-  /* Drie blokjes naast elkaar, met een dun donker randje (zoals "our way of working"). */
-  .trio {
-    display: grid;
-    gap: clamp(0.75rem, 1.5vw, 1.25rem);
-  }
-
-  .step {
-    display: grid;
-    grid-template-rows: auto 1fr;
-    overflow: hidden;
-    border: 1.5px solid var(--line);
-    border-radius: var(--radius-card);
-  }
-
-  .step :global(.step-photo img) {
-    aspect-ratio: 4 / 3;
-    object-fit: cover;
-  }
-
-  .step-text {
-    display: grid;
-    align-content: start;
-    gap: 0.75rem;
-    padding: clamp(1.25rem, 3vw, 2rem);
-  }
-
-  .step h3 {
-    font-size: var(--text-lg);
-    letter-spacing: -0.02em;
   }
 
   /* "about the brand": kop in het midden, tekst breed en laag. */
@@ -380,10 +331,6 @@ const cardWidths = [360, 540, 720];
     .photo-card {
       aspect-ratio: auto;
       min-height: 100%;
-    }
-
-    .trio {
-      grid-template-columns: repeat(3, 1fr);
     }
 
     /* Video zo groot als past: staand (9:16), even hoog als het tekstblok of hoger. */

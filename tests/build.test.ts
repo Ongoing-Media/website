@@ -225,7 +225,7 @@ describe('our work', () => {
 
   it('case-pagina vertelt het hele verhaal met resultaten', () => {
     const html = page(pages.mosjCase);
-    for (const heading of ['about-heading', 'challenge-heading', 'approach-heading', 'content-heading', 'results-heading', 'beyond-heading']) {
+    for (const heading of ['about-heading', 'challenge-heading', 'results-heading', 'content-heading', 'beyond-heading']) {
       expect(html).toContain(`id="${heading}"`);
     }
     expect(html).toMatch(/data-to="3.4"[^>]*>\s*3.4\s*<\/span>M/);
@@ -237,7 +237,7 @@ describe('our work', () => {
 
   it('case-pagina speelt de casevideo in het videoblok vanzelf, stil en zonder bezoekers te volgen', () => {
     const html = page(pages.mosjCase);
-    const approach = html.slice(html.indexOf('id="content-heading"'), html.indexOf('id="results-heading"'));
+    const approach = html.slice(html.indexOf('id="content-heading"'), html.indexOf('id="beyond-heading"'));
     const src = approach.match(/<iframe[^>]+src="([^"]+)"/)?.[1].replaceAll('&amp;', '&');
     expect(src).toBeDefined();
     const url = new URL(src!);
@@ -258,7 +258,7 @@ describe('our work', () => {
 
   it('case-pagina: alle koppen helemaal in Helvetica bold (geen schuin tweede deel), "our work" rechtsboven in de kop', () => {
     const html = page(pages.mosjCase);
-    for (const heading of ['about-heading', 'challenge-heading', 'approach-heading', 'content-heading', 'results-heading', 'beyond-heading']) {
+    for (const heading of ['about-heading', 'challenge-heading', 'results-heading', 'content-heading', 'beyond-heading']) {
       const h2 = html.match(new RegExp(`<h2 id="${heading}"[\\s\\S]*?</h2>`))![0];
       expect(h2, heading).not.toContain('class="italic');
     }
@@ -270,27 +270,28 @@ describe('our work', () => {
     const about = html.slice(html.indexOf('id="about-heading"'), html.indexOf('id="challenge-heading"'));
     expect(about).toContain('fine-print');
     expect(about.match(/<p[\s>]/g)).toHaveLength(1);
-    const content = html.slice(html.indexOf('id="content-heading"') - 400, html.indexOf('id="results-heading"'));
+    const content = html.slice(html.indexOf('id="content-heading"') - 400, html.indexOf('id="beyond-heading"'));
     expect(content).toContain('class="element-row content-row');
     expect(content).toMatch(/class="vimeo-loop element main-video/);
   });
 
-  it('case-pagina: bij community de foto met de rood-mint sjaal, bij boosting die met de zonnebril', () => {
+  it('case-pagina: volgorde kop, about, challenge, results, content (met de aanpak), beyond; geen our approach meer', () => {
     const html = page(pages.mosjCase);
-    const approach = html.slice(html.indexOf('id="approach-heading"'), html.indexOf('id="content-heading"'));
-    expect(approach.indexOf('red and mint striped scarf')).toBeLessThan(approach.indexOf('>community<'));
-    expect(approach.indexOf('orange sunglasses')).toBeGreaterThan(approach.indexOf('>community<'));
-    expect(approach.indexOf('orange sunglasses')).toBeLessThan(approach.indexOf('>boosting<'));
+    const order = ['about-heading', 'challenge-heading', 'results-heading', 'content-heading', 'beyond-heading'].map((id) => html.indexOf(`id="${id}"`));
+    expect(order).toEqual([...order].sort((x, y) => x - y));
+    expect(html).not.toContain('approach-heading');
+    const content = html.slice(html.indexOf('id="content-heading"'), html.indexOf('id="beyond-heading"'));
+    expect(content).toContain('true fans of the brand');
+    expect(content).not.toMatch(/>\s*community\s*</);
   });
 
-  it('case-pagina: groene koppen in de plum blokken, beeldmerk bij the content, approach-blokjes zoomen in', () => {
+  it('case-pagina: groene koppen in de plum blokken, beeldmerk bij the content', () => {
     const html = page(pages.mosjCase);
     for (const heading of ['challenge-heading', 'content-heading', 'beyond-heading']) {
       expect(html).toMatch(new RegExp(`<h2 id="${heading}"[^>]*class="[^"]*green-heading`));
     }
-    const content = html.slice(html.indexOf('id="content-heading"'), html.indexOf('id="results-heading"'));
+    const content = html.slice(html.indexOf('id="content-heading"'), html.indexOf('id="beyond-heading"'));
     expect(content).toMatch(/<svg class="brandmark content-mark/);
-    expect(html.match(/class="step hover-zoom/g)).toHaveLength(3);
   });
 
   it('case-pagina heeft bovenaan een los blok met achtergrondfoto en geen video', () => {

@@ -201,7 +201,7 @@ a {
   max-width: 38ch;
 }
 
-/* Blokje dat bij aanwijzen licht inzoomt (bijv. "our way of working" en "our approach"). Via "scale" (niet
+/* Blokje dat bij aanwijzen licht inzoomt (bijv. de stappen van "our way of working"). Via "scale" (niet
    "transform"), zodat het niet botst met de animatie waarmee de blokjes binnenkomen. */
 .hover-zoom {
   transition: scale 0.35s var(--ease);

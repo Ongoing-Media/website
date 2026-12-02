@@ -52,9 +52,9 @@ describe('cases', () => {
   it('hebben het volledige verhaal en foto’s met omschrijving', () => {
     for (const item of cases) {
       for (const part of [item.about, item.challenge, item.beyond]) expect(part.length).toBeGreaterThan(0);
-      expect(item.approach).toHaveLength(3);
+      expect(item.content.length).toBeGreaterThan(0);
       expect(item.results).toHaveLength(4);
-      const photos = [item.cover, item.challengePhoto, ...item.approach.map((step) => step.photo), ...item.streetPhotos];
+      const photos = [item.cover, item.challengePhoto, ...item.streetPhotos];
       for (const photo of photos) expect(photo.alt.length).toBeGreaterThan(10);
     }
   });
@@ -69,8 +69,12 @@ describe('cases', () => {
     expect(JSON.stringify(cases).toLowerCase()).not.toMatch(/lorem|ipsum|dolor sit/);
   });
 
-  it('MOSJ Atelier: our approach is community, boosting en learning', () => {
-    expect(findCase('mosj-atelier')!.approach.map((step) => step.title)).toEqual(['community', 'boosting', 'learning']);
+  it('MOSJ Atelier: bij the content de teksten van community, boosting en learning (zonder kopjes)', () => {
+    const content = findCase('mosj-atelier')!.content;
+    expect(content).toHaveLength(3);
+    expect(content[0]).toContain('true fans of the brand');
+    expect(content[1]).toContain('small budget');
+    expect(content[2]).toContain('first creator campaign');
   });
 
   it('MOSJ Atelier heeft de juiste resultaten', () => {
