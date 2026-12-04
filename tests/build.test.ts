@@ -239,6 +239,12 @@ describe('our work', () => {
     expect(html).toContain('Don’t just take our word for it.');
   });
 
+  it('overzicht: bovenaan naast de tekst de creator-video (16:9) van Vimeo, niet uit de eigen site', () => {
+    const hero = page(pages.ourWork).match(/<section[\s\S]*?<\/section>/)![0];
+    expect(hero).toMatch(/class="vimeo-loop ratio-wide/);
+    expect(hero).toContain('https://player.vimeo.com/video/1252729509?');
+  });
+
   it('case-pagina vertelt het hele verhaal met resultaten', () => {
     const html = page(pages.mosjCase);
     for (const heading of ['about-heading', 'challenge-heading', 'results-heading', 'content-heading', 'beyond-heading']) {
@@ -288,7 +294,7 @@ describe('our work', () => {
     expect(about.match(/<p[\s>]/g)).toHaveLength(1);
     const content = html.slice(html.indexOf('id="content-heading"') - 400, html.indexOf('id="beyond-heading"'));
     expect(content).toContain('class="element-row content-row');
-    expect(content).toMatch(/class="vimeo-loop element main-video/);
+    expect(content).toMatch(/class="vimeo-loop ratio-story element main-video/);
   });
 
   it('case-pagina: volgorde kop, about, challenge, results, content (met de aanpak), beyond; geen our approach meer', () => {
