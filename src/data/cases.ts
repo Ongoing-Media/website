@@ -115,3 +115,6 @@ export function nextCase(slug: string, list: readonly CaseStudy[] = cases): Case
   if (index === -1 || list.length < 2) return undefined;
   return list[(index + 1) % list.length];
 }
+
+/** Video bovenaan het overzicht "our work" (een muur van creator-video's, liggend 16:9). Staat op Vimeo, nooit in de repo. */
+export const ourWorkVideo = 'https://vimeo.com/1252729509';

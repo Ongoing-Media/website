@@ -7,17 +7,19 @@ interface Props {
   /** Vimeo-link of -ID. */
   video: string;
   title: string;
+  /** Verhouding van de video: `story` staand 9:16 (standaard), `wide` liggend 16:9. */
+  ratio?: 'story' | 'wide';
   class?: string;
 }
 
-const { video, title, class: className } = Astro.props;
+const { video, title, ratio = 'story', class: className } = Astro.props;
 const parsed = parseVimeo(video);
 if (!parsed) {
   throw new Error(`Ongeldige Vimeo-link: "${video}"`);
 }
 ---
 
-<div class:list={['vimeo-loop', className]}>
+<div class:list={['vimeo-loop', `ratio-${ratio}`, className]}>
   <iframe src={buildVimeoLoopUrl(parsed)} title={title} loading="lazy" allow="autoplay; fullscreen; picture-in-picture" tabindex="-1"
   ></iframe>
 </div>
@@ -40,6 +42,10 @@ if (!parsed) {
     aspect-ratio: 9 / 16;
     overflow: hidden;
     background: var(--color-plum);
+  }
+
+  .ratio-wide {
+    aspect-ratio: 16 / 9;
   }
 
   iframe {
